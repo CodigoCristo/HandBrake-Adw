@@ -240,14 +240,15 @@ jobs:
   macos:
     name: macOS ${{ matrix.arch }}
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
         include:
+          # Intel Macs are left out: Homebrew has no prebuilt GTK for them any
+          # more, so installing the dependencies alone exceeds the 6 h job limit.
           - arch: arm64
             runner: macos-15
-          - arch: x86_64
-            runner: macos-15-intel
     steps:
       - uses: actions/checkout@v4
         with:
