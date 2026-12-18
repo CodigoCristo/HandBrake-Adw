@@ -282,7 +282,7 @@ string_list_add_action (GSimpleAction *action, GVariant *param, gpointer data)
     g_object_notify_by_pspec(G_OBJECT(self), props[PROP_ITEMS]);
 }
 
-G_MODULE_EXPORT void
+static void
 string_list_remove_action (GSimpleAction *action, GVariant *param, gpointer data)
 {
     GhbStringList *self = data;
