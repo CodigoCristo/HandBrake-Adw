@@ -42,6 +42,6 @@ void ghb_audio_set_actions_enabled(signal_user_data_t *ud, gboolean enabled);
 void ghb_clear_audio_selection(void);
 gboolean ghb_audio_quality_enabled(const GhbValue *asettings);
 
-void audio_list_selection_changed_cb(GtkTreeSelection *ts, gpointer data);
+G_MODULE_EXPORT void audio_list_selection_changed_cb(GtkTreeSelection *ts, gpointer data);
 
 G_END_DECLS

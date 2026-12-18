@@ -24,7 +24,7 @@
 #include "settings.h"
 #include "values.h"
 
-G_BEGIN_DECLS
+G_MODULE_EXPORT G_BEGIN_DECLS
 
 void ghb_presets_bind_tree_model(signal_user_data_t *ud);
 void ghb_presets_load(signal_user_data_t *ud);
@@ -62,17 +62,17 @@ GhbValue* ghb_settings_to_preset(GhbValue *settings);
 void ghb_preset_menu_button_refresh(signal_user_data_t *ud,
                                     const char *name, int type);
 
-void presets_list_selection_changed_cb(
+G_MODULE_EXPORT void presets_list_selection_changed_cb(
     GtkTreeSelection *selection, signal_user_data_t *ud);
 
-gboolean presets_drag_accept_cb(GtkDropTarget *drop_target, GdkDrop *drop,
+G_MODULE_EXPORT gboolean presets_drag_accept_cb(GtkDropTarget *drop_target, GdkDrop *drop,
                                 signal_user_data_t *ud);
-GdkDragAction presets_drag_motion_cb(GtkDropTargetAsync *drop_target, GdkDrop *drop,
+G_MODULE_EXPORT GdkDragAction presets_drag_motion_cb(GtkDropTargetAsync *drop_target, GdkDrop *drop,
                                      double x, double y, signal_user_data_t *ud);
-gboolean presets_drop_cb(GtkDropTargetAsync *drop_target, GdkDrop *drop,
+G_MODULE_EXPORT gboolean presets_drop_cb(GtkDropTargetAsync *drop_target, GdkDrop *drop,
                          double x, double y, signal_user_data_t *ud);
 
-void preset_edited_cb(
+G_MODULE_EXPORT void preset_edited_cb(
     GtkCellRendererText *cell,
     gchar               *treepath_s,
     gchar               *text,

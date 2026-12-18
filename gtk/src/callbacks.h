@@ -36,8 +36,8 @@ typedef enum {
     GHB_ACTION_DESTRUCTIVE,
 } GhbActionStyle;
 
-gboolean ghb_timer_cb(gpointer data);
-gboolean ghb_log_cb(GIOChannel *source, GIOCondition cond, gpointer data);
+G_MODULE_EXPORT gboolean ghb_timer_cb(gpointer data);
+G_MODULE_EXPORT gboolean ghb_log_cb(GIOChannel *source, GIOCondition cond, gpointer data);
 void ghb_hbfd(signal_user_data_t *ud, gboolean hbfd);
 gboolean ghb_file_menu_add_dvd(signal_user_data_t *ud);
 void ghb_countdown_dialog_show(const gchar *message, const char *action,

@@ -28,7 +28,7 @@ G_BEGIN_DECLS
 
 void     ghb_queue_buttons_grey(signal_user_data_t *ud);
 gboolean ghb_reload_queue(signal_user_data_t *ud);
-void     ghb_queue_remove_row(GhbQueueRow *row);
+G_MODULE_EXPORT void     ghb_queue_remove_row(GhbQueueRow *row);
 void     ghb_queue_remove_row_at_index(int row);
 gint     ghb_find_queue_job(GhbValue *queue, gint unique_id, GhbValue **job);
 void     ghb_low_disk_check(signal_user_data_t *ud);
