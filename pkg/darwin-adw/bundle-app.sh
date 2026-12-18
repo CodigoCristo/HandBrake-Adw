@@ -27,7 +27,7 @@ log "Instalando ghb-adw"
 STAGE="$BUILD/mac-stage"
 rm -rf "$STAGE"
 meson install -C "$BUILD/gtk" --no-rebuild --destdir "$STAGE" >/dev/null
-BIN="$(find "$STAGE" -type f -name ghb-adw | head -1)"
+BIN="$( (find "$STAGE" -type f -name ghb-adw || true) | head -1)"
 PFX="$(dirname "$BIN")/.."
 cp "$BIN" "$C/MacOS/ghb-adw"
 cp -R "$PFX/share/." "$C/share/"
@@ -43,8 +43,8 @@ for p in coreelements typefindfunctions playback app audioconvert audioresample 
     f="$BREW/lib/gstreamer-1.0/libgst$p.dylib"
     [[ -f "$f" ]] && cp "$f" "$GST/" || echo "   (sin plugin $p)"
 done
-SCANNER="$(find "$BREW/libexec/gstreamer-1.0" "$BREW/opt/gstreamer/libexec/gstreamer-1.0" \
-           -name gst-plugin-scanner 2>/dev/null | head -1)"
+SCANNER="$( (find "$BREW/libexec" "$BREW/opt/gstreamer/libexec" -name gst-plugin-scanner \
+            2>/dev/null || true) | head -1)"
 [[ -n "$SCANNER" ]] && cp "$SCANNER" "$C/libexec/"
 
 PIX="lib/gdk-pixbuf-2.0/2.10.0"
@@ -60,7 +60,7 @@ ARGS=()
 for f in "$C/MacOS/ghb-adw" "$GST"/*.dylib "$C/libexec/"* "$C/$PIX/loaders/"*.so; do
     [[ -f "$f" ]] && ARGS+=(-x "$f")
 done
-dylibbundler -of -b "${ARGS[@]}" -d "$C/Frameworks/" -p @executable_path/../Frameworks/ >/dev/null
+dylibbundler -of -b "${ARGS[@]}" -s "$BREW/lib" -d "$C/Frameworks/" -p @executable_path/../Frameworks/ < /dev/null
 
 log "Datos de GTK"
 mkdir -p "$C/share/glib-2.0/schemas" "$C/share/icons"

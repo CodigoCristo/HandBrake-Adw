@@ -49,7 +49,7 @@ find_dll() {
         [[ -f "$d/$name" ]] && { echo "$d/$name"; return; }
     done
     # case-insensitive fallback
-    find "$SYSROOT/bin" "$TOOLBIN/.." -maxdepth 3 -iname "$name" 2>/dev/null | head -1
+    find "$SYSROOT/bin" "$TOOLBIN/.." -maxdepth 3 -iname "$name" 2>/dev/null | head -1 || true
 }
 copy_deps() {
     local file="$1" dll src
