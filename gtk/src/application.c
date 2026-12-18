@@ -376,11 +376,16 @@ G_MODULE_EXPORT void drive_changed_cb(GVolumeMonitor *gvm, GDrive *gd, gpointer 
 static void
 watch_volumes(signal_user_data_t *ud)
 {
-    // GIO's volume monitor also works on Windows (GTK4 has no GDK event filters)
+#if !defined(_WIN32)
     GVolumeMonitor *gvm;
     gvm = g_volume_monitor_get();
 
     g_signal_connect(gvm, "drive-changed", G_CALLBACK(drive_changed_cb), ud);
+#else
+    // GTK4 has no GDK event filters for WM_DEVICECHANGE: on Windows a disc is
+    // not rescanned automatically when inserted (opening it still works).
+    (void)ud;
+#endif
 }
 
 G_MODULE_EXPORT void video_option_changed_cb(GtkWidget *widget, gpointer data);
