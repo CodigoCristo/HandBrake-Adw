@@ -2,24 +2,25 @@
 # Copyright (C) 2026 HandBrake Team
 # This file is distributed under the same license as the ghb package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
+#
 # Translators:
 # Yuichiro Naito, 2024
 # AlphaKodi, 2026
-# 
+#
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: ghb 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-15 17:30+0100\n"
+"POT-Creation-Date: 2026-12-17 23:58-0500\n"
 "PO-Revision-Date: 2018-10-10 18:14+0000\n"
 "Last-Translator: AlphaKodi, 2026\n"
-"Language-Team: Japanese (https://app.transifex.com/HandBrakeProject/teams/92423/ja/)\n"
+"Language-Team: Japanese (https://app.transifex.com/HandBrakeProject/teams/"
+"92423/ja/)\n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/ui/menu.ui:6
@@ -43,7 +44,7 @@ msgid "_Preferences"
 msgstr "設定(_P)"
 
 #. Toss up a warning dialog
-#: src/ui/menu.ui:30 src/ui/menu.ui:210 src/callbacks.c:3802
+#: src/ui/menu.ui:30 src/ui/menu.ui:210 src/callbacks.c:4303
 msgid "_Quit"
 msgstr "終了(_Q)"
 
@@ -63,11 +64,11 @@ msgstr "_複数…追加"
 msgid "Add A_ll"
 msgstr "_すべて追加"
 
-#: src/ui/menu.ui:53 src/queuehandler.c:1876
+#: src/ui/menu.ui:53 src/queuehandler.c:1888
 msgid "_Start Encoding"
 msgstr "エンコードの開始(_S)"
 
-#: src/ui/menu.ui:57 src/queuehandler.c:1919
+#: src/ui/menu.ui:57 src/queuehandler.c:1931
 msgid "_Pause Encoding"
 msgstr "エンコードの一時停止(_P)"
 
@@ -107,10 +108,10 @@ msgstr "デフォルトに設定(_F)"
 msgid "_New Preset…"
 msgstr "_新規プリセット…"
 
-#: src/ui/menu.ui:107 src/ui/menu.ui:229 src/ui/menu.ui:268 src/ui/ghb.ui:6199
-#: src/ui/ghb.ui:6289 src/ui/ghb.ui:6629 src/ui/ghb.ui:6901
-#: src/callbacks.c:2123 src/chapters.c:455 src/ghb-file-button.c:219
-#: src/presets.c:2369 src/queuehandler.c:1386
+#: src/ui/menu.ui:107 src/ui/menu.ui:229 src/ui/menu.ui:268 src/ui/ghb.ui:8686
+#: src/ui/ghb.ui:8776 src/ui/ghb.ui:9116 src/ui/ghb.ui:9166
+#: src/callbacks.c:2403 src/chapters.c:455 src/ghb-file-button.c:219
+#: src/presets.c:2418 src/queuehandler.c:1387
 msgid "_Save"
 msgstr "保存(_S)"
 
@@ -226,7 +227,7 @@ msgstr "_リセット"
 msgid "_Add New Track"
 msgstr "新しいトラックを追加"
 
-#: src/ui/ghb.ui:93
+#: src/ui/ghb.ui:94
 msgid ""
 "Render the subtitle over the video.\n"
 "\n"
@@ -236,11 +237,11 @@ msgstr ""
 "\n"
 "字幕は映像の一部になり、消すことはできません。"
 
-#: src/ui/ghb.ui:96
+#: src/ui/ghb.ui:97
 msgid "<b>Burned In</b>"
 msgstr "<b>焼き込み</b>"
 
-#: src/ui/ghb.ui:100 src/ui/ghb.ui:6870
+#: src/ui/ghb.ui:101 src/ui/ghb.ui:6601
 msgid ""
 "Set the default output subtitle track.\n"
 "\n"
@@ -256,11 +257,11 @@ msgstr ""
 "\n"
 "これは出力に \"強制\" トラックを作成するのに便利です。"
 
-#: src/ui/ghb.ui:107
+#: src/ui/ghb.ui:108
 msgid "<b>Default</b>"
 msgstr "<b>デフォルト</b>"
 
-#: src/ui/ghb.ui:111 src/ui/ghb.ui:6846
+#: src/ui/ghb.ui:112 src/ui/ghb.ui:6577
 msgid ""
 "Use only subtitles that have been flagged\n"
 "as forced in the source subtitle track\n"
@@ -273,11 +274,11 @@ msgstr ""
 "\n"
 "\"強制\" 字幕は通常外国語で喋っているシーンで表示されます。"
 
-#: src/ui/ghb.ui:117
+#: src/ui/ghb.ui:118
 msgid "<b>Forced Only</b>"
 msgstr "<b>強制のみ</b>"
 
-#: src/ui/ghb.ui:121
+#: src/ui/ghb.ui:122
 msgid ""
 "Add (or subtract) an offset (in milliseconds)\n"
 "to the start of the SRT subtitle track.\n"
@@ -291,11 +292,11 @@ msgstr ""
 "外部 SRT ファイルでは映像と字幕にズレが出るときが良くあります。\n"
 "この設定でファイル位の同期を調整できます。"
 
-#: src/ui/ghb.ui:127
+#: src/ui/ghb.ui:128
 msgid "<b>SRT Offset</b>"
 msgstr "<b>SRT オフセット</b>"
 
-#: src/ui/ghb.ui:131
+#: src/ui/ghb.ui:132
 msgid ""
 "The source subtitle track\n"
 "\n"
@@ -319,71 +320,70 @@ msgstr ""
 "字幕を探す追加の処理をします。使用する際は\"強制\"オプション\n"
 "を付けるのが望ましいです。"
 
-#: src/ui/ghb.ui:142
+#: src/ui/ghb.ui:143
 msgid "<b>Track</b>"
 msgstr "<b>トラック</b>"
 
-#: src/ui/ghb.ui:146 src/ui/ghb.ui:1440
+#: src/ui/ghb.ui:147
 msgid "Presets"
 msgstr "プリセット"
 
-#: src/ui/ghb.ui:157
+#: src/ui/ghb.ui:158
 msgid "Save as new preset"
 msgstr "新規プリセットとして保存"
 
-#: src/ui/ghb.ui:166 src/ui/ghb.ui:430
+#: src/ui/ghb.ui:167 src/ui/ghb.ui:431
 msgid "Actions"
 msgstr "動作"
 
-#: src/ui/ghb.ui:205
+#: src/ui/ghb.ui:206
 msgid "HandBrake Queue"
 msgstr "HandBrakeキュー"
 
-#: src/ui/ghb.ui:212 src/ui/ghb.ui:1416 src/queuehandler.c:1849
-#: src/queuehandler.c:1862
+#: src/ui/ghb.ui:213 src/ui/ghb.ui:2761 src/queuehandler.c:1857
+#: src/queuehandler.c:1874
 msgid "Start Encoding"
 msgstr "エンコードを開始します"
 
-#: src/ui/ghb.ui:213 src/ui/ghb.ui:1417 src/ui/ghb.ui:4233
-#: src/queuehandler.c:1848 src/queuehandler.c:1861
+#: src/ui/ghb.ui:214 src/ui/ghb.ui:6724 src/queuehandler.c:1873
 msgid "Start"
 msgstr "開始"
 
-#: src/ui/ghb.ui:221 src/ui/ghb.ui:1424 src/queuehandler.c:1893
-#: src/queuehandler.c:1906
+#: src/ui/ghb.ui:222 src/ui/ghb.ui:2773 src/queuehandler.c:1905
+#: src/queuehandler.c:1918
 msgid "Pause Encoding"
 msgstr "エンコードを一時停止します"
 
-#: src/ui/ghb.ui:222 src/ui/ghb.ui:1425 src/queuehandler.c:1892
-#: src/queuehandler.c:1905
+#: src/ui/ghb.ui:223 src/queuehandler.c:1917
 msgid "Pause"
 msgstr "一時停止"
 
-#: src/ui/ghb.ui:235 src/ui/ghb.ui:1456
+#: src/ui/ghb.ui:236 src/ui/ghb.ui:2076 src/callbacks.c:5652
+#: src/callbacks.c:5654
 msgid "Queue"
 msgstr "キュー"
 
-#: src/ui/ghb.ui:241
+#: src/ui/ghb.ui:242
 msgid "0 jobs pending"
 msgstr "残りジョブ数 0"
 
-#: src/ui/ghb.ui:251
+#: src/ui/ghb.ui:252
 msgid "Options"
 msgstr "オプション"
 
-#: src/ui/ghb.ui:322 src/ui/ghb.ui:4617
+#: src/ui/ghb.ui:323 src/ui/ghb.ui:2093
 msgid "When Done:"
 msgstr "完了時:"
 
-#: src/ui/ghb.ui:335
+#: src/ui/ghb.ui:336
 msgid "Show/hide the queue details panel"
 msgstr "キュー詳細パネルを表示/非表示"
 
-#: src/ui/ghb.ui:364 src/ui/ghb.ui:1733
+#: src/ui/ghb.ui:365
 msgid "Summary"
 msgstr "概要"
 
-#: src/ui/ghb.ui:382
+#: src/ui/ghb.ui:383
 msgid ""
 "Mark selected queue entry as pending.\n"
 "Resets the queue job to pending and ready to run again."
@@ -391,167 +391,200 @@ msgstr ""
 "選択されたキューエントリは待機中になります。\n"
 "ジョブは待機中にリセットされ、実行を待ちます。"
 
-#: src/ui/ghb.ui:397
+#: src/ui/ghb.ui:398
 msgid "Reset"
 msgstr "リセット"
 
-#: src/ui/ghb.ui:419
+#: src/ui/ghb.ui:420
 msgid "Edit"
 msgstr "編集"
 
-#: src/ui/ghb.ui:456 src/ui/ghb.ui:2999 src/ui/ghb.ui:3123 src/ui/ghb.ui:3264
-#: src/ui/ghb.ui:3661 src/hb-backend.c:4418 src/hb-backend.c:4425
-#: src/hb-backend.c:4449 src/hb-backend.c:4457 src/hb-backend.c:4485
-#: src/hb-backend.c:4494 src/hb-backend.c:4521 src/hb-backend.c:4546
+#: src/ui/ghb.ui:457 src/ui/ghb.ui:4145 src/ui/ghb.ui:4361 src/ui/ghb.ui:4579
+#: src/ui/ghb.ui:5230 src/hb-backend.c:4518 src/hb-backend.c:4525
+#: src/hb-backend.c:4549 src/hb-backend.c:4557 src/hb-backend.c:4585
+#: src/hb-backend.c:4594 src/hb-backend.c:4621 src/hb-backend.c:4646
 msgid "Preset:"
 msgstr "プリセット:"
 
-#: src/ui/ghb.ui:483
+#: src/ui/ghb.ui:484
 msgid "Source:"
 msgstr "ソース:"
 
-#: src/ui/ghb.ui:515 src/ui/ghb.ui:4282
+#: src/ui/ghb.ui:516 src/ui/ghb.ui:6808
 msgid "Title:"
 msgstr "タイトル:"
 
-#: src/ui/ghb.ui:546
+#: src/ui/ghb.ui:547
 msgid "Destination:"
 msgstr "出力先:"
 
-#: src/ui/ghb.ui:578
+#: src/ui/ghb.ui:579
 msgid "Dimensions:"
 msgstr "解像度:"
 
-#: src/ui/ghb.ui:605
+#: src/ui/ghb.ui:606
 msgid "Video:"
 msgstr "ビデオ:"
 
-#: src/ui/ghb.ui:632
+#: src/ui/ghb.ui:633
 msgid "Audio:"
 msgstr "音声:"
 
-#: src/ui/ghb.ui:659
+#: src/ui/ghb.ui:660
 msgid "Subtitles:"
 msgstr "字幕:"
 
-#: src/ui/ghb.ui:691
+#: src/ui/ghb.ui:692
 msgid "Statistics"
 msgstr "統計"
 
-#: src/ui/ghb.ui:720
+#: src/ui/ghb.ui:721
 msgid "Pass:"
 msgstr "パス:"
 
-#: src/ui/ghb.ui:748
+#: src/ui/ghb.ui:749
 msgid "Start Time:"
 msgstr "開始時刻:"
 
-#: src/ui/ghb.ui:775
+#: src/ui/ghb.ui:776
 msgid "End Time:"
 msgstr "終了時刻:"
 
-#: src/ui/ghb.ui:806
+#: src/ui/ghb.ui:807
 msgid "Paused Duration:"
 msgstr "一時停止時間:"
 
-#: src/ui/ghb.ui:837
+#: src/ui/ghb.ui:838
 msgid "Encode Time:"
 msgstr "エンコード時間:"
 
-#: src/ui/ghb.ui:864
+#: src/ui/ghb.ui:865
 msgid "File Size:"
 msgstr "ファイルサイズ:"
 
-#: src/ui/ghb.ui:891
+#: src/ui/ghb.ui:892
 msgid "Status:"
 msgstr "状態:"
 
-#: src/ui/ghb.ui:923 src/ui/ghb.ui:958 src/ui/ghb.ui:980 src/ui/ghb.ui:1008
-#: src/ui/ghb.ui:1040
+#: src/ui/ghb.ui:924 src/ui/ghb.ui:959 src/ui/ghb.ui:981 src/ui/ghb.ui:1009
+#: src/ui/ghb.ui:1041
 msgid "Activity Log"
 msgstr "アクティビティログ"
 
-#: src/ui/ghb.ui:1300
+#: src/ui/ghb.ui:990
+msgid "Copy log to clipboard"
+msgstr "ログをクリップボードにコピー"
+
+#: src/ui/ghb.ui:997
+msgid "Open log directory"
+msgstr "ログフォルダーを開く"
+
+#: src/ui/ghb.ui:1301
 msgid "About HandBrake"
 msgstr "HandBrake について"
 
-#: src/ui/ghb.ui:1303
+#: src/ui/ghb.ui:1304
 msgid ""
-"Copyright © 2008-2024 John Stebbins\n"
-"Copyright © 2004-2024, HandBrake Devs"
+"Copyright © 2008-2026 John Stebbins\n"
+"Copyright © 2004-2026, HandBrake Devs"
 msgstr ""
-"Copyright © 2008-2024 John Stebbins\n"
-"Copyright © 2004-2024, HandBrake Devs"
 
-#: src/ui/ghb.ui:1305
+#: src/ui/ghb.ui:1306
 msgid "Multithreaded video transcoder"
 msgstr "マルチスレッドビデオトランスコーダ"
 
-#: src/ui/ghb.ui:1334 data/fr.handbrake.ghb.desktop.in:2
+#: src/ui/ghb.ui:1358 src/ui/ghb.ui:1382
 msgid "HandBrake"
 msgstr "HandBrake"
 
-#: src/ui/ghb.ui:1363 src/callbacks.c:4630
-msgid "Choose Video Source"
-msgstr "ビデオソースを選択します"
+#: src/ui/ghb.ui:1390 src/ui/ghb.ui:1990
+msgid "Main Menu"
+msgstr "メインメニュー"
 
-#: src/ui/ghb.ui:1364 src/callbacks.c:1855 src/callbacks.c:4629
-msgid "Open Source"
-msgstr "ソースを開く"
+#: src/ui/ghb.ui:1414
+msgid "Drop your videos here"
+msgstr "ここに動画をドロップ"
 
-#: src/ui/ghb.ui:1391
-msgid "Add to Queue"
-msgstr "キューに追加します"
+#: src/ui/ghb.ui:1422
+msgid "Or choose where to add them from."
+msgstr "または追加元を選んでください。"
 
-#: src/ui/ghb.ui:1392
-msgid "Add To Queue"
-msgstr "キューに追加"
+#: src/ui/ghb.ui:1442
+msgid "Add Videos"
+msgstr "動画を追加"
 
-#: src/ui/ghb.ui:1439
-msgid "Show Presets Window"
-msgstr "プリセットウィンドウを表示"
+#: src/ui/ghb.ui:1459 src/ui/ghb.ui:2262
+msgid "Folder"
+msgstr "フォルダー"
 
-#: src/ui/ghb.ui:1447
-msgid "Show Preview Window"
-msgstr "プレビューウィンドウを表示します"
+#: src/ui/ghb.ui:1468
+msgid "Open a DVD or Blu-ray disc"
+msgstr "DVD または Blu-ray を開く"
 
-#: src/ui/ghb.ui:1448
-msgid "Preview"
-msgstr "プレビュー"
+#: src/ui/ghb.ui:1472
+msgid "Disc"
+msgstr "ディスク"
 
-#: src/ui/ghb.ui:1455
-msgid "Show Queue"
-msgstr "キューを表示します"
+#: src/ui/ghb.ui:1588 src/ui/ghb.ui:1614 src/ui/ghb.ui:1675 src/ui/ghb.ui:8941
+msgid "Video Preview"
+msgstr "ビデオプレビュー"
 
-#: src/ui/ghb.ui:1463
-msgid "Show Activity Window"
-msgstr "アクティビティウィンドウを表示します"
+#: src/ui/ghb.ui:1684
+msgid "Play"
+msgstr "再生"
 
-#: src/ui/ghb.ui:1464
-msgid "Activity"
-msgstr "アクティビティ"
+#: src/ui/ghb.ui:1729
+msgid "<b>Angle:</b>"
+msgstr "<b>アングル:</b>"
 
-#: src/ui/ghb.ui:1482
-msgid "<b>Source:</b>"
-msgstr "<b>ソース:</b>"
+#: src/ui/ghb.ui:1737
+msgid "For multi-angle DVD's, select the desired angle to encode."
+msgstr ""
+"マルチアングルの DVD のため、エンコードしたいアングルを選択してください。"
 
-#: src/ui/ghb.ui:1498 src/hb-backend.c:54 src/hb-backend.c:66
-#: src/hb-backend.c:78 src/hb-backend.c:91 src/hb-backend.c:129
-#: src/hb-backend.c:229 src/hb-backend.c:274 src/hb-backend.c:285
-#: src/hb-backend.c:312 src/hb-backend.c:397 src/hb-backend.c:2863
-#: src/subtitlehandler.c:1439
-msgid "None"
-msgstr "なし"
+#: src/ui/ghb.ui:1748
+msgid "<b>Range:</b>"
+msgstr "<b>範囲:</b>"
 
-#: src/ui/ghb.ui:1526 src/callbacks.c:4602
-msgid "Scanning..."
-msgstr "スキャン中..."
+#: src/ui/ghb.ui:1754
+msgid "Range of title to encode. Can be chapters, seconds, or frames."
+msgstr ""
+"エンコードするタイトルの範囲を指定します。チャプター、秒、フレームで指定でき"
+"ます。"
 
-#: src/ui/ghb.ui:1546
-msgid "<b>Title:</b>"
-msgstr "<b>タイトル:</b>"
+#: src/ui/ghb.ui:1761
+msgid "Precise Range"
+msgstr "正確な範囲"
 
-#: src/ui/ghb.ui:1564
+#: src/ui/ghb.ui:1780
+msgid "Set the first chapter to encode."
+msgstr "エンコードする最初のチャプターを指定します。"
+
+#: src/ui/ghb.ui:1791
+msgid "-"
+msgstr "-"
+
+#: src/ui/ghb.ui:1799
+msgid "Set the last chapter to encode."
+msgstr "エンコードする最後のチャプターを指定します。"
+
+#: src/ui/ghb.ui:1819 src/ui/ghb.ui:9051
+msgid "<b>Duration:</b>"
+msgstr "<b>時間:</b>"
+
+#: src/ui/ghb.ui:1828
+msgid "hh:mm:ss"
+msgstr "hh:mm:ss"
+
+#: src/ui/ghb.ui:1841
+msgid "Use All"
+msgstr "すべて使用"
+
+#: src/ui/ghb.ui:1842
+msgid "Encode the whole video"
+msgstr "動画全体をエンコード"
+
+#: src/ui/ghb.ui:1862
 msgid ""
 "Set the title to encode.\n"
 "By default the longest title is chosen.\n"
@@ -561,79 +594,109 @@ msgstr ""
 "デフォルトではもっとも長いタイトルが選択されます。\n"
 "DVD によっては DVD のフィーチャータイトルになるときがあります。"
 
-#: src/ui/ghb.ui:1580
-msgid "<b>Angle:</b>"
-msgstr "<b>アングル:</b>"
+#: src/ui/ghb.ui:1886
+msgid "Show Clips"
+msgstr "クリップを表示"
 
-#: src/ui/ghb.ui:1588
-msgid "For multi-angle DVD's, select the desired angle to encode."
-msgstr "マルチアングルの DVD のため、エンコードしたいアングルを選択してください。"
+#: src/ui/ghb.ui:1897 src/callbacks.c:5131
+msgid "Choose Video Source"
+msgstr "ビデオソースを選択します"
 
-#: src/ui/ghb.ui:1599
-msgid "<b>Range:</b>"
-msgstr "<b>範囲:</b>"
+#: src/ui/ghb.ui:1898 src/ui/ghb.ui:7223 src/ui/ghb.ui:7499 src/ui/ghb.ui:7926
+#: src/callbacks.c:5130
+msgid "Add"
+msgstr "追加"
 
-#: src/ui/ghb.ui:1605
-msgid "Range of title to encode. Can be chapters, seconds, or frames."
-msgstr "エンコードするタイトルの範囲を指定します。チャプター、秒、フレームで指定できます。"
+#: src/ui/ghb.ui:1933 src/callbacks.c:2856 src/callbacks.c:3003
+#: src/hb-backend.c:58 src/hb-backend.c:83 src/hb-backend.c:95
+#: src/hb-backend.c:107 src/hb-backend.c:120 src/hb-backend.c:158
+#: src/hb-backend.c:258 src/hb-backend.c:303 src/hb-backend.c:314
+#: src/hb-backend.c:341 src/hb-backend.c:426 src/hb-backend.c:2659
+#: src/hb-backend.c:2963 src/subtitlehandler.c:1437
+msgid "None"
+msgstr "なし"
 
-#: src/ui/ghb.ui:1613
-msgid "Set the first chapter to encode."
-msgstr "エンコードする最初のチャプターを指定します。"
+#: src/ui/ghb.ui:1960 src/callbacks.c:5103
+msgid "Scanning..."
+msgstr "スキャン中..."
 
-#: src/ui/ghb.ui:1624
-msgid "-"
-msgstr "-"
+#: src/ui/ghb.ui:1979
+msgid "Show Settings"
+msgstr "設定を表示"
 
-#: src/ui/ghb.ui:1631
-msgid "Set the last chapter to encode."
-msgstr "エンコードする最後のチャプターを指定します。"
+#: src/ui/ghb.ui:2000
+msgid "Show Activity Window"
+msgstr "アクティビティウィンドウを表示します"
 
-#: src/ui/ghb.ui:1649
-msgid "<b>Preset:</b>"
-msgstr "<b>プリセット:</b>"
+#: src/ui/ghb.ui:2011
+msgid "Show Preview Window"
+msgstr "プレビューウィンドウを表示します"
 
-#: src/ui/ghb.ui:1666
-msgid "Choose Preset"
-msgstr "プリセットの選択"
+#: src/ui/ghb.ui:2020
+msgid "Show Presets Window"
+msgstr "プリセットウィンドウを表示"
 
-#: src/ui/ghb.ui:1675
-msgid "<u><i>Modified</i></u>"
-msgstr "<u><i>修正あり</i></u>"
+#: src/ui/ghb.ui:2078
+msgid "Show Queue"
+msgstr "キューを表示します"
 
-#: src/ui/ghb.ui:1681 src/ui/ghb.ui:3936 src/ui/ghb.ui:4090
-msgid "Reload"
-msgstr "再読み込み"
+#: src/ui/ghb.ui:2107 src/ui/ghb.ui:2756 src/title-add.c:894
+msgid "Convert"
+msgstr "変換"
 
-#: src/ui/ghb.ui:1684
-msgid ""
-"Reload the settings for the currently selected preset.\n"
-"Modifications will be discarded."
-msgstr ""
-"現在選択しているプリセットの設定を再読み込みします。\n"
-"変更は破棄されます。"
+#: src/ui/ghb.ui:2116
+msgid "Back to Video"
+msgstr "動画に戻る"
 
-#: src/ui/ghb.ui:1693
-msgid "Save New Preset"
-msgstr "新規プリセットとして保存"
+#: src/ui/ghb.ui:2149
+msgid "All Clips"
+msgstr "すべてのクリップ"
 
-#: src/ui/ghb.ui:1696
-msgid "Save the current settings to a new Preset."
-msgstr "現在の設定を新しいプリセットとして保存します。"
+#: src/ui/ghb.ui:2156
+msgid "Only This One"
+msgstr "このクリップのみ"
 
-#: src/ui/ghb.ui:1746
-msgid "Format:"
-msgstr "フォーマット:"
+#: src/ui/ghb.ui:2179
+msgid "Save"
+msgstr "保存"
 
-#: src/ui/ghb.ui:1760
+#: src/ui/ghb.ui:2201
+msgid "Name"
+msgstr "名前"
+
+#: src/ui/ghb.ui:2213
+msgid "Destination filename for your encode."
+msgstr "エンコードファイルのファイル名です。"
+
+#: src/ui/ghb.ui:2233
+msgid "Format"
+msgstr "形式"
+
+#: src/ui/ghb.ui:2242
 msgid "Format to mux encoded tracks to."
 msgstr "エンコードしたトラックを MUX するフォーマットです。"
 
-#: src/ui/ghb.ui:1770 src/queuehandler.c:225
+#: src/ui/ghb.ui:2271
+msgid "Destination directory for your encode."
+msgstr "エンコードファイルを保存するディレクトリです。"
+
+#: src/ui/ghb.ui:2273 src/title-add.c:481
+msgid "Destination Directory"
+msgstr "保存先ディレクトリ"
+
+#: src/ui/ghb.ui:2285
+msgid "Additional Options"
+msgstr "追加オプション"
+
+#: src/ui/ghb.ui:2286
+msgid "Container and metadata"
+msgstr "コンテナーとメタデータ"
+
+#: src/ui/ghb.ui:2297 src/queuehandler.c:226
 msgid "Web Optimized"
 msgstr "ウェブ最適化"
 
-#: src/ui/ghb.ui:1772
+#: src/ui/ghb.ui:2299
 msgid ""
 "Optimize the layout of the MP4 file for progressive download.\n"
 "This allows a player to initiate playback before downloading the entire file."
@@ -641,156 +704,167 @@ msgstr ""
 "MP4 ファイルのレイアウトをプログレッシブダウンロード用に最適化します。\n"
 "これによりファイル全体をダウンロードする前にプレーヤーで再生を開始できます。"
 
-#: src/ui/ghb.ui:1785
+#: src/ui/ghb.ui:2308
 msgid "Align A/V Start"
 msgstr "A/V 開始調整"
 
-#: src/ui/ghb.ui:1787
+#: src/ui/ghb.ui:2310
 msgid ""
 "Aligns the initial timestamps of all audio and video streams by\n"
 "inserting blank frames or dropping frames. May improve audio/video\n"
 "sync for broken players that do not honor MP4 edit lists."
 msgstr ""
-"すべての音声および映像ストリームの開始タイムスタンプを、ブランクフレームの挿入やフレームドロップによって調整します。MP4 "
-"編集リストに準拠していないプレーヤーで音声/映像の同期を改善するかもしれません。"
+"すべての音声および映像ストリームの開始タイムスタンプを、ブランクフレームの挿"
+"入やフレームドロップによって調整します。MP4 編集リストに準拠していないプレー"
+"ヤーで音声/映像の同期を改善するかもしれません。"
 
-#: src/ui/ghb.ui:1801
+#: src/ui/ghb.ui:2320
 msgid "iPod 5G Support"
 msgstr "iPod 5G サポート"
 
-#: src/ui/ghb.ui:1803
+#: src/ui/ghb.ui:2322
 msgid "Add iPod Atom needed by some older iPods."
 msgstr "一部の古い iPod のための iPod Atom を追加します。"
 
-#: src/ui/ghb.ui:1815
+#: src/ui/ghb.ui:2330
 msgid "Passthru Common Metadata"
 msgstr "一般メタデータをパススルー"
 
-#: src/ui/ghb.ui:1817
+#: src/ui/ghb.ui:2332
 msgid "Copy metadata from source to output."
 msgstr "ソースから出力へメタデータをコピーする。"
 
-#: src/ui/ghb.ui:1850
-msgid "Duration:"
-msgstr "時間:"
+#: src/ui/ghb.ui:2352
+msgid "Contents"
+msgstr "内容"
 
-#: src/ui/ghb.ui:1863
-msgid "hh:mm:ss"
-msgstr "hh:mm:ss"
-
-#: src/ui/ghb.ui:1874
-msgid "Tracks:"
-msgstr "トラック:"
-
-#: src/ui/ghb.ui:1907
-msgid "Filters:"
-msgstr "フィルター:"
-
-#: src/ui/ghb.ui:1940
-msgid "Size:"
-msgstr "サイズ:"
-
-#: src/ui/ghb.ui:1987 src/ui/ghb.ui:2018 src/ui/ghb.ui:6454
-msgid "Video Preview"
-msgstr "ビデオプレビュー"
-
-#: src/ui/ghb.ui:2076
+#: src/ui/ghb.ui:2385 src/ui/ghb.ui:2815
 msgid "Dimensions"
 msgstr "映像サイズ"
 
-#: src/ui/ghb.ui:2090
-msgid "<b>Source Dimensions</b>"
-msgstr "<b>ソース解像度</b>"
+#: src/ui/ghb.ui:2446 src/ui/ghb.ui:3913 src/ui/ghb.ui:4965
+msgid "Filters"
+msgstr "フィルター"
 
-#: src/ui/ghb.ui:2105 src/ui/ghb.ui:2751
-msgid "Storage Size:"
-msgstr "格納サイズ:"
+#: src/ui/ghb.ui:2501 src/ui/ghb.ui:4754 src/callbacks.c:6387
+msgid "Video"
+msgstr "ビデオ"
 
-#: src/ui/ghb.ui:2128 src/ui/ghb.ui:2778
-msgid "Display Size:"
-msgstr "表示サイズ:"
+#: src/ui/ghb.ui:2564 src/ui/ghb.ui:5501
+msgid "Audio"
+msgstr "オーディオ"
 
-#: src/ui/ghb.ui:2151 src/ui/ghb.ui:2845
-msgid "Aspect Ratio:"
-msgstr "アスペクト比:"
+#: src/ui/ghb.ui:2612 src/ui/ghb.ui:6094
+msgid "Subtitles"
+msgstr "字幕"
 
-#: src/ui/ghb.ui:2183
-msgid "<b>Orientation &amp; Cropping</b>"
-msgstr "<b>向き &amp; 切り抜き</b>"
+#: src/ui/ghb.ui:2660 src/ui/ghb.ui:6633
+msgid "Chapters"
+msgstr "チャプター"
 
-#: src/ui/ghb.ui:2202
-msgid "Flipping:"
-msgstr "反転:"
+#: src/ui/ghb.ui:2708 src/ui/ghb.ui:6766
+msgid "Tags"
+msgstr "タグ"
 
-#: src/ui/ghb.ui:2211
-msgid "Horizontal ⇌"
-msgstr "水平 "
+#: src/ui/ghb.ui:2788
+msgid "To Queue"
+msgstr "キューに追加"
 
-#: src/ui/ghb.ui:2213
-msgid "Flip video horizontally."
-msgstr "映像を水平に反転させます。"
+#: src/ui/ghb.ui:2792 src/title-add.c:922
+msgid "Add to Queue"
+msgstr "キューに追加します"
 
-#: src/ui/ghb.ui:2226
-msgid "Rotation:"
-msgstr "回転:"
+#: src/ui/ghb.ui:2863
+msgid "Original"
+msgstr "元の動画"
 
-#: src/ui/ghb.ui:2237
-msgid "Rotate the video clockwise in 90 degree increments."
-msgstr "映像を時計回りに 90°ずつ回転させます。"
+#: src/ui/ghb.ui:2899
+msgid "Output"
+msgstr "出力"
 
-#: src/ui/ghb.ui:2249
-msgid "Cropping:"
-msgstr "切り取り:"
+#: src/ui/ghb.ui:2925
+msgid "Change Dimensions"
+msgstr "サイズを変更"
 
-#: src/ui/ghb.ui:2260
-msgid "How to apply crop settings."
-msgstr "切り取り設定をどう適用するかです。"
+#: src/ui/ghb.ui:2932
+msgid ""
+"The video keeps the resolution, framing and orientation of the original. The "
+"preset does not change them either."
+msgstr "動画は元の解像度、フレーミング、向きを保持します。プリセットでも変更されません。"
 
-#: src/ui/ghb.ui:2274
-msgid "Left Crop"
-msgstr "左クロップ"
+#: src/ui/ghb.ui:2997
+msgid "Choose Preset"
+msgstr "プリセットの選択"
 
-#: src/ui/ghb.ui:2288
-msgid "Top Crop"
-msgstr "上クロップ"
+#: src/ui/ghb.ui:3023
+msgid "Modified"
+msgstr "変更済み"
 
-#: src/ui/ghb.ui:2302
-msgid "Bottom Crop"
-msgstr "下クロップ"
+#: src/ui/ghb.ui:3030 src/ui/ghb.ui:5583 src/ui/ghb.ui:6176
+msgid "Reload"
+msgstr "再読み込み"
 
-#: src/ui/ghb.ui:2316
-msgid "Right Crop"
-msgstr "右クロップ"
+#: src/ui/ghb.ui:3033
+msgid ""
+"Reload the settings for the currently selected preset.\n"
+"Modifications will be discarded."
+msgstr ""
+"現在選択しているプリセットの設定を再読み込みします。\n"
+"変更は破棄されます。"
 
-#: src/ui/ghb.ui:2347
-msgid "<b>Resolution &amp; Scaling</b>"
-msgstr "<b>解像度 &amp; 拡大縮小</b>"
+#: src/ui/ghb.ui:3042
+msgid "Save New Preset"
+msgstr "新規プリセットとして保存"
 
-#: src/ui/ghb.ui:2365
+#: src/ui/ghb.ui:3045
+msgid "Save the current settings to a new Preset."
+msgstr "現在の設定を新しいプリセットとして保存します。"
+
+#: src/ui/ghb.ui:3068
+msgid "Resolution"
+msgstr "解像度"
+
+#: src/ui/ghb.ui:3094
 msgid "Resolution Limit:"
 msgstr "解像度制限:"
 
-#: src/ui/ghb.ui:2375
+#: src/ui/ghb.ui:3106
 msgid "Resolution limits for common video formats."
 msgstr "通常の映像形式で使う解像度制限です。"
 
-#: src/ui/ghb.ui:2388
+#: src/ui/ghb.ui:3131
 msgid "Maximum Size:"
 msgstr "最大サイズ:"
 
-#: src/ui/ghb.ui:2400
+#: src/ui/ghb.ui:3144
 msgid "This is the maximum width that the video will be stored at."
 msgstr "映像が保存される最大の幅です。"
 
-#: src/ui/ghb.ui:2425
+#: src/ui/ghb.ui:3163
 msgid "This is the maximum height that the video will be stored at."
 msgstr "映像が保存される最大の高さです。"
 
-#: src/ui/ghb.ui:2437
+#: src/ui/ghb.ui:3184
+msgid "Optimal Size"
+msgstr "最適なサイズ"
+
+#: src/ui/ghb.ui:3186
+msgid "Use highest resolution permitted by above settings."
+msgstr "上の設定で許される最大の解像度を使用する。"
+
+#: src/ui/ghb.ui:3193
+msgid "Allow Upscaling"
+msgstr "アップスケールを許可"
+
+#: src/ui/ghb.ui:3195
+msgid "If not enabled, scaled dimensions will be limited to source dimensions."
+msgstr "オンにしなければ、拡大縮小される解像度はソースの解像度に制限されます。"
+
+#: src/ui/ghb.ui:3220
 msgid "Anamorphic:"
 msgstr "アナモフィック:"
 
-#: src/ui/ghb.ui:2447
+#: src/ui/ghb.ui:3232
 msgid ""
 "<b>Anamorphic Modes:</b><small><tt>\n"
 "    Automatic - Use a pixel aspect ratio that maximizes\n"
@@ -806,145 +880,195 @@ msgstr ""
 "    None      - ピクセルアスペクト比を1:1に強制します。\n"
 "    Custom    - ピクセルアスペクト比を手入力します。</tt></small>"
 
-#: src/ui/ghb.ui:2464
+#: src/ui/ghb.ui:3260
 msgid "Pixel Aspect:"
 msgstr "ピクセルアスペクト比:"
 
-#: src/ui/ghb.ui:2475
+#: src/ui/ghb.ui:3272
 msgid ""
 "Pixel aspect defines the shape of the pixels.\n"
 "\n"
-"A 1:1 ratio defines a square pixel.  Other values define rectangular shapes.\n"
+"A 1:1 ratio defines a square pixel.  Other values define rectangular "
+"shapes.\n"
 "Players will scale the image in order to achieve the specified aspect."
 msgstr ""
 "ピクセルアスペクト比はピクセルの形状を定義します。\n"
 "\n"
-"比率 1:1 は正方形のピクセルを定義します。その他の値は長方形の形状を定義します。\n"
+"比率 1:1 は正方形のピクセルを定義します。その他の値は長方形の形状を定義しま"
+"す。\n"
 "プレーヤーは指定されたアスペクト比にするために画像をスケールします。"
 
-#: src/ui/ghb.ui:2490
+#: src/ui/ghb.ui:3283
 msgid ":"
 msgstr ":"
 
-#: src/ui/ghb.ui:2501
+#: src/ui/ghb.ui:3292
 msgid ""
 "Pixel aspect defines the shape of the pixels.\n"
-"A 1:1 ratio defines a square pixel.  Other values define rectangular shapes.\n"
+"A 1:1 ratio defines a square pixel.  Other values define rectangular "
+"shapes.\n"
 "Players will scale the image in order to achieve the specified aspect."
 msgstr ""
 "ピクセルアスペクト比はピクセルの形状を定義します。\n"
-"比率 1:1 は正方形のピクセルを定義します。その他の値は長方形の形状を定義します。\n"
+"比率 1:1 は正方形のピクセルを定義します。その他の値は長方形の形状を定義しま"
+"す。\n"
 "プレーヤーは指定されたアスペクト比にするために画像をスケールします。"
 
-#: src/ui/ghb.ui:2515
+#: src/ui/ghb.ui:3318
 msgid "Scaled Size:"
 msgstr "拡大縮小サイズ:"
 
-#: src/ui/ghb.ui:2526
+#: src/ui/ghb.ui:3330
 msgid ""
 "This is the width that the video will be stored at.\n"
-"The actual display dimensions will differ if the pixel aspect ratio is not 1:1."
+"The actual display dimensions will differ if the pixel aspect ratio is not "
+"1:1."
 msgstr ""
 "保存される動画の幅になります。\n"
-"ピクセルアスペクト比が 1:1 ではないとき、実際の表示サイズと異なる場合があります。"
+"ピクセルアスペクト比が 1:1 ではないとき、実際の表示サイズと異なる場合がありま"
+"す。"
 
-#: src/ui/ghb.ui:2539 src/ui/ghb.ui:2801
+#: src/ui/ghb.ui:3339 src/ui/ghb.ui:3413
 msgid "×"
 msgstr "×"
 
-#: src/ui/ghb.ui:2550
+#: src/ui/ghb.ui:3348
 msgid ""
 "This is the height that the video will be stored at.\n"
-"The actual display dimensions will differ if the pixel aspect ratio is not 1:1."
+"The actual display dimensions will differ if the pixel aspect ratio is not "
+"1:1."
 msgstr ""
 "保存される動画の高さになります。\n"
-"ピクセルアスペクト比が 1:1 ではないとき、実際の表示サイズと異なる場合があります。"
+"ピクセルアスペクト比が 1:1 ではないとき、実際の表示サイズと異なる場合がありま"
+"す。"
 
-#: src/ui/ghb.ui:2562
-msgid "Optimal Size"
-msgstr "最適なサイズ"
+#: src/ui/ghb.ui:3370
+msgid "Display"
+msgstr "表示"
 
-#: src/ui/ghb.ui:2564
-msgid "Use highest resolution permitted by above settings."
-msgstr "上の設定で許される最大の解像度を使用する。"
+#: src/ui/ghb.ui:3393 src/ui/ghb.ui:3470
+msgid "Display Size:"
+msgstr "表示サイズ:"
 
-#: src/ui/ghb.ui:2576
-msgid "Allow Upscaling"
-msgstr "アップスケールを許可"
-
-#: src/ui/ghb.ui:2578
-msgid ""
-"If not enabled, scaled dimensions will be limited to source dimensions."
-msgstr "オンにしなければ、拡大縮小される解像度はソースの解像度に制限されます。"
-
-#: src/ui/ghb.ui:2602
-msgid "<b>Borders</b>"
-msgstr "<b>境界線</b>"
-
-#: src/ui/ghb.ui:2621
-msgid "Fill:"
-msgstr "塗りつぶし:"
-
-#: src/ui/ghb.ui:2633
-msgid "Add a border around the video."
-msgstr "映像の周りに境界線を追加します。"
-
-#: src/ui/ghb.ui:2646
-msgid "Left Pad"
-msgstr "左埋め"
-
-#: src/ui/ghb.ui:2660
-msgid "Top Pad"
-msgstr "上埋め"
-
-#: src/ui/ghb.ui:2674
-msgid "Bottom Pad"
-msgstr "下埋め"
-
-#: src/ui/ghb.ui:2688
-msgid "Right Pad"
-msgstr "右埋め"
-
-#: src/ui/ghb.ui:2701
-msgid "Color:"
-msgstr "色:"
-
-#: src/ui/ghb.ui:2713
-msgid "Color of border added around video."
-msgstr "映像の周りに追加される境界線の色です。"
-
-#: src/ui/ghb.ui:2737
-msgid "<b>Final Dimensions</b>"
-msgstr "<b>最終解像度</b>"
-
-#: src/ui/ghb.ui:2789 src/ui/ghb.ui:2812 src/ui/ghb.ui:2825
+#: src/ui/ghb.ui:3405 src/ui/ghb.ui:3422 src/ui/ghb.ui:3445
 msgid "Changing the display size will stretch the video."
 msgstr "表示サイズを変えると映像は引き延ばされます。"
 
-#: src/ui/ghb.ui:2823 src/hb-backend.c:128 src/hb-backend.c:231
-#: src/hb-backend.c:315
+#: src/ui/ghb.ui:3443 src/hb-backend.c:157 src/hb-backend.c:260
+#: src/hb-backend.c:344 src/hb-backend.c:2658
 msgid "Automatic"
 msgstr "自動"
 
-#: src/ui/ghb.ui:2874
-msgid "Filters"
-msgstr "フィルター"
+#: src/ui/ghb.ui:3503
+msgid "Orientation"
+msgstr "向き"
 
-#: src/ui/ghb.ui:2884
+#: src/ui/ghb.ui:3529
+msgid "Rotation:"
+msgstr "回転:"
+
+#: src/ui/ghb.ui:3542
+msgid "Rotate the video clockwise in 90 degree increments."
+msgstr "映像を時計回りに 90°ずつ回転させます。"
+
+#: src/ui/ghb.ui:3568
+msgid "Flipping:"
+msgstr "反転:"
+
+#: src/ui/ghb.ui:3579
+msgid "Horizontal ⇌"
+msgstr "水平 "
+
+#: src/ui/ghb.ui:3581
+msgid "Flip video horizontally."
+msgstr "映像を水平に反転させます。"
+
+#: src/ui/ghb.ui:3602
+msgid "Cropping"
+msgstr "切り抜き"
+
+#: src/ui/ghb.ui:3628
+msgid "Cropping:"
+msgstr "切り取り:"
+
+#: src/ui/ghb.ui:3641
+msgid "How to apply crop settings."
+msgstr "切り取り設定をどう適用するかです。"
+
+#: src/ui/ghb.ui:3668
+msgid "Top Crop"
+msgstr "上クロップ"
+
+#: src/ui/ghb.ui:3682
+msgid "Left Crop"
+msgstr "左クロップ"
+
+#: src/ui/ghb.ui:3695
+msgid "Right Crop"
+msgstr "右クロップ"
+
+#: src/ui/ghb.ui:3708
+msgid "Bottom Crop"
+msgstr "下クロップ"
+
+#: src/ui/ghb.ui:3733
+msgid "Borders"
+msgstr "余白"
+
+#: src/ui/ghb.ui:3759
+msgid "Fill:"
+msgstr "塗りつぶし:"
+
+#: src/ui/ghb.ui:3773
+msgid "Add a border around the video."
+msgstr "映像の周りに境界線を追加します。"
+
+#: src/ui/ghb.ui:3800
+msgid "Top Pad"
+msgstr "上埋め"
+
+#: src/ui/ghb.ui:3813
+msgid "Left Pad"
+msgstr "左埋め"
+
+#: src/ui/ghb.ui:3826
+msgid "Right Pad"
+msgstr "右埋め"
+
+#: src/ui/ghb.ui:3839
+msgid "Bottom Pad"
+msgstr "下埋め"
+
+#: src/ui/ghb.ui:3870
+msgid "Color:"
+msgstr "色:"
+
+#: src/ui/ghb.ui:3884
+msgid "Color of border added around video."
+msgstr "映像の周りに追加される境界線の色です。"
+
+#: src/ui/ghb.ui:3940
+msgid "Interlacing"
+msgstr "インターレース"
+
+#: src/ui/ghb.ui:3966
 msgid "Detelecine:"
 msgstr "デテレシネ:"
 
-#: src/ui/ghb.ui:2895
+#: src/ui/ghb.ui:3979
 msgid ""
 "This filter removes 'combing' artifacts that are the result of telecining.\n"
 "\n"
-"Telecining is a process that adjusts film framerates that are 24fps to NTSC video frame rates which are 30fps."
+"Telecining is a process that adjusts film framerates that are 24fps to NTSC "
+"video frame rates which are 30fps."
 msgstr ""
-"このフィルターはテレシネの結果発生した 'コーミング' アーチファクトを除去します。\n"
+"このフィルターはテレシネの結果発生した 'コーミング' アーチファクトを除去しま"
+"す。\n"
 "\n"
-"テレシネとはフィルムのフレームレート 24fps を NTSC 映像のフレームレート 30fps に変換する作業です。"
+"テレシネとはフィルムのフレームレート 24fps を NTSC 映像のフレームレート "
+"30fps に変換する作業です。"
 
-#: src/ui/ghb.ui:2911 src/ui/ghb.ui:3337
+#: src/ui/ghb.ui:4007 src/ui/ghb.ui:4705
 msgid ""
 "Custom detelecine filter string format\n"
 "\n"
@@ -954,11 +1078,11 @@ msgstr ""
 "\n"
 "JunkLeft:JunkRight:JunkTop:JunkBottom:StrictBreaks:MetricPlane:Parity"
 
-#: src/ui/ghb.ui:2926
+#: src/ui/ghb.ui:4033
 msgid "Interlace Detection:"
 msgstr "インターレース検出:"
 
-#: src/ui/ghb.ui:2937
+#: src/ui/ghb.ui:4046
 msgid ""
 "This filter detects interlaced frames.\n"
 "\n"
@@ -967,9 +1091,10 @@ msgid ""
 msgstr ""
 "このフィルターでインターレースされたフレームを検出します。\n"
 "\n"
-"デインターレースフィルターが有効になっていれば、このフィルターでインターレースと検出されたフレームのみデインターレースされます。"
+"デインターレースフィルターが有効になっていれば、このフィルターでインターレー"
+"スと検出されたフレームのみデインターレースされます。"
 
-#: src/ui/ghb.ui:2952
+#: src/ui/ghb.ui:4074
 msgid ""
 "Custom interlace detection filter string format\n"
 "\n"
@@ -981,11 +1106,11 @@ msgstr ""
 "Mode:Spatial Metric:Motion Thresh:Spatial Thresh:Mask Filter Mode:\n"
 "Block Thresh: Block Width: Block Height"
 
-#: src/ui/ghb.ui:2968
+#: src/ui/ghb.ui:4101
 msgid "Deinterlace:"
 msgstr "デインターレース:"
 
-#: src/ui/ghb.ui:2979
+#: src/ui/ghb.ui:4114
 msgid ""
 "Choose decomb or deinterlace filter.\n"
 "\n"
@@ -997,7 +1122,7 @@ msgstr ""
 "デコームフィルイターはさまざまな補完アルゴリズムをサポートしています。\n"
 "デインターレースフィルターは古典的な YADIF になります。\n"
 
-#: src/ui/ghb.ui:3006
+#: src/ui/ghb.ui:4152
 msgid ""
 "Choose decomb or deinterlace filter options.\n"
 "\n"
@@ -1010,32 +1135,38 @@ msgstr ""
 "デコームフィルタはさまざまな補完アルゴリズムをサポートしています。\n"
 "デインターレースフィルタは古典的な YADIF になります。"
 
-#: src/ui/ghb.ui:3033
+#: src/ui/ghb.ui:4186
+msgid "Cleanup"
+msgstr "クリーンアップ"
+
+#: src/ui/ghb.ui:4212
 msgid "Deblock Filter:"
 msgstr "デブロックフィルタ:"
 
-#: src/ui/ghb.ui:3044
+#: src/ui/ghb.ui:4225
 msgid ""
 "The deblocking filter removes a common type of compression artifact.\n"
 "If your source exhibits 'blockiness', this filter may help clean it up."
 msgstr ""
 "デブロック化は圧縮による一般的なアーチファクトを除去します。\n"
-"ソースに 'ブロックノイズ' が見受けられた場合、このフィルターがきれいに仕上げてくれるかもしれません。"
+"ソースに 'ブロックノイズ' が見受けられた場合、このフィルターがきれいに仕上げ"
+"てくれるかもしれません。"
 
-#: src/ui/ghb.ui:3061 src/ui/ghb.ui:3141 src/ui/ghb.ui:3203 src/ui/ghb.ui:3281
-#: src/ui/ghb.ui:3720 src/hb-backend.c:4522 src/hb-backend.c:4547
+#: src/ui/ghb.ui:4254 src/ui/ghb.ui:4384 src/ui/ghb.ui:4473 src/ui/ghb.ui:4601
+#: src/ui/ghb.ui:5297 src/hb-backend.c:4622 src/hb-backend.c:4647
 msgid "Tune:"
 msgstr "チューン:"
 
-#: src/ui/ghb.ui:3068
+#: src/ui/ghb.ui:4267
 msgid ""
 "The deblocking filter removes a common type of compression artifact.\n"
 "    If your source exhibits 'blockiness', this filter may help clean it up."
 msgstr ""
 "デブロックフィルタは圧縮で起こる一般的な生成物を除去します。\n"
-"ソースに 'ブロックノイズ' が見受けられた場合、このフィルターがきれいに仕上げてくれるかもしれません。"
+"ソースに 'ブロックノイズ' が見受けられた場合、このフィルターがきれいに仕上げ"
+"てくれるかもしれません。"
 
-#: src/ui/ghb.ui:3077 src/ui/ghb.ui:3219
+#: src/ui/ghb.ui:4293 src/ui/ghb.ui:4512
 msgid ""
 "Custom deblock filter string format\n"
 "\n"
@@ -1045,31 +1176,35 @@ msgstr ""
 "\n"
 "strength=weak|strong:thresh=0-100:blocksize=4-512"
 
-#: src/ui/ghb.ui:3094
+#: src/ui/ghb.ui:4319
 msgid "Denoise Filter:"
 msgstr "デノイズフィルター:"
 
-#: src/ui/ghb.ui:3105
+#: src/ui/ghb.ui:4332
 msgid ""
 "Denoise filtering reduces or removes the appearance of noise and grain.\n"
-"Film grain and other types of high frequency noise are difficult to compress.\n"
+"Film grain and other types of high frequency noise are difficult to "
+"compress.\n"
 "Using this filter on such sources can result in smaller file sizes."
 msgstr ""
 "デノイズフィルターはノイズやグレインの発生を抑えるか除去します。\n"
 "フィルムグレインやその他の高周波ノイズを圧縮することは困難です。\n"
-"このフィルターを使用することでそのようなソースでもファイルサイズを抑えることができます。"
+"このフィルターを使用することでそのようなソースでもファイルサイズを抑えること"
+"ができます。"
 
-#: src/ui/ghb.ui:3130 src/ui/ghb.ui:3148
+#: src/ui/ghb.ui:4368 src/ui/ghb.ui:4391
 msgid ""
 "Denoise filtering reduces or removes the appearance of noise and grain.\n"
-"    Film grain and other types of high frequency noise are difficult to compress.\n"
+"    Film grain and other types of high frequency noise are difficult to "
+"compress.\n"
 "    Using this filter on such sources can result in smaller file sizes."
 msgstr ""
 "デノイズフィルタはノイズやグレインの発生を抑え除去します。\n"
 "フィルムグレインやその他の高周波ノイズを圧縮することは困難です。\n"
-"このフィルターを使用することでそのようなソースでもファイルサイズを抑えることができます。"
+"このフィルターを使用することでそのようなソースでもファイルサイズを抑えること"
+"ができます。"
 
-#: src/ui/ghb.ui:3158 src/ui/ghb.ui:3297
+#: src/ui/ghb.ui:4405 src/ui/ghb.ui:4621
 msgid ""
 "Custom denoise filter string format\n"
 "\n"
@@ -1079,11 +1214,11 @@ msgstr ""
 "\n"
 "SpatialLuma:SpatialChroma:TemporalLuma:TemporalChroma"
 
-#: src/ui/ghb.ui:3175
+#: src/ui/ghb.ui:4431
 msgid "Chroma Smooth Filter:"
 msgstr "クロマスムーズフィルタ:"
 
-#: src/ui/ghb.ui:3186
+#: src/ui/ghb.ui:4444
 msgid ""
 "The chroma smooth filter removes common color artifacts.\n"
 "Lower resolution analog source content may benefit from this filter."
@@ -1091,7 +1226,7 @@ msgstr ""
 "クロマスムーズフィルタは色のノイズを低減します。\n"
 "低解像度のアナログソースに適しています。"
 
-#: src/ui/ghb.ui:3210
+#: src/ui/ghb.ui:4486
 msgid ""
 "The chroma smooth filter removes common color artifacts.\n"
 "    Lower resolution analog source content may benefit from this filter."
@@ -1099,17 +1234,19 @@ msgstr ""
 "クロマスムーズフィルタは色のノイズを低減します。\n"
 "低解像度のアナログソースに適しています。"
 
-#: src/ui/ghb.ui:3236
+#: src/ui/ghb.ui:4538
 msgid "Sharpen Filter:"
 msgstr "シャープ化フィルター:"
 
-#: src/ui/ghb.ui:3247
+#: src/ui/ghb.ui:4551
 msgid ""
 "Sharpen filtering enhances edges and other\n"
 "high frequency components in the video."
-msgstr "シャープ化フィルターは映像内のエッジやその他高周波数のコンポーネントを向上させます。"
+msgstr ""
+"シャープ化フィルターは映像内のエッジやその他高周波数のコンポーネントを向上さ"
+"せます。"
 
-#: src/ui/ghb.ui:3271 src/ui/ghb.ui:3288
+#: src/ui/ghb.ui:4586 src/ui/ghb.ui:4608
 msgid ""
 "Sharpen filtering enhances edges and other\n"
 "    high frequency components in the video."
@@ -1117,39 +1254,39 @@ msgstr ""
 "シャープ化フィルタは映像内の輪郭やその他\n"
 "高周波部分の品質を良くします。"
 
-#: src/ui/ghb.ui:3314
+#: src/ui/ghb.ui:4641
+msgid "Color"
+msgstr "色"
+
+#: src/ui/ghb.ui:4667
 msgid "Colorspace:"
 msgstr "色空間:"
 
-#: src/ui/ghb.ui:3325
+#: src/ui/ghb.ui:4680
 msgid "Translate the colorspace of the source."
 msgstr "ソースの色空間を変換します。"
 
-#: src/ui/ghb.ui:3351 src/hb-backend.c:4991
+#: src/ui/ghb.ui:4725 src/hb-backend.c:5091
 msgid "Grayscale"
 msgstr "グレースケール"
 
-#: src/ui/ghb.ui:3353
+#: src/ui/ghb.ui:4727
 msgid "If enabled, filter colour components out of video."
 msgstr "このオプションを有効にすると、動画から色成分が除去されます。"
 
-#: src/ui/ghb.ui:3370 src/callbacks.c:5831
-msgid "Video"
-msgstr "ビデオ"
-
-#: src/ui/ghb.ui:3385
+#: src/ui/ghb.ui:4799
 msgid "Video Encoder:"
 msgstr "ビデオエンコーダー:"
 
-#: src/ui/ghb.ui:3395
+#: src/ui/ghb.ui:4811
 msgid "Available video encoders."
 msgstr "利用可能なビデオエンコーダーです。"
 
-#: src/ui/ghb.ui:3406
+#: src/ui/ghb.ui:4837
 msgid "Framerate:"
 msgstr "フレームレート:"
 
-#: src/ui/ghb.ui:3416
+#: src/ui/ghb.ui:4849
 msgid ""
 "Output framerate.\n"
 "\n"
@@ -1158,21 +1295,22 @@ msgid ""
 msgstr ""
 "出力フレームレートです。\n"
 "\n"
-"'ソースと同じ' が推奨です。ソースビデオが可変フレームレートの場合、'ソースと同じ' にしておけばそれを維持します。"
+"'ソースと同じ' が推奨です。ソースビデオが可変フレームレートの場合、'ソースと"
+"同じ' にしておけばそれを維持します。"
 
-#: src/ui/ghb.ui:3432
+#: src/ui/ghb.ui:4872
 msgid "Constant Framerate"
 msgstr "固定フレームレート"
 
-#: src/ui/ghb.ui:3433
+#: src/ui/ghb.ui:4873
 msgid "Enables constant framerate output."
 msgstr "固定フレームレート出力を有効にします。"
 
-#: src/ui/ghb.ui:3440
+#: src/ui/ghb.ui:4880
 msgid "Peak Framerate (VFR)"
 msgstr "ピークフレームレート (VFR)"
 
-#: src/ui/ghb.ui:3441
+#: src/ui/ghb.ui:4881
 msgid ""
 "Enables variable framerate output with a peak\n"
 "    rate determined by the framerate setting.\n"
@@ -1184,11 +1322,11 @@ msgstr ""
 "\n"
 "これはいくつかのプレーヤーでは互換性がありません。"
 
-#: src/ui/ghb.ui:3452
+#: src/ui/ghb.ui:4892
 msgid "Variable Framerate"
 msgstr "可変フレームレート"
 
-#: src/ui/ghb.ui:3453
+#: src/ui/ghb.ui:4893
 msgid ""
 "Enables variable framerate output.\n"
 "\n"
@@ -1198,27 +1336,34 @@ msgstr ""
 "\n"
 "これは一部のプレーヤーと互換性がありません。"
 
-#: src/ui/ghb.ui:3470
+#: src/ui/ghb.ui:4922
 msgid "Color Range:"
 msgstr "色域:"
 
-#: src/ui/ghb.ui:3481
+#: src/ui/ghb.ui:4935
 msgid ""
 "Color Range. Determines the values of the reference black and white. Set to "
 "limited to maximize compatibility."
-msgstr "色域は、黒と白の値を決定します。互換性を最大化するには、限定に設定します。"
+msgstr ""
+"色域は、黒と白の値を決定します。互換性を最大化するには、限定に設定します。"
 
-#: src/ui/ghb.ui:3501
-msgid "Constant Quality:"
-msgstr "画質指定:"
+#: src/ui/ghb.ui:5000 src/ui/ghb.ui:5097 src/ui/ghb.ui:5830
+#: src/audiohandler.c:1786
+msgid "Quality"
+msgstr "音質"
 
-#: src/ui/ghb.ui:3502
+#: src/ui/ghb.ui:5020
+msgid "Constant Quality"
+msgstr "固定品質"
+
+#: src/ui/ghb.ui:5021
 msgid ""
 "Set the desired quality factor.\n"
 "  The encoder targets a certain quality.\n"
 "  The scale used by each video encoder is different.\n"
 "\n"
-"  x264's scale is logarithmic and lower values correspond to higher quality.\n"
+"  x264's scale is logarithmic and lower values correspond to higher "
+"quality.\n"
 "  So small decreases in value will result in progressively larger increases\n"
 "  in the resulting file size.  A value of 0 means lossless and will result\n"
 "  in a file size that is larger than the original source, unless the source\n"
@@ -1239,7 +1384,28 @@ msgstr ""
 "FFMpeg および Theora の場合はより直線的です。\n"
 "これらエンコーダーにロスレスモードはありません。"
 
-#: src/ui/ghb.ui:3541
+#: src/ui/ghb.ui:5040
+msgid "Average Bitrate"
+msgstr "平均ビットレート"
+
+#: src/ui/ghb.ui:5041 src/ui/ghb.ui:5134
+msgid ""
+"Set the average bitrate.\n"
+"\n"
+"The instantaneous bitrate can be much higher or lower at any point in time.\n"
+"But the average over a long duration will be the value set here.  If you "
+"need\n"
+"to limit instantaneous bitrate, look into x264's vbv-bufsize and vbv-maxrate "
+"settings."
+msgstr ""
+"平均ビットレートで指定します。\n"
+"\n"
+"瞬間のビットレートはそのときの映像によって大きく変化しますが、平均するとだい"
+"たいこの値になります。\n"
+"ビットレートの最大値を制限したい場合は、x264 の vbv-bufsize および vbv-"
+"maxrate 設定を調べてください。"
+
+#: src/ui/ghb.ui:5082
 msgid ""
 "Set the desired quality factor.\n"
 "The encoder targets a certain quality.\n"
@@ -1258,41 +1424,27 @@ msgstr ""
 "エンコーダーはその画質を目標に処理します。\n"
 "エンコーダーによって数値の意味が異なります。\n"
 "\n"
-"x264 では対数的であり、値が小さいほど高い画質になります。すなわち、値を小さくするとファイルサイズが大きくなります。値 0 はロスレスを意味し、出力ファイルサイズは、オリジナルもロスレスでないかぎり、オリジナルより大きくなります。\n"
+"x264 では対数的であり、値が小さいほど高い画質になります。すなわち、値を小さく"
+"するとファイルサイズが大きくなります。値 0 はロスレスを意味し、出力ファイルサ"
+"イズは、オリジナルもロスレスでないかぎり、オリジナルより大きくなります。\n"
 "\n"
 "FFMpeg および Theora の場合はより直線的です。\n"
 "これらエンコーダーにロスレスモードはありません。"
 
-#: src/ui/ghb.ui:3557 src/ui/ghb.ui:7073 src/audiohandler.c:1790
-msgid "Quality"
-msgstr "音質"
+#: src/ui/ghb.ui:5120
+msgid "Average bitrate (kbps)"
+msgstr "平均ビットレート (kbps)"
 
-#: src/ui/ghb.ui:3568
-msgid "Bitrate (kbps):    "
-msgstr "ビットレート指定 (kbps):"
-
-#: src/ui/ghb.ui:3569 src/ui/ghb.ui:3586
-msgid ""
-"Set the average bitrate.\n"
-"\n"
-"The instantaneous bitrate can be much higher or lower at any point in time.\n"
-"But the average over a long duration will be the value set here.  If you need\n"
-"to limit instantaneous bitrate, look into x264's vbv-bufsize and vbv-maxrate settings."
-msgstr ""
-"平均ビットレートで指定します。\n"
-"\n"
-"瞬間のビットレートはそのときの映像によって大きく変化しますが、平均するとだいたいこの値になります。\n"
-"ビットレートの最大値を制限したい場合は、x264 の vbv-bufsize および vbv-maxrate 設定を調べてください。"
-
-#: src/ui/ghb.ui:3615
+#: src/ui/ghb.ui:5163
 msgid "Multi-Pass Encoding"
 msgstr "複数パスエンコード"
 
-#: src/ui/ghb.ui:3617
+#: src/ui/ghb.ui:5165
 msgid ""
 "Perform Multi Pass Encoding.\n"
 "\n"
-"The 'Bitrate' option is prerequisite. During the analysis passes, statistics about\n"
+"The 'Bitrate' option is prerequisite. During the analysis passes, statistics "
+"about\n"
 "the video are collected.  Then in the final pass, those statistics are used\n"
 "to make bitrate allocation decisions."
 msgstr ""
@@ -1302,42 +1454,52 @@ msgstr ""
 "映像の統計情報を採取します。最後のパスで統計情報を利用し\n"
 "ビットレートの割り当てが行われます。"
 
-#: src/ui/ghb.ui:3628
+#: src/ui/ghb.ui:5176
 msgid "Turbo Analysis Pass"
 msgstr "解析パスの高速化"
 
-#: src/ui/ghb.ui:3630
+#: src/ui/ghb.ui:5178
 msgid ""
 "During the analysis pass of a multi pass encode, use settings that speed "
 "things along."
 msgstr "複数パスエンコードの内、解析パスで、高速化の設定が行われます。"
 
-#: src/ui/ghb.ui:3675
+#: src/ui/ghb.ui:5200
+msgid "Encoder Options"
+msgstr "エンコーダーのオプション"
+
+#: src/ui/ghb.ui:5259
 msgid ""
-"Adjusts encoder settings to trade off compression efficiency against encoding speed.\n"
+"Adjusts encoder settings to trade off compression efficiency against "
+"encoding speed.\n"
 "\n"
 "This establishes your default encoder settings.\n"
 "Tunes, profiles, levels and extra options string will be applied to this.\n"
-"You should generally set this option to the slowest you can bear since slower\n"
+"You should generally set this option to the slowest you can bear since "
+"slower\n"
 "settings will result in better quality or smaller files.\n"
 "\n"
-"Adjust the slider to the right to increase compression efficiency at the expense of encoding speed,\n"
-"or to the left to increase encoding speed at the expense of compression efficiency."
+"Adjust the slider to the right to increase compression efficiency at the "
+"expense of encoding speed,\n"
+"or to the left to increase encoding speed at the expense of compression "
+"efficiency."
 msgstr ""
 "エンコーダー設定を調節して圧縮効率とエンコード速度のバランスを取ります。\n"
 "\n"
 "これは基本のエンコーダー設定です。\n"
-"チューニング、プロファイル、レベルや他のオプションはこの設定に対して適用されます。\n"
-"品質がより高く、小さいファイルになるよう、通常は可能な限り遅いものを選ぶことをお勧めします。\n"
+"チューニング、プロファイル、レベルや他のオプションはこの設定に対して適用され"
+"ます。\n"
+"品質がより高く、小さいファイルになるよう、通常は可能な限り遅いものを選ぶこと"
+"をお勧めします。\n"
 "\n"
 "スライダーを右に動かすとエンコード速度を犠牲にして圧縮効率が向上し、\n"
 "逆に左に動かすと圧縮効率を犠牲にしてエンコード速度が上がります。"
 
-#: src/ui/ghb.ui:3693
+#: src/ui/ghb.ui:5272
 msgid "Encoder Preset"
 msgstr "エンコーダープリセット"
 
-#: src/ui/ghb.ui:3730
+#: src/ui/ghb.ui:5309
 msgid ""
 "Tune settings to optimize for common scenarios.\n"
 "\n"
@@ -1347,13 +1509,15 @@ msgid ""
 msgstr ""
 "チューン設定はよくある状況を最適化します。\n"
 "\n"
-"これは特定のソース特性の効率や、出力ファイルの特性の設定を改善します。変更はプリセットのあとに適用されますが、その他すべてのパラメーターより先に適用されます。"
+"これは特定のソース特性の効率や、出力ファイルの特性の設定を改善します。変更は"
+"プリセットのあとに適用されますが、その他すべてのパラメーターより先に適用され"
+"ます。"
 
-#: src/ui/ghb.ui:3744
+#: src/ui/ghb.ui:5333 src/hb-backend.c:2664
 msgid "Fast Decode"
 msgstr "高速デコード"
 
-#: src/ui/ghb.ui:3746
+#: src/ui/ghb.ui:5335
 msgid ""
 "Reduce decoder CPU usage.\n"
 "\n"
@@ -1361,13 +1525,14 @@ msgid ""
 msgstr ""
 "デコーダーの CPU 使用率を抑制します。\n"
 "\n"
-"あなたのデバイスが再生に悪戦苦闘している場合 (フレームドロップなど) に設定してみてください。"
+"あなたのデバイスが再生に悪戦苦闘している場合 (フレームドロップなど) に設定し"
+"てみてください。"
 
-#: src/ui/ghb.ui:3761
+#: src/ui/ghb.ui:5346 src/hb-backend.c:2665
 msgid "Zero Latency"
 msgstr "ゼロレイテンシ"
 
-#: src/ui/ghb.ui:3763
+#: src/ui/ghb.ui:5348
 msgid ""
 "Minimize latency between input to encoder and output of decoder.\n"
 "\n"
@@ -1380,13 +1545,14 @@ msgstr ""
 "\n"
 "これはライブストリーム配信に有用です。\n"
 "\n"
-"HandBrake はライブストリーム配信用途には適していないので、この設定もあまり役に立ちません。"
+"HandBrake はライブストリーム配信用途には適していないので、この設定もあまり役"
+"に立ちません。"
 
-#: src/ui/ghb.ui:3781
+#: src/ui/ghb.ui:5380
 msgid "Profile:"
 msgstr "プロファイル:"
 
-#: src/ui/ghb.ui:3791
+#: src/ui/ghb.ui:5392
 msgid ""
 "Sets and ensures compliance with the specified profile.\n"
 "\n"
@@ -1396,11 +1562,11 @@ msgstr ""
 "\n"
 "他のすべての設定を上書きします。"
 
-#: src/ui/ghb.ui:3804
+#: src/ui/ghb.ui:5421
 msgid "Level:"
 msgstr "レベル:"
 
-#: src/ui/ghb.ui:3814
+#: src/ui/ghb.ui:5433
 msgid ""
 "Sets and ensures compliance with the specified level.\n"
 "\n"
@@ -1410,971 +1576,222 @@ msgstr ""
 "\n"
 "他のすべての設定を上書きします。"
 
-#: src/ui/ghb.ui:3830
+#: src/ui/ghb.ui:5458
 msgid "Additional Options:"
 msgstr "追加のオプション:"
 
-#: src/ui/ghb.ui:3870
-msgid "Audio"
-msgstr "オーディオ"
-
-#: src/ui/ghb.ui:3887
+#: src/ui/ghb.ui:5526
 msgid "Add audio tracks to the list"
 msgstr "オーディオトラックをリストに追加"
 
-#: src/ui/ghb.ui:3899
-msgid "Show audio default selection options"
-msgstr "既定の音声選択オプションを表示する"
-
-#: src/ui/ghb.ui:3913 src/ui/ghb.ui:4067
-msgid "Selection Behavior…"
-msgstr "選択方法..."
-
-#: src/ui/ghb.ui:3922
-msgid "Reload all audio settings from defaults"
-msgstr "すべてのオーディオ設定をデフォルトから再読み込みします"
-
-#: src/ui/ghb.ui:3951
-msgid "Remove the selected audio track"
-msgstr "選択したオーディオトラックを除去"
-
-#: src/ui/ghb.ui:3965 src/ui/ghb.ui:4119 src/ui/ghb.ui:4765 src/ui/ghb.ui:5041
-msgid "Remove"
-msgstr "除去"
-
-#: src/ui/ghb.ui:3974
-msgid "Remove all audio tracks"
-msgstr "全オーディオトラックを除去"
-
-#: src/ui/ghb.ui:3988 src/ui/ghb.ui:4142
-msgid "Clear"
-msgstr "クリア"
-
-#: src/ui/ghb.ui:4024
-msgid "Subtitles"
-msgstr "字幕"
-
-#: src/ui/ghb.ui:4040
+#: src/ui/ghb.ui:5537 src/ui/ghb.ui:6130
 msgid "Tracks"
 msgstr "トラック"
 
-#: src/ui/ghb.ui:4041
-msgid "Add subtitle tracks to the list"
-msgstr "字幕トラックをリストに追加"
-
-#: src/ui/ghb.ui:4053
-msgid "Show subtitle default selection options"
-msgstr "既定の字幕選択オプションを表示する"
-
-#: src/ui/ghb.ui:4076
-msgid "Reload all subtitle settings from defaults"
-msgstr "すべての字幕設定をデフォルトから再読込します"
-
-#: src/ui/ghb.ui:4105
-msgid "Remove the selected subtitle track"
-msgstr "選択した字幕トラックを除去"
-
-#: src/ui/ghb.ui:4128
-msgid "Remove all subtitle tracks"
-msgstr "全字幕トラックを除去"
-
-#: src/ui/ghb.ui:4178
-msgid "Chapters"
-msgstr "チャプター"
-
-#: src/ui/ghb.ui:4189 src/callbacks.c:2521 src/queuehandler.c:215
-msgid "Chapter Markers"
-msgstr "チャプターマーカー"
-
-#: src/ui/ghb.ui:4191
-msgid "Add chapter markers to output file."
-msgstr "出力ファイルにチャプターマーカーを追加します。"
-
-#: src/ui/ghb.ui:4198
-msgid "Import Chapters"
-msgstr "チャプターのインポート"
-
-#: src/ui/ghb.ui:4200
-msgid "Import chapter list from an XML file"
-msgstr "XMLファイルからチャプターリストをインポートします"
-
-#: src/ui/ghb.ui:4208
-msgid "Export Chapters"
-msgstr "チャプターのエクスポート"
-
-#: src/ui/ghb.ui:4210
-msgid "Export chapter list as an XML file"
-msgstr "XMLファイルからチャプターリストをエクスポートします"
-
-#: src/ui/ghb.ui:4226
-msgid "Index"
-msgstr "インデックス"
-
-#: src/ui/ghb.ui:4240
-msgid "Duration"
-msgstr "時間"
-
-#: src/ui/ghb.ui:4246
-msgid "Title"
-msgstr "タイトル"
-
-#: src/ui/ghb.ui:4272
-msgid "Tags"
-msgstr "タグ"
-
-#: src/ui/ghb.ui:4310
-msgid "Actors:"
-msgstr "出演者:"
-
-#: src/ui/ghb.ui:4338
-msgid "Director:"
-msgstr "監督:"
-
-#: src/ui/ghb.ui:4366
-msgid "Release Date:"
-msgstr "公開日:"
-
-#: src/ui/ghb.ui:4394
-msgid "Comment:"
-msgstr "コメント:"
-
-#: src/ui/ghb.ui:4422
-msgid "Genre:"
-msgstr "ジャンル:"
-
-#: src/ui/ghb.ui:4450 src/ui/ghb.ui:6250 src/ui/ghb.ui:6402
-msgid "Description:"
-msgstr "説明:"
-
-#: src/ui/ghb.ui:4478
-msgid "Plot:"
-msgstr "プロット:"
-
-#: src/ui/ghb.ui:4529
-msgid "<b>Save As:</b>"
-msgstr "<b>ファイル名:</b>"
-
-#: src/ui/ghb.ui:4541
-msgid "Destination filename for your encode."
-msgstr "エンコードファイルのファイル名です。"
-
-#: src/ui/ghb.ui:4555
-msgid "<b>To:</b>"
-msgstr "<b>保存先:</b>"
-
-#: src/ui/ghb.ui:4566
-msgid "Destination directory for your encode."
-msgstr "エンコードファイルを保存するディレクトリです。"
-
-#: src/ui/ghb.ui:4568 src/title-add.c:480
-msgid "Destination Directory"
-msgstr "保存先ディレクトリ"
-
-#: src/ui/ghb.ui:4647
-msgid "Subtitle Selection Behavior"
-msgstr "字幕選択方法"
-
-#: src/ui/ghb.ui:4673 src/ui/ghb.ui:4955
-msgid "Track Selection Behavior:"
-msgstr "トラック選択方法："
-
-#: src/ui/ghb.ui:4684
-msgid "Choose which subtitle tracks of the source media are used."
-msgstr "ソースメディアのどの字幕トラックを使用するかを選択します。"
-
-#: src/ui/ghb.ui:4734
-msgid ""
-"Create a list of languages you would like to select subtitles for.\n"
-"  Tracks matching these languages will be selected using the chosen Selection Behavior.\n"
-"\n"
-"  The first language in this list is your \"preferred\" language and will be used\n"
-"  for determining subtitle selection settings when there is foreign audio."
-msgstr ""
-"字幕に使用したい言語のリストを作成します。\n"
-"これらの言語と一致したトラックが選択方法で選ばれます。\n"
-"\n"
-"リストの1つ目が優先言語となり、外国語音声がない時の字幕選択設定で使用されます。"
-
-#: src/ui/ghb.ui:4752 src/ui/ghb.ui:5028 src/ui/ghb.ui:5440
-msgid "Add"
-msgstr "追加"
-
-#: src/ui/ghb.ui:4778 src/ui/ghb.ui:5054
-msgid "Available Languages"
-msgstr "利用可能な言語"
-
-#: src/ui/ghb.ui:4787 src/ui/ghb.ui:5063
-msgid "Selected Languages"
-msgstr "選択した言語"
-
-#: src/ui/ghb.ui:4797
-msgid "Preferred Language: None"
-msgstr "既定の言語: なし"
-
-#: src/ui/ghb.ui:4814
-msgid "Add Foreign Audio Scan Pass"
-msgstr "吹き替え字幕スキャンパスの追加"
-
-#: src/ui/ghb.ui:4816
-msgid ""
-"Add \"Foreign Audio Scan\" when the default audio track is your preferred language.\n"
-"  This search pass finds short sequences of foreign audio and provides subtitles for them.\n"
-"\n"
-"  This option requires a language to be set in the Selected Languages list."
-msgstr ""
-"既定のオーディオトラックが第一言語でないときに\"吹き替え字幕スキャン\"を追加します。\n"
-"外国語音声を探し、その字幕を作成します。\n"
-"\n"
-"このオプションは言語選択リストで言語を設定しておく必要があります。"
-
-#: src/ui/ghb.ui:4827
-msgid "Add subtitle track if default audio is foreign"
-msgstr "デフォルト音声が外国語のとき字幕トラックを追加する"
-
-#: src/ui/ghb.ui:4829
-msgid ""
-"When the default audio track is not your preferred language, add a subtitle track.\n"
-"\n"
-"  This option requires a language to be set in the Selected Languages list."
-msgstr ""
-"既定のオーディオトラックが優先言語でないとき、字幕トラックを追加します。\n"
-"\n"
-"このオプションは選択言語リストが設定されている必要があります。"
-
-#: src/ui/ghb.ui:4839
-msgid "Add Closed Captions when available"
-msgstr "クローズドキャプションが利用できれば追加する"
-
-#: src/ui/ghb.ui:4841
-msgid ""
-"Closed captions are text subtitles that can be added to any container as a "
-"soft subtitle track"
-msgstr "クローズドキャプションはあらゆるコンテナーにソフト字幕トラックとして追加できるテキスト字幕です。"
-
-#: src/ui/ghb.ui:4848 src/ui/ghb.ui:5298
-msgid "Passthru track names"
-msgstr "トラック名パススルー"
-
-#: src/ui/ghb.ui:4850
-msgid "Preserve the source track names"
-msgstr "ソースのトラック名を残す"
-
-#: src/ui/ghb.ui:4861
-msgid "Burn-In Behavior*:"
-msgstr "焼き付け方法*:"
-
-#: src/ui/ghb.ui:4868
-msgid ""
-"Set the behavior of subtitle \"Burn-In\".\n"
-"\n"
-"  Burned-In subtitles are part of the video and can not be disabled during playback.\n"
-"  Only one subtitle track can be burned! Since conflicts can occur, the first chosen wins."
-msgstr ""
-"\"焼き込み\"字幕の動作を設定します。\n"
-"\n"
-"焼き込み字幕は映像の一部であり、再生中に無効化することができません。\n"
-"字幕トラックは1つのみ焼き込みできます！競合した場合、最初に選ばれたものを使用します。"
-
-#: src/ui/ghb.ui:4883
-msgid "Burn-In for deficient players*:"
-msgstr "不完全なプレーヤー用の焼き付け*:"
-
-#: src/ui/ghb.ui:4889
-msgid "DVD Subtitles"
-msgstr "DVD 字幕"
-
-#: src/ui/ghb.ui:4891
-msgid ""
-"Burn the first selected DVD subtitle track. All other DVD subtitle tracks will be discarded.\n"
-"  Use this option if your player software or device does not support DVD subtitles.\n"
-"\n"
-"  Only one subtitle track can be burned! Since conflicts can occur, the first chosen wins."
-msgstr ""
-"1つ目に選択されたDVD字幕トラックを焼き込みます。他のDVD字幕は全て破棄されます。\n"
-"再生ソフトウェアやデバイスがDVD字幕をサポートしていない場合のみ、このオプションを使用してください。\n"
-"\n"
-"字幕トラックは1つのみ焼き込みできます！競合した場合、最初に選ばれたものを使用します。"
-
-#: src/ui/ghb.ui:4901
-msgid "Blu-ray Subtitles"
-msgstr "Blu-ray 字幕"
-
-#: src/ui/ghb.ui:4903
-msgid ""
-"Burn the first selected Blu-ray subtitle track. All other Blu-ray subtitle tracks will be discarded.\n"
-"  Use this option if your player software or device does not support Blu-ray subtitles.\n"
-"\n"
-"  Only one subtitle track can be burned! Since conflicts can occur, the first chosen wins."
-msgstr ""
-"1つ目に選択されたBlu-ray字幕トラックを焼き込みます。他のBlu-ray字幕は全て破棄されます。\n"
-"再生ソフトウェアやデバイスがBlu-ray字幕をサポートしていない場合のみ、このオプションを使用してください。\n"
-"\n"
-"字幕トラックは1つのみ焼き込みできます！ 競合した場合、最初に選ばれたものを使用します。"
-
-#: src/ui/ghb.ui:4916
-msgid ""
-"<small>* Only one of the above subtitle burn options will be applied, "
-"starting with the top.</small>"
-msgstr "<small>* これらのうち、先頭から見てひとつの字幕焼き付けオプションのみ適用されます。</small>"
-
-#: src/ui/ghb.ui:4917
-msgid ""
-"Only one subtitle track can be burned! Since conflicts can occur, the first "
-"chosen wins."
-msgstr "焼き付けることのできる字幕はひとつだけです。複数選択されていた場合は先頭に選択されたものが採用されます。"
-
-#: src/ui/ghb.ui:4925
-msgid "Audio Selection Behavior"
-msgstr "オーディオ選択方法"
-
-#: src/ui/ghb.ui:4966
-msgid "Choose which audio tracks of the source media are used."
-msgstr "ソースメディアのどの音声トラックを使用するかを選択してください。"
-
-#: src/ui/ghb.ui:5014
-msgid ""
-"Create a list of languages you would like to select audio for.\n"
-"Tracks matching these languages will be selected using the chosen Selection Behavior."
-msgstr ""
-"音声に使用したい言語のリストを作成します。\n"
-"これらの言語と一致したトラックが「選択方法」で指定された方法で選ばれます。"
-
-#: src/ui/ghb.ui:5087
-msgid "Auto Passthru:"
-msgstr "自動パススルー:"
-
-#: src/ui/ghb.ui:5096
-msgid "MP2"
-msgstr "MP2"
-
-#: src/ui/ghb.ui:5098
-msgid ""
-"Enable this if your playback device supports MP2.\n"
-"This permits MP2 passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"お使いの再生デバイスがMP2をサポートしている場合に有効化してください。\n"
-"これは自動パススルー選択が有効な時にMP2をパススルー出来るようにします。"
-
-#: src/ui/ghb.ui:5111
-msgid "MP3"
-msgstr "MP3"
-
-#: src/ui/ghb.ui:5113
-msgid ""
-"Enable this if your playback device supports MP3.\n"
-"This permits MP3 passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"お使いの再生デバイスがMP3をサポートしている場合に有効化してください。\n"
-"これは自動パススルー選択が有効な時にMP3をパススルー出来るようにします。"
-
-#: src/ui/ghb.ui:5126
-msgid "AC-3"
-msgstr "AC-3"
-
-#: src/ui/ghb.ui:5128
-msgid ""
-"Enable this if your playback device supports AC-3.\n"
-"This permits AC-3 passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"お使いの再生デバイスがAC-3をサポートしている場合に有効化してください。\n"
-"これは自動パススルー選択が有効な時にAC-3をパススルー出来るようにします。"
-
-#: src/ui/ghb.ui:5141
-msgid "EAC-3"
-msgstr "EAC-3"
-
-#: src/ui/ghb.ui:5143
-msgid ""
-"Enable this if your playback device supports EAC-3.\n"
-"This permits EAC-3 passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"お使いの再生デバイスがEAC-3をサポートしている場合に有効化してください。\n"
-"これは自動パススルー選択が有効な時にEAC-3をパススルー出来るようにします。"
-
-#: src/ui/ghb.ui:5156
-msgid "DTS"
-msgstr "DTS"
-
-#: src/ui/ghb.ui:5158
-msgid ""
-"Enable this if your playback device supports DTS.\n"
-"This permits DTS passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"お使いの再生デバイスがDTSをサポートしている場合に有効化してください。\n"
-"これは自動パススルー選択が有効な時にDTSをパススルー出来るようにします。"
-
-#: src/ui/ghb.ui:5171
-msgid "DTS-HD"
-msgstr "DTS-HD"
-
-#: src/ui/ghb.ui:5173
-msgid ""
-"Enable this if your playback device supports DTS-HD.\n"
-"This permits DTS-HD passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"お使いの再生デバイスがDTS-HDをサポートしている場合に有効化してください。\n"
-"これは自動パススルー選択が有効な時にDTS-HDをパススルー出来るようにします。"
-
-#: src/ui/ghb.ui:5186
-msgid "TrueHD"
-msgstr "TrueHD"
-
-#: src/ui/ghb.ui:5188
-msgid ""
-"Enable this if your playback device supports TrueHD.\n"
-"This permits TrueHD passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"お使いの再生デバイスがTrueHDをサポートしている場合に有効化してください。\n"
-"これは自動パススルー選択が有効な時にTrueHDをパススルー出来るようにします。"
-
-#: src/ui/ghb.ui:5201
-msgid "ALAC"
-msgstr "ALAC"
-
-#: src/ui/ghb.ui:5203
-msgid ""
-"Enable this if your playback device supports ALAC.\n"
-"This permits ALAC passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"再生機器がALACをサポートしている場合、これを有効にします。\n"
-"自動パススルー選択が有効になっている場合に、ALACパススルーを選択できるようにします。"
-
-#: src/ui/ghb.ui:5216
-msgid "FLAC"
-msgstr "FLAC"
-
-#: src/ui/ghb.ui:5218
-msgid ""
-"Enable this if your playback device supports FLAC.\n"
-"This permits FLAC passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"お使いの再生デバイスがFLACをサポートしている場合に有効化してください。\n"
-"これは自動パススルー選択が有効な時にFLACをパススルー出来るようにします。"
-
-#: src/ui/ghb.ui:5231
-msgid "AAC"
-msgstr "AAC"
-
-#: src/ui/ghb.ui:5233
-msgid ""
-"Enable this if your playback device supports AAC.\n"
-"This permits AAC passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"お使いの再生デバイスがAACをサポートしている場合に有効化してください。\n"
-"これは自動パススルー選択が有効な時にAACをパススルー出来るようにします。"
-
-#: src/ui/ghb.ui:5246
-msgid "Vorbis"
-msgstr "Vorbis"
-
-#: src/ui/ghb.ui:5248
-msgid ""
-"Enable this if your playback device supports Vorbis.\n"
-"This permits Vorbis passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"再生機器がVorbisをサポートしている場合、これを有効にする。\n"
-"自動パススルー選択が有効になっている場合に、Vorbisパススルーを選択できるようにします。"
-
-#: src/ui/ghb.ui:5261
-msgid "Opus"
-msgstr "Opus"
-
-#: src/ui/ghb.ui:5263
-msgid ""
-"Enable this if your playback device supports Opus.\n"
-"This permits Opus passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"お使いの再生デバイスがOpusをサポートしている場合に有効化してください。\n"
-"これは自動パススルー選択が有効な時にOpusをパススルー出来るようにします。"
-
-#: src/ui/ghb.ui:5284
-msgid "Passthru Fallback:"
-msgstr "パススルーのフォールバック:"
-
-#: src/ui/ghb.ui:5290
-msgid ""
-"Set the audio codec to encode with when a suitable track can not be found "
-"for audio passthru."
-msgstr "オーディオパススルーに適したトラックが見つからなかったときにエンコードするオーディオコーデックを指定します。"
-
-#: src/ui/ghb.ui:5300
-msgid "Preserve the source track names."
-msgstr "ソースのトラック名を残します。"
-
-#: src/ui/ghb.ui:5314
-msgid "Autonaming:"
-msgstr "自動命名:"
-
-#: src/ui/ghb.ui:5320
-msgid "Set the automatic naming behaviour."
-msgstr "自動名前付けの動作を設定します。"
-
-#: src/ui/ghb.ui:5336
-msgid "Audio encoder settings for each selected track:"
-msgstr "選択した各トラックのオーディオエンコーダの設定："
-
-#: src/ui/ghb.ui:5337
-msgid "Each selected source track will be encoded with all selected encoders"
-msgstr "選択された各ソーストラックは選択されたすべてのエンコーダーでエンコードされます。"
-
-#: src/ui/ghb.ui:5347 src/ui/ghb.ui:6984
-msgid "Encoder"
-msgstr "エンコーダー"
-
-#: src/ui/ghb.ui:5353 src/ui/ghb.ui:6993
-msgid "Bitrate/Quality"
-msgstr "ビットレート/音質"
-
-#: src/ui/ghb.ui:5359
-msgid "Mixdown"
-msgstr "ミックスダウン"
-
-#: src/ui/ghb.ui:5365
-msgid "Samplerate"
-msgstr "サンプルレート"
-
-#: src/ui/ghb.ui:5371 src/ui/ghb.ui:7024 src/queuehandler.c:550
-msgid "Gain"
-msgstr "ゲイン"
-
-#: src/ui/ghb.ui:5377 src/ui/ghb.ui:7039
-msgid "DRC"
-msgstr "DRC"
-
-#: src/ui/ghb.ui:5405
-msgid "Add Track"
-msgstr "トラック追加"
-
-#: src/ui/ghb.ui:5406
-msgid ""
-"Add an audio encoder.\n"
-"Each selected source track will be encoded with all selected encoders."
-msgstr ""
-"オーディオエンコーダーを追加します。\n"
-"選択した各ソーストラックは選択したすべてのエンコーダーでエンコードされます。"
-
-#: src/ui/ghb.ui:5413
-msgid "Use only first encoder for secondary audio"
-msgstr "二次オーディオに先頭のエンコーダーのみ使用する"
-
-#: src/ui/ghb.ui:5415
-msgid ""
-"Only the primary audio track will be encoded with the full encoder list.\n"
-"  All other secondary audio output tracks will be encoded with first encoder only."
-msgstr ""
-"先頭の音声トラックのみ全エンコーダーリストでエンコードされます。\n"
-"2つ目以降の音声出力トラックは先頭のエンコーダーのみでエンコードされます。"
-
-#: src/ui/ghb.ui:5428
-msgid "Add Multiple Titles"
-msgstr "複数タイトルを追加"
-
-#: src/ui/ghb.ui:5434 src/ui/ghb.ui:6193 src/ui/ghb.ui:6283 src/ui/ghb.ui:6623
-#: src/ui/ghb.ui:6895 src/hb-backend.c:4590 src/hb-backend.c:4640
-#: src/hb-backend.c:4657 src/hb-backend.c:4674 src/hb-backend.c:4731
-#: src/hb-backend.c:4784 src/presets.c:2161 src/presets.c:2543
-#: src/presets.c:2768 src/title-add.c:124 src/title-add.c:134
-msgid "Cancel"
-msgstr "キャンセル"
-
-#: src/ui/ghb.ui:5458
-msgid "Select All"
-msgstr "すべて選択"
-
-#: src/ui/ghb.ui:5460
-msgid "Mark all titles for adding to the queue"
-msgstr "キューに追加するために全タイトルをマークします"
-
-#: src/ui/ghb.ui:5469
-msgid "Clear All"
-msgstr "すべてクリア"
-
-#: src/ui/ghb.ui:5471
-msgid "Unmark all titles"
-msgstr "全タイトルのマークを外します"
-
-#: src/ui/ghb.ui:5480
-msgid "Invert Selection"
-msgstr "選択反転"
-
-#: src/ui/ghb.ui:5513 src/title-add.c:357
-msgid "Destination files OK.  No duplicates detected."
-msgstr "保存ファイル OK。重複は検出されませんでした。"
-
-#: src/ui/ghb.ui:5525
-msgid "Preferences"
-msgstr "設定"
-
-#: src/ui/ghb.ui:5570
-msgid "General"
-msgstr "一般"
-
-#: src/ui/ghb.ui:5577
-msgid "Use automatic naming (uses modified source name)"
-msgstr "自動名前付けを使用する (修正されたソース名を使用)"
-
-#: src/ui/ghb.ui:5579
-msgid "Create destination filename from source filename or volume label"
-msgstr "出力先ファイル名をソースのファイル名やボリュームラベルから作成する"
-
-#: src/ui/ghb.ui:5594
-msgid "Auto-Name Template"
-msgstr "自動名前付けテンプレート"
-
-#: src/ui/ghb.ui:5602
-msgid ""
-"Available Options: {source-path} {source} {title} {preset} {chapters} {date}"
-" {time} {creation-date} {creation-time} {modification-date} {modification-"
-"time} {codec} {bit-depth} {quality} {bitrate} {width} {height}"
-msgstr ""
-"利用できるオプション: {source-path} {source} {title} {preset} {chapters} {date} {time}"
-" {creation-date} {creation-time} {modification-date} {modification-time} "
-"{codec} {bit-depth} {quality} {bitrate} {width} {height}"
-
-#: src/ui/ghb.ui:5616
-msgid "Use iPod/iTunes friendly (.m4v) file extension for MP4"
-msgstr "MP4 ファイルにおいて、iPod/iTunes フレンドリなファイル拡張子 (.m4v) を使用する"
-
-#: src/ui/ghb.ui:5627
-msgid "Number of previews"
-msgstr "プレビューの数"
-
-#: src/ui/ghb.ui:5650
-msgid "Minimum DVD/Blu-ray title duration (seconds)"
-msgstr "DVD/Blu-rayタイトルの最低時間 (秒)"
-
-#: src/ui/ghb.ui:5673
-msgid "Maximum DVD/Blu-ray title duration (seconds)"
-msgstr "DVD/ブルーレイタイトルの最大再生時間（秒）"
-
-#: src/ui/ghb.ui:5693
-msgid "Keep duplicate titles"
-msgstr "タイトルの重複を防ぐ"
-
-#: src/ui/ghb.ui:5699
-msgid "Use the same settings for all titles in a batch"
-msgstr "全タイトルに同じ設定を使用する"
-
-#: src/ui/ghb.ui:5701
-msgid ""
-"When checked, every title will use the same settings when adding a\n"
-"batch of titles to the queue.\n"
-"\n"
-"Uncheck this if you want to allow changing each title's settings independently."
-msgstr "このオプションを有効にすると、キューへの追加時にすべてのタイトルに同じ設定が使用されます。"
-
-#: src/ui/ghb.ui:5711
-msgid "Show preview image in Summary tab"
-msgstr "概要タブでプレビュー画像を表示"
-
-#: src/ui/ghb.ui:5714
-msgid ""
-"Uncheck this if you want to hide the video preview image on the Summary tab "
-"for privacy reasons."
-msgstr "プライバシーの理由で概要タブに映像プレビューを表示したくない場合はチェックを外してください。"
-
-#: src/ui/ghb.ui:5723
-msgid "Excluded File Extensions:"
-msgstr "除外するファイル拡張子:"
-
-#: src/ui/ghb.ui:5732
-msgid ""
-"The following file extensions will be ignored when scanning a folder. The "
-"list is case insensitive."
-msgstr "次のファイル拡張子はフォルダスキャン時に無視されます。大文字小文字は関係ありません。"
-
-#: src/ui/ghb.ui:5742
-msgctxt "Queue tab in Preferences window"
-msgid "Queue"
-msgstr "キュー"
-
-#: src/ui/ghb.ui:5755
-msgid "Pause queue if disk space is lower than:"
-msgstr "ディスク空き容量が次の値以下になったらキューを一時停止:"
-
-#: src/ui/ghb.ui:5771
-msgid "Disk Free Space Limit"
-msgstr "ディスク空き容量制限"
-
-#: src/ui/ghb.ui:5779 src/queuehandler.c:798 src/queuehandler.c:1288
-msgid "GB"
-msgstr "GB"
-
-#: src/ui/ghb.ui:5789
-msgid "Clear completed jobs after an encode completes"
-msgstr "エンコードが完了したら完了したジョブをクリアする"
-
-#: src/ui/ghb.ui:5791
-msgid ""
-"By default, completed jobs remain in the queue and are marked as complete.\n"
-"  Check this if you want the queue to clean itself up by deleting completed jobs."
-msgstr ""
-"既定では、完了したジョブは完了とマークされてキューに残ります。\n"
-" 完了後にキューから消したいときはチェックをつけてください。"
-
-#: src/ui/ghb.ui:5799
-msgid "Power Saving"
-msgstr "電力節約"
-
-#: src/ui/ghb.ui:5813
-msgid "Pause encoding when in Power Saver mode"
-msgstr "電力節約モードでエンコードを一時停止する"
-
-#: src/ui/ghb.ui:5817
-msgid ""
-"If checked, encoding will be paused when the device\n"
-"enters Power Saver mode. Encoding will resume when\n"
-"Power Saver mode is disabled."
-msgstr ""
-"チェックを付けると、デバイスの電力節約モードが\n"
-"有効になるとエンコードを一時停止します。電力節約\n"
-"モードが無効になるとエンコードは再開します。"
-
-#: src/ui/ghb.ui:5825
-msgid "Pause encoding when on battery power"
-msgstr "バッテリー使用時にエンコードを一時停止する"
-
-#: src/ui/ghb.ui:5829
-msgid ""
-"If checked, encoding will be paused when charger is\n"
-"unplugged. Encoding will resume when reconnected to\n"
-"a mains power source."
-msgstr ""
-"チェックを付けると、充電器が接続されていないときに\n"
-"エンコードが一時停止します。電源を再度繋ぐと\n"
-"エンコードは再開します。"
-
-#: src/ui/ghb.ui:5837
-msgid "Pause encoding when battery is low"
-msgstr "バッテリー残量が少ない時にエンコードを一時停止する"
-
-#: src/ui/ghb.ui:5841
-msgid ""
-"If checked, encoding will be paused when the battery\n"
-"level is low. Encoding will resume when the\n"
-"battery is charged."
-msgstr ""
-"チェックを付けると、バッテリー残量が少ない時に\n"
-"エンコードが一時停止されます。バッテリーを充電\n"
-"するとエンコードは再開します。"
-
-#: src/ui/ghb.ui:5853
-msgid "When Done"
-msgstr "完了時"
-
-#: src/ui/ghb.ui:5865
-msgid "Default action when queue is completed:"
-msgstr "キュー完了時の既定操作:"
-
-#: src/ui/ghb.ui:5878
-msgid "Show notification when queue is completed"
-msgstr "キューが完了したら通知を表示する"
-
-#: src/ui/ghb.ui:5886
-msgid "Show notification when each item is completed"
-msgstr "アイテムが完了するたびに通知を表示する"
-
-#: src/ui/ghb.ui:5897
-msgid "Send file to:"
-msgstr "ファイルを送る:"
-
-#: src/ui/ghb.ui:5920
-msgid "Advanced"
-msgstr "詳細"
-
-#: src/ui/ghb.ui:5933
-msgid "Select the language to use for the HandBrake user interface."
-msgstr "HandBrakeユーザーインターフェースの言語を選択します。"
-
-#: src/ui/ghb.ui:5936
-msgid "Display Language:"
-msgstr "表示言語:"
-
-#: src/ui/ghb.ui:5956
-msgid "Set a custom directory for Handbrake temporary files"
-msgstr "Handbrake一時ファイルのカスタムディレクトリを設定"
-
-#: src/ui/ghb.ui:5958 src/ui/ghb.ui:5974
-msgid ""
-"Temporary files that HandBrake creates will be placed under this directory.\n"
-"\n"
-"  Changing this setting will require restarting HandBrake.\n"
-"\n"
-"  This setting overrides the TEMP environment variable that is normally used to define this directory.\n"
-"\n"
-"  Flatpak users may need to set this for certain workflows to work properly. The default size of the TEMP directory in a flatpak sandbox is 1/2 physical memory size and may be too small for things like the 2-pass stats file."
-msgstr ""
-"Handbrakeの一時ファイルはこのディレクトリの下に作成されます。\n"
-"\n"
-"この設定を変えた後はHandbrakeを再起動する必要があります。\n"
-"\n"
-"TEMP環境変数による通常の保存先ディレクトリ決定に優先されます。\n"
-"\n"
-"Flatpakユーザーで特定のワークフローがある場合はこの設定を必要とします。Flatpakサンドボックス既定のTEMPディレクトリサイズは物理メモリの1/2ですが、これが2パスファイルなどでは少なすぎることがあります。"
-
-#: src/ui/ghb.ui:5983
-msgid "Temp Directory"
-msgstr "一時ディレクトリ"
-
-#: src/ui/ghb.ui:6007
-msgid "Constant Quality fractional granularity"
-msgstr "固定品質ステップ"
-
-#: src/ui/ghb.ui:6019
-msgid "Use dvdnav (instead of libdvdread)"
-msgstr "dvdnav を使用する (libdvdread を使用しない)"
-
-#: src/ui/ghb.ui:6037
-msgid "Put individual encode logs in same location as movie"
-msgstr "個別のエンコードログを動画と同じ場所に出力する"
-
-#: src/ui/ghb.ui:6057
-msgid "Activity Log Verbosity Level"
-msgstr "アクティビティログ詳細レベル"
-
-#: src/ui/ghb.ui:6076
-msgid "Activity Log Longevity"
-msgstr "アクティビティログ保存期間"
-
-#: src/ui/ghb.ui:6089
-msgid "Scale down High Definition previews"
-msgstr "HD 画像のプレビューは縮小する"
-
-#: src/ui/ghb.ui:6101
-msgid "Automatically Scan DVD when loaded"
-msgstr "DVD が挿入されたら自動的にスキャンする"
-
-#: src/ui/ghb.ui:6103
-msgid "Scans the DVD whenever a new disc is loaded"
-msgstr "新しいディスクが挿入されるたびに DVD をスキャンします"
-
-#: src/ui/ghb.ui:6130
-msgid "Activity Window Font Size"
-msgstr "アクティビティウィンドウのフォントサイズ"
-
-#: src/ui/ghb.ui:6148
-msgid "Allow Tweaks"
-msgstr "詳細設定を許可"
-
-#: src/ui/ghb.ui:6161
-msgid "Allow HandBrake For Dummies"
-msgstr "HandBrake For Dummies を許可"
-
-#: src/ui/ghb.ui:6185
-msgid "Rename Preset"
-msgstr "プリセット名変更"
-
-#: src/ui/ghb.ui:6229 src/ui/ghb.ui:6363
-msgid "Preset Name:"
-msgstr "プリセット名:"
-
-#: src/ui/ghb.ui:6275
-msgid "New Preset"
-msgstr "新規プリセット"
-
-#: src/ui/ghb.ui:6318
-msgid "Category:"
-msgstr "カテゴリ:"
-
-#: src/ui/ghb.ui:6328
-msgid "Set the category that this preset will be shown under."
-msgstr "このプリセットのカテゴリを指定してください。"
-
-#: src/ui/ghb.ui:6339
-msgid "Category Name:"
-msgstr "カテゴリ名:"
-
-#: src/ui/ghb.ui:6388
-msgid "Default Preset"
-msgstr "デフォルトプリセット"
-
-#: src/ui/ghb.ui:6390
-msgid "Make this the default Preset when HandBrake starts"
-msgstr "このプリセットをデフォルトに設定します"
-
-#: src/ui/ghb.ui:6429
-msgid "HandBrake Preview"
-msgstr "HandBrakeプレビュー"
-
-#: src/ui/ghb.ui:6499
-msgid "Select preview frames."
-msgstr "プレビューフレームを選択します。"
-
-#: src/ui/ghb.ui:6514 src/preview.c:167
-msgid ""
-"Encode and play a short sequence of video starting from the current preview "
-"position."
-msgstr "現在のプレビュー位置から短い部分をエンコードして再生します。"
-
-#: src/ui/ghb.ui:6527
-msgid "Preview Video Position"
-msgstr "ビデオ位置をプレビュー"
-
-#: src/ui/ghb.ui:6540
-msgid "Preview Encode Progress"
-msgstr "エンコード進捗をプレビュー"
-
-#: src/ui/ghb.ui:6549
-msgid "Click to toggle full screen mode"
-msgstr "クリックしてフルスクリーンモードに切り替え"
-
-#: src/ui/ghb.ui:6564
-msgid "<b>Duration:</b>"
-msgstr "<b>時間:</b>"
-
-#: src/ui/ghb.ui:6572
-msgid "Set the duration of the live preview in seconds."
-msgstr "ライブプレビューする時間を秒で指定します。"
-
-#: src/ui/ghb.ui:6582
-msgid "Source Resolution"
-msgstr "ソースの解像度"
-
-#: src/ui/ghb.ui:6585
-msgid "Reset preview window to the source video's resolution"
-msgstr "プレビューウィンドウをソースビデオの解像度にリセットします"
-
-#: src/ui/ghb.ui:6615 src/subtitlehandler.c:1811
-msgid "Edit Subtitles"
-msgstr "字幕を編集"
-
-#: src/ui/ghb.ui:6653
-msgid "Import SRT"
-msgstr "SRT のインポート"
-
-#: src/ui/ghb.ui:6654
-msgid "Enable settings to import an SRT subtitle file"
-msgstr "SRT 字幕ファイルをインポートする設定を有効にします"
-
-#: src/ui/ghb.ui:6661
-msgid "Import SSA"
-msgstr "SSAをインポート"
-
-#: src/ui/ghb.ui:6662
-msgid "Enable settings to import an SSA subtitle file"
-msgstr "SSA字幕ファイルをインポートするための設定を有効化"
-
-#: src/ui/ghb.ui:6670
-msgid "Embedded Subtitle List"
-msgstr "埋め込み字幕リスト"
-
-#: src/ui/ghb.ui:6671
-msgid "Enable settings to select embedded subtitles"
-msgstr "埋め込み字幕を選択する設定を有効にします"
-
-#: src/ui/ghb.ui:6686 src/ui/ghb.ui:6927
+#: src/ui/ghb.ui:5544
+msgid "Show audio default selection options"
+msgstr "既定の音声選択オプションを表示する"
+
+#: src/ui/ghb.ui:5559 src/ui/ghb.ui:6152
+msgid "Selection Behavior…"
+msgstr "選択方法..."
+
+#: src/ui/ghb.ui:5568
+msgid "Reload all audio settings from defaults"
+msgstr "すべてのオーディオ設定をデフォルトから再読み込みします"
+
+#: src/ui/ghb.ui:5598
+msgid "Remove the selected audio track"
+msgstr "選択したオーディオトラックを除去"
+
+#: src/ui/ghb.ui:5613 src/ui/ghb.ui:6206 src/ui/ghb.ui:7236 src/ui/ghb.ui:7512
+msgid "Remove"
+msgstr "除去"
+
+#: src/ui/ghb.ui:5622
+msgid "Remove all audio tracks"
+msgstr "全オーディオトラックを除去"
+
+#: src/ui/ghb.ui:5637 src/ui/ghb.ui:6230
+msgid "Clear"
+msgstr "クリア"
+
+#: src/ui/ghb.ui:5675 src/ui/ghb.ui:6268
+msgid "Track"
+msgstr "トラック"
+
+#: src/ui/ghb.ui:5701 src/ui/ghb.ui:6340
 msgid "Source Track"
 msgstr "ソーストラック"
 
-#: src/ui/ghb.ui:6696
-msgid "List of subtitle tracks available from your source."
-msgstr "ソースから利用できる字幕トラックのリストです。"
+#: src/ui/ghb.ui:5714
+msgid "List of audio tracks available from your source."
+msgstr "ソースから利用できるオーディオトラックのリストです。"
 
-#: src/ui/ghb.ui:6706 src/ui/ghb.ui:6948
+#: src/ui/ghb.ui:5737 src/ui/ghb.ui:6375
 msgid "Track Name:"
 msgstr "トラック名:"
 
-#: src/ui/ghb.ui:6718
+#: src/ui/ghb.ui:5746
+msgid ""
+"Set the audio track name.\n"
+"\n"
+"Players may use this in the audio selection list."
+msgstr ""
+"オーディオトラック名を設定します。\n"
+"\n"
+"プレーヤーはオーディオ選択リストでこの文字列を使用します。"
+
+#: src/ui/ghb.ui:5775 src/ui/ghb.ui:7833
+msgid "Encoder"
+msgstr "エンコーダー"
+
+#: src/ui/ghb.ui:5787 src/audiohandler.c:1769
+msgid "Set the audio codec to encode this track with."
+msgstr "このトラックをエンコードするオーディオコーデックを指定します。"
+
+#: src/ui/ghb.ui:5810 src/ui/ghb.ui:7839
+msgid "Bitrate/Quality"
+msgstr "ビットレート/音質"
+
+#: src/ui/ghb.ui:5823 src/audiohandler.c:1783
+msgid "Bitrate"
+msgstr "ビットレート"
+
+#: src/ui/ghb.ui:5824
+msgid "Enable bitrate setting"
+msgstr "ビットレート設定を有効にします"
+
+#: src/ui/ghb.ui:5831
+msgid "Enable quality setting"
+msgstr "音質指定を有効にします"
+
+#: src/ui/ghb.ui:5842 src/audiohandler.c:1801
+msgid "Set the bitrate to encode this track with."
+msgstr "このトラックをエンコードするビットレートを指定します。"
+
+#: src/ui/ghb.ui:5852
+msgid ""
+"<b>Quality:</b> For output codec's that support it, adjust the quality of "
+"the output."
+msgstr ""
+"<b>音質:</b> コーデックがサポートしている場合、出力の音質を調整します。"
+
+#: src/ui/ghb.ui:5869
+msgid "00.0"
+msgstr "00.0"
+
+#: src/ui/ghb.ui:5898
+msgid "Mix"
+msgstr "Mix"
+
+#: src/ui/ghb.ui:5910 src/audiohandler.c:1853
+msgid "Set the mixdown of the output audio track."
+msgstr "出力オーディオトラックのミックスダウンを指定します。"
+
+#: src/ui/ghb.ui:5936
+msgid "Sample Rate"
+msgstr "サンプルレート"
+
+#: src/ui/ghb.ui:5949 src/audiohandler.c:1866
+msgid "Set the sample rate of the output audio track."
+msgstr "出力オーディオトラックのサンプルレートを指定します。"
+
+#: src/ui/ghb.ui:5975 src/ui/ghb.ui:7857 src/queuehandler.c:551
+msgid "Gain"
+msgstr "ゲイン"
+
+#: src/ui/ghb.ui:5991 src/audiohandler.c:1887
+msgid ""
+"<b>Audio Gain:</b> Adjust the amplification or attenuation of the output "
+"audio track."
+msgstr ""
+"<b>オーディオゲイン:</b> 出力オーディオトラックの増幅/減衰を調整します。"
+
+#. Audio Gain Label
+#: src/ui/ghb.ui:6004 src/audiohandler.c:1898
+msgid "0dB"
+msgstr "0dB"
+
+#: src/ui/ghb.ui:6033 src/ui/ghb.ui:6053 src/audiohandler.c:1918
+msgid ""
+"<b>Dynamic Range Compression:</b> Adjust the dynamic range of the output "
+"audio track.\n"
+"\n"
+"For source audio that has a wide dynamic range (very loud and very soft "
+"sequences),\n"
+"DRC allows you to 'compress' the range by making loud sounds softer and soft "
+"sounds louder."
+msgstr ""
+"<b>ダイナミックレンジ圧縮:</b> 出力オーディオトラックのダイナミックレンジを調"
+"整します。\n"
+"\n"
+"ソースオーディオのダイナミックレンジが広い (とても大きい/とても小さいシーケン"
+"ス) の場合、DRC は音量を下げて/上げてレンジを '圧縮' できます。"
+
+#: src/ui/ghb.ui:6037 src/ui/ghb.ui:7863
+msgid "DRC"
+msgstr "DRC"
+
+#. Audio DRC Label
+#: src/ui/ghb.ui:6066 src/audiohandler.c:431 src/audiohandler.c:785
+#: src/audiohandler.c:1196 src/audiohandler.c:1932 src/callbacks.c:6243
+#: src/hb-backend.c:58 src/hb-backend.c:221 src/hb-backend.c:234
+#: src/hb-backend.c:246 src/hb-backend.c:271 src/hb-backend.c:354
+#: src/hb-backend.c:366 src/hb-backend.c:378 src/hb-backend.c:439
+#, c-format
+msgid "Off"
+msgstr "オフ"
+
+#: src/ui/ghb.ui:6119
+msgid "Add subtitle tracks to the list"
+msgstr "字幕トラックをリストに追加"
+
+#: src/ui/ghb.ui:6137
+msgid "Show subtitle default selection options"
+msgstr "既定の字幕選択オプションを表示する"
+
+#: src/ui/ghb.ui:6161
+msgid "Reload all subtitle settings from defaults"
+msgstr "すべての字幕設定をデフォルトから再読込します"
+
+#: src/ui/ghb.ui:6191
+msgid "Remove the selected subtitle track"
+msgstr "選択した字幕トラックを除去"
+
+#: src/ui/ghb.ui:6215
+msgid "Remove all subtitle tracks"
+msgstr "全字幕トラックを除去"
+
+#: src/ui/ghb.ui:6293
+msgid "Import SRT"
+msgstr "SRT のインポート"
+
+#: src/ui/ghb.ui:6294
+msgid "Enable settings to import an SRT subtitle file"
+msgstr "SRT 字幕ファイルをインポートする設定を有効にします"
+
+#: src/ui/ghb.ui:6301
+msgid "Import SSA"
+msgstr "SSAをインポート"
+
+#: src/ui/ghb.ui:6302
+msgid "Enable settings to import an SSA subtitle file"
+msgstr "SSA字幕ファイルをインポートするための設定を有効化"
+
+#: src/ui/ghb.ui:6310
+msgid "Embedded Subtitle List"
+msgstr "埋め込み字幕リスト"
+
+#: src/ui/ghb.ui:6311
+msgid "Enable settings to select embedded subtitles"
+msgstr "埋め込み字幕を選択する設定を有効にします"
+
+#: src/ui/ghb.ui:6352
+msgid "List of subtitle tracks available from your source."
+msgstr "ソースから利用できる字幕トラックのリストです。"
+
+#: src/ui/ghb.ui:6384
 msgid ""
 "Set the subtitle track name.\n"
 "\n"
@@ -2384,23 +1801,11 @@ msgstr ""
 "\n"
 "プレーヤーがこの字幕選択リストを使用することがあります。"
 
-#: src/ui/ghb.ui:6740
+#: src/ui/ghb.ui:6414
 msgid "Language"
 msgstr "言語"
 
-#: src/ui/ghb.ui:6749
-msgid "Character Code"
-msgstr "文字コード"
-
-#: src/ui/ghb.ui:6758
-msgid "File:"
-msgstr "ファイル:"
-
-#: src/ui/ghb.ui:6768
-msgid "Offset (ms)"
-msgstr "オフセット (ミリ秒)"
-
-#: src/ui/ghb.ui:6778
+#: src/ui/ghb.ui:6426
 msgid ""
 "Set the language of this subtitle.\n"
 "This value will be used by players in subtitle menus."
@@ -2408,7 +1813,11 @@ msgstr ""
 "この字幕の言語を設定します。\n"
 "この値がプレーヤーの字幕メニューで表示されます。"
 
-#: src/ui/ghb.ui:6790
+#: src/ui/ghb.ui:6454
+msgid "Character Code"
+msgstr "文字コード"
+
+#: src/ui/ghb.ui:6466
 msgid ""
 "Set the character code used by the SRT file you are importing.\n"
 "\n"
@@ -2422,27 +1831,35 @@ msgstr ""
 "HandBrake では文字セットを UTF-8 に変換します。\n"
 "この変換のため、ソースの文字コードが必要になります。"
 
-#: src/ui/ghb.ui:6811
+#: src/ui/ghb.ui:6502
+msgid "File:"
+msgstr "ファイル:"
+
+#: src/ui/ghb.ui:6508
 msgid "Select the SRT file to import."
 msgstr "インポートする SRT ファイルを選択します。"
 
-#: src/ui/ghb.ui:6813
+#: src/ui/ghb.ui:6510
 msgid "Import File"
 msgstr "ファイルをインポート"
 
-#: src/ui/ghb.ui:6827
+#: src/ui/ghb.ui:6535
+msgid "Offset (ms)"
+msgstr "オフセット (ミリ秒)"
+
+#: src/ui/ghb.ui:6549
 msgid "Adjust the offset in milliseconds between video and SRT timestamps"
 msgstr "動画と SRT タイムスタンプとの間のオフセットをミリ秒で指定します。"
 
-#: src/ui/ghb.ui:6844 src/subtitlehandler.c:116
+#: src/ui/ghb.ui:6575 src/subtitlehandler.c:116
 msgid "Forced Subtitles Only"
 msgstr "強制字幕のみ"
 
-#: src/ui/ghb.ui:6858
+#: src/ui/ghb.ui:6589
 msgid "Burn into video"
 msgstr "映像に焼き込む"
 
-#: src/ui/ghb.ui:6860
+#: src/ui/ghb.ui:6591
 msgid ""
 "Render the subtitle over the video.\n"
 "The subtitle will be part of the video and can not be disabled."
@@ -2450,105 +1867,897 @@ msgstr ""
 "字幕を映像上に書き込みます。\n"
 "字幕は映像の一部となり無効にできません。"
 
-#: src/ui/ghb.ui:6868
+#: src/ui/ghb.ui:6599
 msgid "Set Default Track"
 msgstr "デフォルトトラックの設定"
 
-#: src/ui/ghb.ui:6887 src/audiohandler.c:1508
-msgid "Edit Audio Track"
-msgstr "オーディオトラックを編集"
+#: src/ui/ghb.ui:6665 src/callbacks.c:2850 src/queuehandler.c:216
+msgid "Chapter Markers"
+msgstr "チャプターマーカー"
 
-#: src/ui/ghb.ui:6938
-msgid "List of audio tracks available from your source."
-msgstr "ソースから利用できるオーディオトラックのリストです。"
+#: src/ui/ghb.ui:6667
+msgid "Add chapter markers to output file."
+msgstr "出力ファイルにチャプターマーカーを追加します。"
 
-#: src/ui/ghb.ui:6960
+#: src/ui/ghb.ui:6686
+msgid "Import Chapters"
+msgstr "チャプターのインポート"
+
+#: src/ui/ghb.ui:6688
+msgid "Import chapter list from an XML file"
+msgstr "XMLファイルからチャプターリストをインポートします"
+
+#: src/ui/ghb.ui:6696
+msgid "Export Chapters"
+msgstr "チャプターのエクスポート"
+
+#: src/ui/ghb.ui:6698
+msgid "Export chapter list as an XML file"
+msgstr "XMLファイルからチャプターリストをエクスポートします"
+
+#: src/ui/ghb.ui:6717
+msgid "Index"
+msgstr "インデックス"
+
+#: src/ui/ghb.ui:6731
+msgid "Duration"
+msgstr "時間"
+
+#: src/ui/ghb.ui:6737
+msgid "Title"
+msgstr "タイトル"
+
+#: src/ui/ghb.ui:6842
+msgid "Actors:"
+msgstr "出演者:"
+
+#: src/ui/ghb.ui:6876
+msgid "Director:"
+msgstr "監督:"
+
+#: src/ui/ghb.ui:6910
+msgid "Release Date:"
+msgstr "公開日:"
+
+#: src/ui/ghb.ui:6944
+msgid "Comment:"
+msgstr "コメント:"
+
+#: src/ui/ghb.ui:6978
+msgid "Genre:"
+msgstr "ジャンル:"
+
+#: src/ui/ghb.ui:7012 src/ui/ghb.ui:8737 src/ui/ghb.ui:8889
+msgid "Description:"
+msgstr "説明:"
+
+#: src/ui/ghb.ui:7046
+msgid "Plot:"
+msgstr "プロット:"
+
+#: src/ui/ghb.ui:7118
+msgid "Subtitle Selection Behavior"
+msgstr "字幕選択方法"
+
+#: src/ui/ghb.ui:7144 src/ui/ghb.ui:7426
+msgid "Track Selection Behavior:"
+msgstr "トラック選択方法："
+
+#: src/ui/ghb.ui:7155
+msgid "Choose which subtitle tracks of the source media are used."
+msgstr "ソースメディアのどの字幕トラックを使用するかを選択します。"
+
+#: src/ui/ghb.ui:7205
 msgid ""
-"Set the audio track name.\n"
+"Create a list of languages you would like to select subtitles for.\n"
+"  Tracks matching these languages will be selected using the chosen "
+"Selection Behavior.\n"
 "\n"
-"Players may use this in the audio selection list."
+"  The first language in this list is your \"preferred\" language and will be "
+"used\n"
+"  for determining subtitle selection settings when there is foreign audio."
 msgstr ""
-"オーディオトラック名を設定します。\n"
+"字幕に使用したい言語のリストを作成します。\n"
+"これらの言語と一致したトラックが選択方法で選ばれます。\n"
 "\n"
-"プレーヤーはオーディオ選択リストでこの文字列を使用します。"
+"リストの1つ目が優先言語となり、外国語音声がない時の字幕選択設定で使用されま"
+"す。"
 
-#: src/ui/ghb.ui:7004
-msgid "Mix"
-msgstr "Mix"
+#: src/ui/ghb.ui:7249 src/ui/ghb.ui:7525
+msgid "Available Languages"
+msgstr "利用可能な言語"
 
-#: src/ui/ghb.ui:7013
-msgid "Sample Rate"
+#: src/ui/ghb.ui:7258 src/ui/ghb.ui:7534
+msgid "Selected Languages"
+msgstr "選択した言語"
+
+#: src/ui/ghb.ui:7268
+msgid "Preferred Language: None"
+msgstr "既定の言語: なし"
+
+#: src/ui/ghb.ui:7285
+msgid "Add Foreign Audio Scan Pass"
+msgstr "吹き替え字幕スキャンパスの追加"
+
+#: src/ui/ghb.ui:7287
+msgid ""
+"Add \"Foreign Audio Scan\" when the default audio track is your preferred "
+"language.\n"
+"  This search pass finds short sequences of foreign audio and provides "
+"subtitles for them.\n"
+"\n"
+"  This option requires a language to be set in the Selected Languages list."
+msgstr ""
+"既定のオーディオトラックが第一言語でないときに\"吹き替え字幕スキャン\"を追加"
+"します。\n"
+"外国語音声を探し、その字幕を作成します。\n"
+"\n"
+"このオプションは言語選択リストで言語を設定しておく必要があります。"
+
+#: src/ui/ghb.ui:7298
+msgid "Add subtitle track if default audio is foreign"
+msgstr "デフォルト音声が外国語のとき字幕トラックを追加する"
+
+#: src/ui/ghb.ui:7300
+msgid ""
+"When the default audio track is not your preferred language, add a subtitle "
+"track.\n"
+"\n"
+"  This option requires a language to be set in the Selected Languages list."
+msgstr ""
+"既定のオーディオトラックが優先言語でないとき、字幕トラックを追加します。\n"
+"\n"
+"このオプションは選択言語リストが設定されている必要があります。"
+
+#: src/ui/ghb.ui:7310
+msgid "Add Closed Captions when available"
+msgstr "クローズドキャプションが利用できれば追加する"
+
+#: src/ui/ghb.ui:7312
+msgid ""
+"Closed captions are text subtitles that can be added to any container as a "
+"soft subtitle track"
+msgstr ""
+"クローズドキャプションはあらゆるコンテナーにソフト字幕トラックとして追加でき"
+"るテキスト字幕です。"
+
+#: src/ui/ghb.ui:7319 src/ui/ghb.ui:7784
+msgid "Passthru track names"
+msgstr "トラック名パススルー"
+
+#: src/ui/ghb.ui:7321
+msgid "Preserve the source track names"
+msgstr "ソースのトラック名を残す"
+
+#: src/ui/ghb.ui:7332
+msgid "Burn-In Behavior*:"
+msgstr "焼き付け方法*:"
+
+#: src/ui/ghb.ui:7339
+msgid ""
+"Set the behavior of subtitle \"Burn-In\".\n"
+"\n"
+"  Burned-In subtitles are part of the video and can not be disabled during "
+"playback.\n"
+"  Only one subtitle track can be burned! Since conflicts can occur, the "
+"first chosen wins."
+msgstr ""
+"\"焼き込み\"字幕の動作を設定します。\n"
+"\n"
+"焼き込み字幕は映像の一部であり、再生中に無効化することができません。\n"
+"字幕トラックは1つのみ焼き込みできます！競合した場合、最初に選ばれたものを使用"
+"します。"
+
+#: src/ui/ghb.ui:7354
+msgid "Burn-In for deficient players*:"
+msgstr "不完全なプレーヤー用の焼き付け*:"
+
+#: src/ui/ghb.ui:7360
+msgid "DVD Subtitles"
+msgstr "DVD 字幕"
+
+#: src/ui/ghb.ui:7362
+msgid ""
+"Burn the first selected DVD subtitle track. All other DVD subtitle tracks "
+"will be discarded.\n"
+"  Use this option if your player software or device does not support DVD "
+"subtitles.\n"
+"\n"
+"  Only one subtitle track can be burned! Since conflicts can occur, the "
+"first chosen wins."
+msgstr ""
+"1つ目に選択されたDVD字幕トラックを焼き込みます。他のDVD字幕は全て破棄されま"
+"す。\n"
+"再生ソフトウェアやデバイスがDVD字幕をサポートしていない場合のみ、このオプショ"
+"ンを使用してください。\n"
+"\n"
+"字幕トラックは1つのみ焼き込みできます！競合した場合、最初に選ばれたものを使用"
+"します。"
+
+#: src/ui/ghb.ui:7372
+msgid "Blu-ray Subtitles"
+msgstr "Blu-ray 字幕"
+
+#: src/ui/ghb.ui:7374
+msgid ""
+"Burn the first selected Blu-ray subtitle track. All other Blu-ray subtitle "
+"tracks will be discarded.\n"
+"  Use this option if your player software or device does not support Blu-ray "
+"subtitles.\n"
+"\n"
+"  Only one subtitle track can be burned! Since conflicts can occur, the "
+"first chosen wins."
+msgstr ""
+"1つ目に選択されたBlu-ray字幕トラックを焼き込みます。他のBlu-ray字幕は全て破棄"
+"されます。\n"
+"再生ソフトウェアやデバイスがBlu-ray字幕をサポートしていない場合のみ、このオプ"
+"ションを使用してください。\n"
+"\n"
+"字幕トラックは1つのみ焼き込みできます！ 競合した場合、最初に選ばれたものを使"
+"用します。"
+
+#: src/ui/ghb.ui:7387
+msgid ""
+"<small>* Only one of the above subtitle burn options will be applied, "
+"starting with the top.</small>"
+msgstr ""
+"<small>* これらのうち、先頭から見てひとつの字幕焼き付けオプションのみ適用され"
+"ます。</small>"
+
+#: src/ui/ghb.ui:7388
+msgid ""
+"Only one subtitle track can be burned! Since conflicts can occur, the first "
+"chosen wins."
+msgstr ""
+"焼き付けることのできる字幕はひとつだけです。複数選択されていた場合は先頭に選"
+"択されたものが採用されます。"
+
+#: src/ui/ghb.ui:7396
+msgid "Audio Selection Behavior"
+msgstr "オーディオ選択方法"
+
+#: src/ui/ghb.ui:7437
+msgid "Choose which audio tracks of the source media are used."
+msgstr "ソースメディアのどの音声トラックを使用するかを選択してください。"
+
+#: src/ui/ghb.ui:7485
+msgid ""
+"Create a list of languages you would like to select audio for.\n"
+"Tracks matching these languages will be selected using the chosen Selection "
+"Behavior."
+msgstr ""
+"音声に使用したい言語のリストを作成します。\n"
+"これらの言語と一致したトラックが「選択方法」で指定された方法で選ばれます。"
+
+#: src/ui/ghb.ui:7558
+msgid "Auto Passthru:"
+msgstr "自動パススルー:"
+
+#: src/ui/ghb.ui:7567
+msgid "MP2"
+msgstr "MP2"
+
+#: src/ui/ghb.ui:7569
+msgid ""
+"Enable this if your playback device supports MP2.\n"
+"This permits MP2 passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"お使いの再生デバイスがMP2をサポートしている場合に有効化してください。\n"
+"これは自動パススルー選択が有効な時にMP2をパススルー出来るようにします。"
+
+#: src/ui/ghb.ui:7582
+msgid "MP3"
+msgstr "MP3"
+
+#: src/ui/ghb.ui:7584
+msgid ""
+"Enable this if your playback device supports MP3.\n"
+"This permits MP3 passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"お使いの再生デバイスがMP3をサポートしている場合に有効化してください。\n"
+"これは自動パススルー選択が有効な時にMP3をパススルー出来るようにします。"
+
+#: src/ui/ghb.ui:7597
+msgid "AC-3"
+msgstr "AC-3"
+
+#: src/ui/ghb.ui:7599
+msgid ""
+"Enable this if your playback device supports AC-3.\n"
+"This permits AC-3 passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"お使いの再生デバイスがAC-3をサポートしている場合に有効化してください。\n"
+"これは自動パススルー選択が有効な時にAC-3をパススルー出来るようにします。"
+
+#: src/ui/ghb.ui:7612
+msgid "EAC-3"
+msgstr "EAC-3"
+
+#: src/ui/ghb.ui:7614
+msgid ""
+"Enable this if your playback device supports EAC-3.\n"
+"This permits EAC-3 passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"お使いの再生デバイスがEAC-3をサポートしている場合に有効化してください。\n"
+"これは自動パススルー選択が有効な時にEAC-3をパススルー出来るようにします。"
+
+#: src/ui/ghb.ui:7627
+msgid "DTS"
+msgstr "DTS"
+
+#: src/ui/ghb.ui:7629
+msgid ""
+"Enable this if your playback device supports DTS.\n"
+"This permits DTS passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"お使いの再生デバイスがDTSをサポートしている場合に有効化してください。\n"
+"これは自動パススルー選択が有効な時にDTSをパススルー出来るようにします。"
+
+#: src/ui/ghb.ui:7642
+msgid "DTS-HD"
+msgstr "DTS-HD"
+
+#: src/ui/ghb.ui:7644
+msgid ""
+"Enable this if your playback device supports DTS-HD.\n"
+"This permits DTS-HD passthru to be selected when automatic passthru "
+"selection is enabled."
+msgstr ""
+"お使いの再生デバイスがDTS-HDをサポートしている場合に有効化してください。\n"
+"これは自動パススルー選択が有効な時にDTS-HDをパススルー出来るようにします。"
+
+#: src/ui/ghb.ui:7657
+msgid "TrueHD"
+msgstr "TrueHD"
+
+#: src/ui/ghb.ui:7659
+msgid ""
+"Enable this if your playback device supports TrueHD.\n"
+"This permits TrueHD passthru to be selected when automatic passthru "
+"selection is enabled."
+msgstr ""
+"お使いの再生デバイスがTrueHDをサポートしている場合に有効化してください。\n"
+"これは自動パススルー選択が有効な時にTrueHDをパススルー出来るようにします。"
+
+#: src/ui/ghb.ui:7672
+msgid "ALAC"
+msgstr "ALAC"
+
+#: src/ui/ghb.ui:7674
+msgid ""
+"Enable this if your playback device supports ALAC.\n"
+"This permits ALAC passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"再生機器がALACをサポートしている場合、これを有効にします。\n"
+"自動パススルー選択が有効になっている場合に、ALACパススルーを選択できるように"
+"します。"
+
+#: src/ui/ghb.ui:7687
+msgid "FLAC"
+msgstr "FLAC"
+
+#: src/ui/ghb.ui:7689
+msgid ""
+"Enable this if your playback device supports FLAC.\n"
+"This permits FLAC passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"お使いの再生デバイスがFLACをサポートしている場合に有効化してください。\n"
+"これは自動パススルー選択が有効な時にFLACをパススルー出来るようにします。"
+
+#: src/ui/ghb.ui:7702
+msgid "AAC"
+msgstr "AAC"
+
+#: src/ui/ghb.ui:7704
+msgid ""
+"Enable this if your playback device supports AAC.\n"
+"This permits AAC passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"お使いの再生デバイスがAACをサポートしている場合に有効化してください。\n"
+"これは自動パススルー選択が有効な時にAACをパススルー出来るようにします。"
+
+#: src/ui/ghb.ui:7717
+msgid "Vorbis"
+msgstr "Vorbis"
+
+#: src/ui/ghb.ui:7719
+msgid ""
+"Enable this if your playback device supports Vorbis.\n"
+"This permits Vorbis passthru to be selected when automatic passthru "
+"selection is enabled."
+msgstr ""
+"再生機器がVorbisをサポートしている場合、これを有効にする。\n"
+"自動パススルー選択が有効になっている場合に、Vorbisパススルーを選択できるよう"
+"にします。"
+
+#: src/ui/ghb.ui:7732
+msgid "Opus"
+msgstr "Opus"
+
+#: src/ui/ghb.ui:7734
+msgid ""
+"Enable this if your playback device supports Opus.\n"
+"This permits Opus passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"お使いの再生デバイスがOpusをサポートしている場合に有効化してください。\n"
+"これは自動パススルー選択が有効な時にOpusをパススルー出来るようにします。"
+
+#: src/ui/ghb.ui:7747
+msgid "PCM"
+msgstr ""
+
+#: src/ui/ghb.ui:7749
+msgid ""
+"Enable this if your playback device supports PCM.\n"
+"This permits PCM passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"再生機器が PCM に対応している場合は有効にします。\n"
+"自動パススルー選択が有効なとき PCM パススルーを選べるようになります。"
+
+#: src/ui/ghb.ui:7770
+msgid "Passthru Fallback:"
+msgstr "パススルーのフォールバック:"
+
+#: src/ui/ghb.ui:7776
+msgid ""
+"Set the audio codec to encode with when a suitable track can not be found "
+"for audio passthru."
+msgstr ""
+"オーディオパススルーに適したトラックが見つからなかったときにエンコードする"
+"オーディオコーデックを指定します。"
+
+#: src/ui/ghb.ui:7786
+msgid "Preserve the source track names."
+msgstr "ソースのトラック名を残します。"
+
+#: src/ui/ghb.ui:7800
+msgid "Autonaming:"
+msgstr "自動命名:"
+
+#: src/ui/ghb.ui:7806
+msgid "Set the automatic naming behaviour."
+msgstr "自動名前付けの動作を設定します。"
+
+#: src/ui/ghb.ui:7822
+msgid "Audio encoder settings for each selected track:"
+msgstr "選択した各トラックのオーディオエンコーダの設定："
+
+#: src/ui/ghb.ui:7823
+msgid "Each selected source track will be encoded with all selected encoders"
+msgstr ""
+"選択された各ソーストラックは選択されたすべてのエンコーダーでエンコードされま"
+"す。"
+
+#: src/ui/ghb.ui:7845
+msgid "Mixdown"
+msgstr "ミックスダウン"
+
+#: src/ui/ghb.ui:7851
+msgid "Samplerate"
 msgstr "サンプルレート"
 
-#: src/ui/ghb.ui:7035 src/ui/ghb.ui:7183 src/audiohandler.c:1922
+#: src/ui/ghb.ui:7891
+msgid "Add Track"
+msgstr "トラック追加"
+
+#: src/ui/ghb.ui:7892
 msgid ""
-"<b>Dynamic Range Compression:</b> Adjust the dynamic range of the output audio track.\n"
-"\n"
-"For source audio that has a wide dynamic range (very loud and very soft sequences),\n"
-"DRC allows you to 'compress' the range by making loud sounds softer and soft sounds louder."
+"Add an audio encoder.\n"
+"Each selected source track will be encoded with all selected encoders."
 msgstr ""
-"<b>ダイナミックレンジ圧縮:</b> 出力オーディオトラックのダイナミックレンジを調整します。\n"
+"オーディオエンコーダーを追加します。\n"
+"選択した各ソーストラックは選択したすべてのエンコーダーでエンコードされます。"
+
+#: src/ui/ghb.ui:7899
+msgid "Use only first encoder for secondary audio"
+msgstr "二次オーディオに先頭のエンコーダーのみ使用する"
+
+#: src/ui/ghb.ui:7901
+msgid ""
+"Only the primary audio track will be encoded with the full encoder list.\n"
+"  All other secondary audio output tracks will be encoded with first encoder "
+"only."
+msgstr ""
+"先頭の音声トラックのみ全エンコーダーリストでエンコードされます。\n"
+"2つ目以降の音声出力トラックは先頭のエンコーダーのみでエンコードされます。"
+
+#: src/ui/ghb.ui:7914
+msgid "Add Multiple Titles"
+msgstr "複数タイトルを追加"
+
+#: src/ui/ghb.ui:7920 src/ui/ghb.ui:8680 src/ui/ghb.ui:8770 src/ui/ghb.ui:9110
+#: src/ui/ghb.ui:9160 src/hb-backend.c:4690 src/hb-backend.c:4740
+#: src/hb-backend.c:4757 src/hb-backend.c:4774 src/hb-backend.c:4831
+#: src/hb-backend.c:4884 src/presets.c:2210 src/presets.c:2592
+#: src/presets.c:2817 src/title-add.c:125 src/title-add.c:135
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: src/ui/ghb.ui:7944
+msgid "Select All"
+msgstr "すべて選択"
+
+#: src/ui/ghb.ui:7946
+msgid "Mark all titles for adding to the queue"
+msgstr "キューに追加するために全タイトルをマークします"
+
+#: src/ui/ghb.ui:7955
+msgid "Clear All"
+msgstr "すべてクリア"
+
+#: src/ui/ghb.ui:7957
+msgid "Unmark all titles"
+msgstr "全タイトルのマークを外します"
+
+#: src/ui/ghb.ui:7966
+msgid "Invert Selection"
+msgstr "選択反転"
+
+#: src/ui/ghb.ui:7999 src/title-add.c:358
+msgid "Destination files OK.  No duplicates detected."
+msgstr "保存ファイル OK。重複は検出されませんでした。"
+
+#: src/ui/ghb.ui:8011
+msgid "Preferences"
+msgstr "設定"
+
+#: src/ui/ghb.ui:8056 src/presets.c:622
+msgid "General"
+msgstr "一般"
+
+#: src/ui/ghb.ui:8063
+msgid "Use automatic naming (uses modified source name)"
+msgstr "自動名前付けを使用する (修正されたソース名を使用)"
+
+#: src/ui/ghb.ui:8065
+msgid "Create destination filename from source filename or volume label"
+msgstr "出力先ファイル名をソースのファイル名やボリュームラベルから作成する"
+
+#: src/ui/ghb.ui:8080
+msgid "Auto-Name Template"
+msgstr "自動名前付けテンプレート"
+
+#: src/ui/ghb.ui:8088
+msgid ""
+"Available Options: {source-path} {source} {title} {preset} {chapters} {date} "
+"{time} {creation-date} {creation-time} {modification-date} {modification-"
+"time} {codec} {bit-depth} {quality} {bitrate} {width} {height}"
+msgstr ""
+"利用できるオプション: {source-path} {source} {title} {preset} {chapters} "
+"{date} {time} {creation-date} {creation-time} {modification-date} "
+"{modification-time} {codec} {bit-depth} {quality} {bitrate} {width} {height}"
+
+#: src/ui/ghb.ui:8102
+msgid "Use iPod/iTunes friendly (.m4v) file extension for MP4"
+msgstr ""
+"MP4 ファイルにおいて、iPod/iTunes フレンドリなファイル拡張子 (.m4v) を使用す"
+"る"
+
+#: src/ui/ghb.ui:8113
+msgid "Number of previews"
+msgstr "プレビューの数"
+
+#: src/ui/ghb.ui:8136
+msgid "Minimum DVD/Blu-ray title duration (seconds)"
+msgstr "DVD/Blu-rayタイトルの最低時間 (秒)"
+
+#: src/ui/ghb.ui:8159
+msgid "Maximum DVD/Blu-ray title duration (seconds)"
+msgstr "DVD/ブルーレイタイトルの最大再生時間（秒）"
+
+#: src/ui/ghb.ui:8179
+msgid "Keep duplicate titles"
+msgstr "タイトルの重複を防ぐ"
+
+#: src/ui/ghb.ui:8185
+msgid "Use the same settings for all titles in a batch"
+msgstr "全タイトルに同じ設定を使用する"
+
+#: src/ui/ghb.ui:8187
+msgid ""
+"When checked, every title will use the same settings when adding a\n"
+"batch of titles to the queue.\n"
 "\n"
-"ソースオーディオのダイナミックレンジが広い (とても大きい/とても小さいシーケンス) の場合、DRC は音量を下げて/上げてレンジを '圧縮' できます。"
+"Uncheck this if you want to allow changing each title's settings "
+"independently."
+msgstr ""
+"このオプションを有効にすると、キューへの追加時にすべてのタイトルに同じ設定が"
+"使用されます。"
 
-#: src/ui/ghb.ui:7051 src/audiohandler.c:1773
-msgid "Set the audio codec to encode this track with."
-msgstr "このトラックをエンコードするオーディオコーデックを指定します。"
+#: src/ui/ghb.ui:8197
+msgid "Show preview image in Summary tab"
+msgstr "概要タブでプレビュー画像を表示"
 
-#: src/ui/ghb.ui:7066 src/audiohandler.c:1787
-msgid "Bitrate"
-msgstr "ビットレート"
-
-#: src/ui/ghb.ui:7067
-msgid "Enable bitrate setting"
-msgstr "ビットレート設定を有効にします"
-
-#: src/ui/ghb.ui:7074
-msgid "Enable quality setting"
-msgstr "音質指定を有効にします"
-
-#: src/ui/ghb.ui:7085 src/audiohandler.c:1805
-msgid "Set the bitrate to encode this track with."
-msgstr "このトラックをエンコードするビットレートを指定します。"
-
-#: src/ui/ghb.ui:7095
+#: src/ui/ghb.ui:8200
 msgid ""
-"<b>Quality:</b> For output codec's that support it, adjust the quality of "
-"the output."
-msgstr "<b>音質:</b> コーデックがサポートしている場合、出力の音質を調整します。"
+"Uncheck this if you want to hide the video preview image on the Summary tab "
+"for privacy reasons."
+msgstr ""
+"プライバシーの理由で概要タブに映像プレビューを表示したくない場合はチェックを"
+"外してください。"
 
-#: src/ui/ghb.ui:7112
-msgid "00.0"
-msgstr "00.0"
+#: src/ui/ghb.ui:8209
+msgid "Excluded File Extensions:"
+msgstr "除外するファイル拡張子:"
 
-#: src/ui/ghb.ui:7128 src/audiohandler.c:1857
-msgid "Set the mixdown of the output audio track."
-msgstr "出力オーディオトラックのミックスダウンを指定します。"
-
-#: src/ui/ghb.ui:7139 src/audiohandler.c:1870
-msgid "Set the sample rate of the output audio track."
-msgstr "出力オーディオトラックのサンプルレートを指定します。"
-
-#: src/ui/ghb.ui:7153 src/audiohandler.c:1891
+#: src/ui/ghb.ui:8218
 msgid ""
-"<b>Audio Gain:</b> Adjust the amplification or attenuation of the output "
-"audio track."
-msgstr "<b>オーディオゲイン:</b> 出力オーディオトラックの増幅/減衰を調整します。"
+"The following file extensions will be ignored when scanning a folder. The "
+"list is case insensitive."
+msgstr ""
+"次のファイル拡張子はフォルダスキャン時に無視されます。大文字小文字は関係あり"
+"ません。"
 
-#. Audio Gain Label
-#: src/ui/ghb.ui:7166 src/audiohandler.c:1902
-msgid "0dB"
-msgstr "0dB"
+#: src/ui/ghb.ui:8228
+msgctxt "Queue tab in Preferences window"
+msgid "Queue"
+msgstr "キュー"
 
-#. Audio DRC Label
-#: src/ui/ghb.ui:7196 src/audiohandler.c:427 src/audiohandler.c:779
-#: src/audiohandler.c:1190 src/audiohandler.c:1936 src/callbacks.c:5687
-#: src/hb-backend.c:192 src/hb-backend.c:205 src/hb-backend.c:217
-#: src/hb-backend.c:242 src/hb-backend.c:325 src/hb-backend.c:337
-#: src/hb-backend.c:349 src/hb-backend.c:410
-#, c-format
-msgid "Off"
-msgstr "オフ"
+#: src/ui/ghb.ui:8241
+msgid "Pause queue if disk space is lower than:"
+msgstr "ディスク空き容量が次の値以下になったらキューを一時停止:"
+
+#: src/ui/ghb.ui:8257
+msgid "Disk Free Space Limit"
+msgstr "ディスク空き容量制限"
+
+#: src/ui/ghb.ui:8265 src/queuehandler.c:799 src/queuehandler.c:1289
+msgid "GB"
+msgstr "GB"
+
+#: src/ui/ghb.ui:8275
+msgid "Clear completed jobs after an encode completes"
+msgstr "エンコードが完了したら完了したジョブをクリアする"
+
+#: src/ui/ghb.ui:8277
+msgid ""
+"By default, completed jobs remain in the queue and are marked as complete.\n"
+"  Check this if you want the queue to clean itself up by deleting completed "
+"jobs."
+msgstr ""
+"既定では、完了したジョブは完了とマークされてキューに残ります。\n"
+" 完了後にキューから消したいときはチェックをつけてください。"
+
+#: src/ui/ghb.ui:8285
+msgid "Power Saving"
+msgstr "電力節約"
+
+#: src/ui/ghb.ui:8299
+msgid "Pause encoding when in Power Saver mode"
+msgstr "電力節約モードでエンコードを一時停止する"
+
+#: src/ui/ghb.ui:8303
+msgid ""
+"If checked, encoding will be paused when the device\n"
+"enters Power Saver mode. Encoding will resume when\n"
+"Power Saver mode is disabled."
+msgstr ""
+"チェックを付けると、デバイスの電力節約モードが\n"
+"有効になるとエンコードを一時停止します。電力節約\n"
+"モードが無効になるとエンコードは再開します。"
+
+#: src/ui/ghb.ui:8311
+msgid "Pause encoding when on battery power"
+msgstr "バッテリー使用時にエンコードを一時停止する"
+
+#: src/ui/ghb.ui:8315
+msgid ""
+"If checked, encoding will be paused when charger is\n"
+"unplugged. Encoding will resume when reconnected to\n"
+"a mains power source."
+msgstr ""
+"チェックを付けると、充電器が接続されていないときに\n"
+"エンコードが一時停止します。電源を再度繋ぐと\n"
+"エンコードは再開します。"
+
+#: src/ui/ghb.ui:8323
+msgid "Pause encoding when battery is low"
+msgstr "バッテリー残量が少ない時にエンコードを一時停止する"
+
+#: src/ui/ghb.ui:8327
+msgid ""
+"If checked, encoding will be paused when the battery\n"
+"level is low. Encoding will resume when the\n"
+"battery is charged."
+msgstr ""
+"チェックを付けると、バッテリー残量が少ない時に\n"
+"エンコードが一時停止されます。バッテリーを充電\n"
+"するとエンコードは再開します。"
+
+#: src/ui/ghb.ui:8339
+msgid "When Done"
+msgstr "完了時"
+
+#: src/ui/ghb.ui:8351
+msgid "Default action when queue is completed:"
+msgstr "キュー完了時の既定操作:"
+
+#: src/ui/ghb.ui:8364
+msgid "Show notification when queue is completed"
+msgstr "キューが完了したら通知を表示する"
+
+#: src/ui/ghb.ui:8372
+msgid "Show notification when each item is completed"
+msgstr "アイテムが完了するたびに通知を表示する"
+
+#: src/ui/ghb.ui:8383
+msgid "Send file to:"
+msgstr "ファイルを送る:"
+
+#: src/ui/ghb.ui:8406
+msgid "Advanced"
+msgstr "詳細"
+
+#: src/ui/ghb.ui:8420
+msgid "Select the language to use for the HandBrake user interface."
+msgstr "HandBrakeユーザーインターフェースの言語を選択します。"
+
+#: src/ui/ghb.ui:8423
+msgid "Display Language:"
+msgstr "表示言語:"
+
+#: src/ui/ghb.ui:8443
+msgid "Set a custom directory for Handbrake temporary files"
+msgstr "Handbrake一時ファイルのカスタムディレクトリを設定"
+
+#: src/ui/ghb.ui:8445 src/ui/ghb.ui:8461
+msgid ""
+"Temporary files that HandBrake creates will be placed under this directory.\n"
+"\n"
+"  Changing this setting will require restarting HandBrake.\n"
+"\n"
+"  This setting overrides the TEMP environment variable that is normally used "
+"to define this directory.\n"
+"\n"
+"  Flatpak users may need to set this for certain workflows to work properly. "
+"The default size of the TEMP directory in a flatpak sandbox is 1/2 physical "
+"memory size and may be too small for things like the 2-pass stats file."
+msgstr ""
+"Handbrakeの一時ファイルはこのディレクトリの下に作成されます。\n"
+"\n"
+"この設定を変えた後はHandbrakeを再起動する必要があります。\n"
+"\n"
+"TEMP環境変数による通常の保存先ディレクトリ決定に優先されます。\n"
+"\n"
+"Flatpakユーザーで特定のワークフローがある場合はこの設定を必要とします。"
+"Flatpakサンドボックス既定のTEMPディレクトリサイズは物理メモリの1/2ですが、こ"
+"れが2パスファイルなどでは少なすぎることがあります。"
+
+#: src/ui/ghb.ui:8470
+msgid "Temp Directory"
+msgstr "一時ディレクトリ"
+
+#: src/ui/ghb.ui:8494
+msgid "Constant Quality fractional granularity"
+msgstr "固定品質ステップ"
+
+#: src/ui/ghb.ui:8506
+msgid "Use dvdnav (instead of libdvdread)"
+msgstr "dvdnav を使用する (libdvdread を使用しない)"
+
+#: src/ui/ghb.ui:8524
+msgid "Put individual encode logs in same location as movie"
+msgstr "個別のエンコードログを動画と同じ場所に出力する"
+
+#: src/ui/ghb.ui:8544
+msgid "Activity Log Verbosity Level"
+msgstr "アクティビティログ詳細レベル"
+
+#: src/ui/ghb.ui:8563
+msgid "Activity Log Longevity"
+msgstr "アクティビティログ保存期間"
+
+#: src/ui/ghb.ui:8576
+msgid "Scale down High Definition previews"
+msgstr "HD 画像のプレビューは縮小する"
+
+#: src/ui/ghb.ui:8588
+msgid "Automatically Scan DVD when loaded"
+msgstr "DVD が挿入されたら自動的にスキャンする"
+
+#: src/ui/ghb.ui:8590
+msgid "Scans the DVD whenever a new disc is loaded"
+msgstr "新しいディスクが挿入されるたびに DVD をスキャンします"
+
+#: src/ui/ghb.ui:8617
+msgid "Activity Window Font Size"
+msgstr "アクティビティウィンドウのフォントサイズ"
+
+#: src/ui/ghb.ui:8635
+msgid "Allow Tweaks"
+msgstr "詳細設定を許可"
+
+#: src/ui/ghb.ui:8648
+msgid "Allow HandBrake For Dummies"
+msgstr "HandBrake For Dummies を許可"
+
+#: src/ui/ghb.ui:8672
+msgid "Rename Preset"
+msgstr "プリセット名変更"
+
+#: src/ui/ghb.ui:8716 src/ui/ghb.ui:8850
+msgid "Preset Name:"
+msgstr "プリセット名:"
+
+#: src/ui/ghb.ui:8762
+msgid "New Preset"
+msgstr "新規プリセット"
+
+#: src/ui/ghb.ui:8805
+msgid "Category:"
+msgstr "カテゴリ:"
+
+#: src/ui/ghb.ui:8815
+msgid "Set the category that this preset will be shown under."
+msgstr "このプリセットのカテゴリを指定してください。"
+
+#: src/ui/ghb.ui:8826
+msgid "Category Name:"
+msgstr "カテゴリ名:"
+
+#: src/ui/ghb.ui:8875
+msgid "Default Preset"
+msgstr "デフォルトプリセット"
+
+#: src/ui/ghb.ui:8877
+msgid "Make this the default Preset when HandBrake starts"
+msgstr "このプリセットをデフォルトに設定します"
+
+#: src/ui/ghb.ui:8916
+msgid "HandBrake Preview"
+msgstr "HandBrakeプレビュー"
+
+#: src/ui/ghb.ui:8986
+msgid "Select preview frames."
+msgstr "プレビューフレームを選択します。"
+
+#: src/ui/ghb.ui:9001 src/preview.c:170
+msgid ""
+"Encode and play a short sequence of video starting from the current preview "
+"position."
+msgstr "現在のプレビュー位置から短い部分をエンコードして再生します。"
+
+#: src/ui/ghb.ui:9014
+msgid "Preview Video Position"
+msgstr "ビデオ位置をプレビュー"
+
+#: src/ui/ghb.ui:9027
+msgid "Preview Encode Progress"
+msgstr "エンコード進捗をプレビュー"
+
+#: src/ui/ghb.ui:9036
+msgid "Click to toggle full screen mode"
+msgstr "クリックしてフルスクリーンモードに切り替え"
+
+#: src/ui/ghb.ui:9059
+msgid "Set the duration of the live preview in seconds."
+msgstr "ライブプレビューする時間を秒で指定します。"
+
+#: src/ui/ghb.ui:9069
+msgid "Source Resolution"
+msgstr "ソースの解像度"
+
+#: src/ui/ghb.ui:9072
+msgid "Reset preview window to the source video's resolution"
+msgstr "プレビューウィンドウをソースビデオの解像度にリセットします"
+
+#: src/ui/ghb.ui:9102
+msgid "Edit Subtitles"
+msgstr "字幕を編集"
+
+#: src/ui/ghb.ui:9152
+msgid "Edit Audio Track"
+msgstr "オーディオトラックを編集"
 
 #: src/ui/ghb-chapter-row.ui:38
 msgid "Chapter Title"
@@ -2570,41 +2779,90 @@ msgstr "このアイテムを削除"
 msgid "Encode Progress"
 msgstr "エンコード進捗"
 
-#: src/audiohandler.c:439 src/audiohandler.c:775 src/audiohandler.c:1260
+#: src/adw-preview.c:63
+msgid "Full video"
+msgstr "動画全体"
+
+#: src/adw-preview.c:69
+#, c-format
+msgid "%s to %s (%s)"
+msgstr "%s から %s（%s）"
+
+#: src/adw-preview.c:71
+msgid "Fragment"
+msgstr "部分"
+
+#: src/application.c:162 src/application.c:211
+msgid "Track Information"
+msgstr "トラック情報"
+
+#: src/application.c:1005
+msgid "Open Source…"
+msgstr "ソースを開く…"
+
+#: src/application.c:1020
+msgid "The device or file to encode"
+msgstr "エンコードするデバイスまたはファイル"
+
+#: src/application.c:1021
+msgid "The preset values to use for encoding"
+msgstr "エンコードに使用するプリセット"
+
+#: src/application.c:1022
+msgid "Spam a lot"
+msgstr "詳細に出力"
+
+#: src/application.c:1023
+msgid "The path to override user config dir"
+msgstr "ユーザー設定フォルダーの代わりに使うパス"
+
+#: src/application.c:1024
+msgid "Write debug output to console instead of capturing it"
+msgstr "デバッグ出力を取り込まずコンソールに書き出す"
+
+#: src/application.c:1025
+msgid "Automatically start the queue"
+msgstr "キューを自動的に開始"
+
+#: src/application.c:1026
+msgid "Clear previous items from the queue"
+msgstr "キューから以前の項目を削除"
+
+#: src/audiohandler.c:443 src/audiohandler.c:781 src/audiohandler.c:1266
 #, c-format
 msgid "%ddB"
 msgstr "%ddB"
 
-#: src/audiohandler.c:751
+#: src/audiohandler.c:757
 msgid "Quality: "
 msgstr "音質: "
 
-#: src/audiohandler.c:758
+#: src/audiohandler.c:764
 #, c-format
 msgid "Bitrate: %dkbps\n"
 msgstr "ビットレート: %dkbps\n"
 
-#: src/audiohandler.c:770
+#: src/audiohandler.c:776
 #, c-format
 msgid "%.4gkHz"
 msgstr "%.4gkHz"
 
-#: src/audiohandler.c:785
+#: src/audiohandler.c:791
 #, c-format
 msgid "<small>%d - %s (%.4gkHz)</small>"
 msgstr "<small>%d - %s (%.4gkHz)</small>"
 
-#: src/audiohandler.c:790
+#: src/audiohandler.c:796
 #, c-format
 msgid "Bitrate: %.4gkbps"
 msgstr "ビットレート: %.4gkbps"
 
-#: src/audiohandler.c:796
+#: src/audiohandler.c:802
 #, c-format
 msgid "<small>Passthru</small>"
 msgstr "<small>パススルー</small>"
 
-#: src/audiohandler.c:805
+#: src/audiohandler.c:811
 #, c-format
 msgid ""
 "%sGain: %s\n"
@@ -2615,7 +2873,7 @@ msgstr ""
 "DRC: %s\n"
 "トラック名: %s"
 
-#: src/audiohandler.c:810
+#: src/audiohandler.c:816
 #, c-format
 msgid ""
 "%sGain: %s\n"
@@ -2624,11 +2882,7 @@ msgstr ""
 "%sゲイン: %s\n"
 "DRC: %s"
 
-#: src/audiohandler.c:1416
-msgid "Add Audio Track"
-msgstr "オーディオトラックを追加"
-
-#: src/audiohandler.c:1830
+#: src/audiohandler.c:1826
 msgid ""
 "<b>Audio Quality:</b>\n"
 "For encoders that support it, adjust the quality of the output."
@@ -2636,305 +2890,375 @@ msgstr ""
 "<b>音質:</b>\n"
 "これをサポートするエンコーダーでは、出力の音質を調整します。"
 
-#: src/audiohandler.c:1953
+#: src/audiohandler.c:1949
 msgid "Remove this audio encoder"
 msgstr "このオーディオエンコーダーを削除します"
 
-#: src/callbacks.c:279
+#: src/callbacks.c:283
 msgid "An encode is in progress."
 msgstr "エンコードが実行中。"
 
-#: src/callbacks.c:1107 src/callbacks.c:1118 src/callbacks.c:1774
+#: src/callbacks.c:1109 src/callbacks.c:1120 src/callbacks.c:2054
 msgid "Not Selected"
 msgstr "選択されていません"
 
-#: src/callbacks.c:1116
+#: src/callbacks.c:1118
 msgid "Detected DVD devices:"
 msgstr "検出 DVD デバイス:"
 
+#: src/callbacks.c:1562
+msgid "Remove from List"
+msgstr "リストから削除"
+
+#: src/callbacks.c:1679
+#, c-format
+msgid "%d clip"
+msgid_plural "%d clips"
+msgstr[0] "%d 個のクリップ"
+
 #. This needs to be in scanning and working since scanning
 #. happens fast enough that it can be missed
-#: src/callbacks.c:1443 src/callbacks.c:4687
+#: src/callbacks.c:1721 src/callbacks.c:5194
 msgid "Scanning ..."
 msgstr "スキャン中..."
 
-#: src/callbacks.c:1475 src/callbacks.c:1476 src/callbacks.c:1498
-#: src/callbacks.c:1499
+#. HandBrake-Adw: icon only, keeps the header narrow
+#: src/callbacks.c:1756 src/callbacks.c:1779
 msgid "Stop Scan"
 msgstr "スキャン中止"
 
-#: src/callbacks.c:1855
+#: src/callbacks.c:2135
 msgid "Open Source Directory"
 msgstr "ソースのディレクトリを開く"
 
-#: src/callbacks.c:1858 src/chapters.c:483 src/ghb-file-button.c:222
-#: src/presets.c:2254 src/queuehandler.c:1469
+#: src/callbacks.c:2135
+msgid "Open Source"
+msgstr "ソースを開く"
+
+#: src/callbacks.c:2138 src/chapters.c:483 src/ghb-file-button.c:222
+#: src/presets.c:2303 src/queuehandler.c:1470
 msgid "_Open"
 msgstr "開く(_O)"
 
-#: src/callbacks.c:1859 src/callbacks.c:2124 src/chapters.c:456
-#: src/chapters.c:484 src/ghb-file-button.c:355 src/presets.c:2255
-#: src/presets.c:2370 src/queuehandler.c:1387 src/queuehandler.c:1470
+#: src/callbacks.c:2139 src/callbacks.c:2404 src/chapters.c:456
+#: src/chapters.c:484 src/ghb-file-button.c:355 src/presets.c:2304
+#: src/presets.c:2419 src/queuehandler.c:1388 src/queuehandler.c:1471
 msgid "_Cancel"
 msgstr "キャンセル(_C)"
 
-#: src/callbacks.c:1866
+#: src/callbacks.c:2146
 msgid "Recursively scan directories"
 msgstr "ディレクトリを再帰的にスキャンする"
 
-#: src/callbacks.c:1878
+#: src/callbacks.c:2158
 msgid "Single Title"
 msgstr "単一タイトル"
 
-#: src/callbacks.c:2235 src/callbacks.c:2379
+#: src/callbacks.c:2515 src/callbacks.c:2688
 msgid "FPS"
 msgstr "FPS"
 
-#: src/callbacks.c:2239
+#: src/callbacks.c:2519
 #, c-format
 msgid "Dolby Vision %d.%d"
 msgstr "ドルビービジョン %d.%d"
 
-#: src/callbacks.c:2243 src/callbacks.c:2246
+#: src/callbacks.c:2523 src/callbacks.c:2526
 msgid "HDR10+"
 msgstr "HDR10+"
 
-#: src/callbacks.c:2248
+#: src/callbacks.c:2528
 msgid "HDR10"
 msgstr "HDR10"
 
-#: src/callbacks.c:2250
+#: src/callbacks.c:2530
 msgid "HDR"
 msgstr "HDR"
 
-#: src/callbacks.c:2252
+#: src/callbacks.c:2532
 msgid "SDR"
 msgstr "SDR"
 
 #. TRANSLATORS: This is the bit depth of the video
-#: src/callbacks.c:2260
+#: src/callbacks.c:2540
 #, c-format
 msgid "%d-bit"
 msgstr "%d-ビット"
 
-#: src/callbacks.c:2282
+#: src/callbacks.c:2562
 msgid "Audio Track"
 msgid_plural "Audio Tracks"
 msgstr[0] "オーディオトラック"
 
-#: src/callbacks.c:2285
+#: src/callbacks.c:2565
 msgid "Subtitle Track"
 msgid_plural "Subtitle Tracks"
 msgstr[0] "字幕トラック"
 
-#: src/callbacks.c:2383
+#: src/callbacks.c:2692
 msgid "CFR"
 msgstr "CFR(固定フレームレート)"
 
-#: src/callbacks.c:2387
+#: src/callbacks.c:2696
 msgid "PFR"
 msgstr "PFR(ピークフレームレート)"
 
-#: src/callbacks.c:2391
+#: src/callbacks.c:2700
 msgid "VFR"
 msgstr "VFR(可変フレームレート)"
 
-#: src/callbacks.c:2433
+#: src/callbacks.c:2753
 #, c-format
 msgid "+ %d more audio track"
 msgid_plural "+ %d more audio tracks"
 msgstr[0] "+ %d つの追加のオーディオトラック"
 
-#: src/callbacks.c:2464 src/queuehandler.c:587 src/queuehandler.c:1022
-#: src/subtitlehandler.c:415 src/subtitlehandler.c:1297
+#: src/callbacks.c:2760
+msgid "No audio"
+msgstr "音声なし"
+
+#: src/callbacks.c:2791 src/callbacks.c:2858 src/queuehandler.c:588
+#: src/queuehandler.c:1023 src/subtitlehandler.c:415
 msgid "Foreign Audio Scan"
 msgstr "吹き替え字幕スキャン"
 
-#: src/callbacks.c:2467 src/callbacks.c:2499 src/queuehandler.c:590
-#: src/queuehandler.c:627
+#: src/callbacks.c:2794 src/callbacks.c:2828 src/queuehandler.c:591
+#: src/queuehandler.c:628
 #, c-format
 msgid ", Forced Only"
 msgstr ", 強制のみ"
 
-#: src/callbacks.c:2471 src/callbacks.c:2503 src/queuehandler.c:594
-#: src/queuehandler.c:631
+#: src/callbacks.c:2798 src/callbacks.c:2832 src/queuehandler.c:595
+#: src/queuehandler.c:632
 #, c-format
 msgid ", Burned"
 msgstr ", 焼き込み"
 
-#: src/callbacks.c:2475 src/callbacks.c:2507 src/queuehandler.c:598
-#: src/queuehandler.c:635
+#: src/callbacks.c:2802 src/callbacks.c:2836 src/queuehandler.c:599
+#: src/queuehandler.c:636
 #, c-format
 msgid ", Default"
 msgstr ", 既定"
 
-#: src/callbacks.c:2513
+#: src/callbacks.c:2842
 #, c-format
 msgid "+ %d more subtitle track"
 msgid_plural "+ %d more subtitle tracks"
 msgstr[0] "+ %d つの追加の字幕トラック"
 
-#: src/callbacks.c:2668
+#: src/callbacks.c:2864
+#, c-format
+msgid "%d chapter"
+msgid_plural "%d chapters"
+msgstr[0] "%d チャプター"
+
+#: src/callbacks.c:2867
+msgid "no markers"
+msgstr "マーカーなし"
+
+#: src/callbacks.c:3023
 msgid "storage"
 msgstr "ストレージ"
 
-#: src/callbacks.c:2669
+#: src/callbacks.c:3024
 msgid "display"
 msgstr "表示"
 
-#: src/callbacks.c:2670
+#: src/callbacks.c:3025
 msgid "Pixel Aspect Ratio"
 msgstr "ピクセルアスペクト比"
 
-#: src/callbacks.c:2671
+#: src/callbacks.c:3026
 msgid "Display Aspect Ratio"
 msgstr "表示アスペクト比"
 
-#: src/callbacks.c:2806 src/hb-backend.c:2315 src/hb-backend.c:2436
-#: src/hb-backend.c:2448
+#: src/callbacks.c:3166 src/hb-backend.c:2349 src/hb-backend.c:2470
+#: src/hb-backend.c:2482
 msgid "No Title Found"
 msgstr "タイトルが見つかりません"
 
-#: src/callbacks.c:2807
+#: src/callbacks.c:3167
 msgid "New Video"
 msgstr "新規動画"
 
-#: src/callbacks.c:3803
+#: src/callbacks.c:4304
 msgid "Settings Changed"
 msgstr "設定が変更されました"
 
-#: src/callbacks.c:3804
+#: src/callbacks.c:4305
 msgid "You must restart HandBrake now."
 msgstr "HandBrakeを再起動する必要があります。"
 
-#: src/callbacks.c:3831 src/callbacks.c:3841 src/callbacks.c:3859
-#: src/callbacks.c:3908
+#: src/callbacks.c:4332 src/callbacks.c:4342 src/callbacks.c:4360
+#: src/callbacks.c:4409
 #, c-format
 msgid "%s in %d seconds…"
 msgstr "%sまで後 %d 秒"
 
-#: src/callbacks.c:4114
+#: src/callbacks.c:4615
 msgid "Stop Encoding?"
 msgstr "エンコードを停止しますか？"
 
-#: src/callbacks.c:4115 src/callbacks.c:4140 src/queuehandler.c:1701
+#: src/callbacks.c:4616 src/callbacks.c:4641 src/queuehandler.c:1702
 msgid "Your movie will be lost if you don't continue encoding."
 msgstr "エンコードを続行しなければこの映像は失われます。"
 
-#: src/callbacks.c:4116 src/queuehandler.c:1626
+#: src/callbacks.c:4617 src/queuehandler.c:1627
 msgid "Cancel Current and Stop"
 msgstr "現在のエンコードをキャンセルして停止"
 
-#: src/callbacks.c:4116
+#: src/callbacks.c:4617
 msgid "Cancel Current, Start Next"
 msgstr "現在のエンコードをキャンセルして次を開始"
 
-#: src/callbacks.c:4117
+#: src/callbacks.c:4618
 msgid "Finish Current and Stop"
 msgstr "現在のエンコードを完了して停止"
 
-#: src/callbacks.c:4117 src/callbacks.c:4141 src/queuehandler.c:1702
+#: src/callbacks.c:4618 src/callbacks.c:4642 src/queuehandler.c:1703
 msgid "Continue Encoding"
 msgstr "エンコード続行"
 
-#: src/callbacks.c:4139
+#: src/callbacks.c:4640
 msgid "Quit HandBrake?"
 msgstr "HandBrakeを終了しますか？"
 
-#: src/callbacks.c:4141
+#: src/callbacks.c:4642
 msgid "Cancel All and Quit"
 msgstr "全てキャンセルして終了"
 
-#: src/callbacks.c:4307
+#: src/callbacks.c:4808
 #, c-format
 msgid "%d encode pending"
 msgid_plural "%d encodes pending"
 msgstr[0] "%d個のエンコードが待機中"
 
-#: src/callbacks.c:4366 src/callbacks.c:4434
+#: src/callbacks.c:4867 src/callbacks.c:4935
 #, c-format
 msgid "job %d of %d, "
 msgstr "ジョブ %d / %d, "
 
-#: src/callbacks.c:4376
+#: src/callbacks.c:4877
 #, c-format
 msgid "pass %d (subtitle scan) of %d, "
 msgstr "パス %d (字幕スキャン) / %d, "
 
-#: src/callbacks.c:4381
+#: src/callbacks.c:4882
 #, c-format
 msgid "pass %d of %d, "
 msgstr "パス %d / %d, "
 
-#: src/callbacks.c:4394
+#: src/callbacks.c:4895
 #, c-format
 msgid "Encoding: %s%s%.2f %% (%.2f fps, avg %.2f fps, ETA %02dh%02dm%02ds)"
-msgstr "エンコード中: %s%s%.2f %% (%.2f fps, 平均 %.2f fps, 完了予定 %02d時間%02d分%02d秒後)"
+msgstr ""
+"エンコード中: %s%s%.2f %% (%.2f fps, 平均 %.2f fps, 完了予定 %02d時間%02d"
+"分%02d秒後)"
 
-#: src/callbacks.c:4404 src/callbacks.c:4444
+#: src/callbacks.c:4905 src/callbacks.c:4945
 #, c-format
 msgid "Encoding: %s%s%.2f %% (ETA %02dh%02dm%02ds)"
 msgstr "エンコード中: %s%s%.2f %% (完了予定 %02d時間%02d分%02d秒後)"
 
-#: src/callbacks.c:4414 src/callbacks.c:4453
+#: src/callbacks.c:4915 src/callbacks.c:4954
 #, c-format
 msgid "Encoding: %s%s%.2f %%"
 msgstr "エンコード中: %s%s%.2f %%"
 
-#: src/callbacks.c:4440
+#: src/callbacks.c:4941
 #, c-format
 msgid "Searching for start time, "
 msgstr "開始時間を検索中 "
 
-#: src/callbacks.c:4607
+#: src/callbacks.c:5108
 #, c-format
 msgid "Scanning title %d of %d..."
 msgstr "タイトル %d / %d をスキャン中..."
 
-#: src/callbacks.c:4611
+#: src/callbacks.c:5112
 #, c-format
 msgid "Scanning title %d of %d preview %d..."
 msgstr "タイトル %d / %d のプレビュー %d をスキャン中..."
 
-#: src/callbacks.c:4698
+#: src/callbacks.c:5153
+msgid "No valid video was found in the selected source"
+msgstr "選択したソースに有効な動画が見つかりません"
+
+#: src/callbacks.c:5205
 msgid "Paused"
 msgstr "一時停止"
 
-#: src/callbacks.c:4725
+#: src/callbacks.c:5232
 msgid "Encode Done!"
 msgstr "エンコード完了!"
 
-#: src/callbacks.c:4731
+#: src/callbacks.c:5238
 msgid "Encode Canceled."
 msgstr "エンコードをキャンセルしました。"
 
-#: src/callbacks.c:4736
+#: src/callbacks.c:5243
 msgid "Encode Failed."
 msgstr "エンコードに失敗しました。"
 
-#: src/callbacks.c:4778
+#: src/callbacks.c:5290
 msgid "Muxing: This may take a while..."
 msgstr "MUX中: これは多少時間がかかるかもしれません..."
 
-#: src/callbacks.c:5700 src/callbacks.c:5707 src/callbacks.c:5715
+#: src/callbacks.c:5825
+#, c-format
+msgid ""
+"“%s” is not a valid directory.\n"
+"\n"
+"Open Preferences to select another directory, or choose Reset and Quit to "
+"use the default temporary directory on the next launch."
+msgstr ""
+"「%s」は有効なフォルダーではありません。\n"
+"\n"
+"設定を開いて別のフォルダーを選ぶか、「リセットして終了」を選ぶと次回起動時に既定の一時フォルダーを使用します。"
+
+#: src/callbacks.c:5831
+#, c-format
+msgid ""
+"“%s” is not a writable directory.\n"
+"\n"
+"Open Preferences to select another directory, or choose Reset and Quit to "
+"use the default temporary directory on the next launch."
+msgstr ""
+"「%s」は書き込み可能なフォルダーではありません。\n"
+"\n"
+"設定を開いて別のフォルダーを選ぶか、「リセットして終了」を選ぶと次回起動時に既定の一時フォルダーを使用します。"
+
+#: src/callbacks.c:5841
+msgid "_Open Preferences"
+msgstr "設定を開く(_O)"
+
+#: src/callbacks.c:5841
+msgid "_Reset and Quit"
+msgstr "リセットして終了(_R)"
+
+#: src/callbacks.c:5842
+msgid "Custom Temporary Directory Unavailable"
+msgstr "カスタム一時フォルダーを使用できません"
+
+#: src/callbacks.c:6256 src/callbacks.c:6263 src/callbacks.c:6271
 msgid "Your encode is complete."
 msgstr "エンコードが完了しました。"
 
-#: src/callbacks.c:5701
+#: src/callbacks.c:6257
 msgid "Quitting HandBrake"
 msgstr "HandBrakeを終了する"
 
-#: src/callbacks.c:5708
+#: src/callbacks.c:6264
 msgid "Putting computer to sleep"
 msgstr "コンピューターをスリープする"
 
-#: src/callbacks.c:5716
+#: src/callbacks.c:6272
 msgid "Shutting down the computer"
 msgstr "コンピューターをシャットダウンする"
 
 #. Add filters
-#: src/callbacks.c:5830 src/chapters.c:458 src/chapters.c:486
-#: src/presets.c:2257 src/queuehandler.c:1473
+#: src/callbacks.c:6386 src/chapters.c:458 src/chapters.c:486
+#: src/presets.c:2306 src/queuehandler.c:1474
 msgid "All Files"
 msgstr "全ファイル"
 
@@ -2966,394 +3290,625 @@ msgstr "キャンセルしたキューアイテム"
 msgid "Completed Queue Item"
 msgstr "完了したキューアイテム"
 
-#: src/hb-backend.c:55
-msgid "Unnamed"
+#. Filter presets and tunes (libhb/param.c)
+#: src/hb-backend.c:54 src/hb-backend.c:2661
+msgid "Animation"
+msgstr "アニメーション"
+
+#: src/hb-backend.c:54
+msgid "Bob"
 msgstr ""
 
-#: src/hb-backend.c:56 src/hb-backend.c:399
-msgid "All"
-msgstr "すべて"
+#: src/hb-backend.c:54
+msgid "Coarse"
+msgstr "粗い"
 
-#: src/hb-backend.c:67 src/hb-backend.c:92
-msgid "First Matching Selected Languages"
-msgstr "選択した言語と一致する最初のもの"
-
-#: src/hb-backend.c:68 src/hb-backend.c:93
-msgid "All Matching Selected Languages"
-msgstr "選択した言語と一致するすべてのもの"
-
-#: src/hb-backend.c:79
-msgid "Foreign Audio Subtitle Track"
-msgstr "外国語音声の字幕トラック"
-
-#: src/hb-backend.c:80
-msgid "First Selected Track"
-msgstr "最初に選択したトラック"
-
-#: src/hb-backend.c:81
-msgid "Foreign Audio, then First Selected Track"
-msgstr "外国語音声 → 最初に選択したトラック"
-
-#: src/hb-backend.c:103 src/queuehandler.c:162
-msgid "Chapters:"
-msgstr "チャプター:"
-
-#: src/hb-backend.c:104
-msgid "Seconds:"
-msgstr "秒:"
-
-#: src/hb-backend.c:105 src/queuehandler.c:183
-msgid "Frames:"
-msgstr "フレーム:"
-
-#: src/hb-backend.c:115
-msgid "Do Nothing"
-msgstr "なにもしない"
-
-#: src/hb-backend.c:116
-msgid "Quit Handbrake"
-msgstr "Handbrake を終了する"
-
-#: src/hb-backend.c:117
-msgid "Put Computer To Sleep"
-msgstr "コンピューターをスリープする"
-
-#: src/hb-backend.c:118
-msgid "Shutdown Computer"
-msgstr "コンピューターをシャットダウンする"
-
-#: src/hb-backend.c:130 src/hb-backend.c:232 src/hb-backend.c:275
-#: src/hb-backend.c:289 src/hb-backend.c:400
+#: src/hb-backend.c:54 src/hb-backend.c:159 src/hb-backend.c:261
+#: src/hb-backend.c:304 src/hb-backend.c:318 src/hb-backend.c:429
+#: src/presets.c:663 src/presets.c:1465
 msgid "Custom"
 msgstr "カスタム"
 
-#: src/hb-backend.c:166
-msgid "Week"
-msgstr "週"
+#: src/hb-backend.c:54 src/subtitlehandler.c:120
+msgid "Default"
+msgstr "既定"
 
-#: src/hb-backend.c:167
-msgid "Month"
-msgstr "月"
+#: src/hb-backend.c:55
+msgid "EEDI2"
+msgstr ""
 
-#: src/hb-backend.c:168
-msgid "Year"
-msgstr "年"
+#: src/hb-backend.c:55
+msgid "EEDI2 Bob"
+msgstr ""
 
-#: src/hb-backend.c:169
-msgid "Immortal"
-msgstr "永久"
-
-#: src/hb-backend.c:193 src/hb-backend.c:4975
-msgid "Decomb"
-msgstr "デコーム"
-
-#: src/hb-backend.c:194
-msgid "Yadif"
-msgstr "Yadif"
-
-#: src/hb-backend.c:195
-msgid "Bwdif"
-msgstr "Bwdif"
-
-#: src/hb-backend.c:206
-msgid "NLMeans"
-msgstr "NLMeans"
-
-#: src/hb-backend.c:207
-msgid "HQDN3D"
-msgstr "HQDN3D"
-
-#: src/hb-backend.c:218
-msgid "Unsharp"
-msgstr "アンシャープ"
-
-#: src/hb-backend.c:219
-msgid "Lapsharp"
-msgstr "LapSharp"
-
-#: src/hb-backend.c:230
-msgid "Conservative"
-msgstr "保守的"
-
-#: src/hb-backend.c:243
-msgid "90°"
-msgstr "90°"
-
-#: src/hb-backend.c:244
-msgid "180°"
-msgstr "180°"
-
-#: src/hb-backend.c:245
-msgid "270°"
-msgstr "270°"
-
-#: src/hb-backend.c:255 src/hb-backend.c:1575 src/hb-backend.c:1635
-#: src/hb-backend.c:1714
-msgid "Same as source"
-msgstr "ソースと同じ"
-
-#: src/hb-backend.c:256
-msgid "Limited"
-msgstr "限定"
-
-#: src/hb-backend.c:257
-msgid "Full"
-msgstr "フル"
-
-#: src/hb-backend.c:267
-msgid "4320p 8K Ultra HD"
-msgstr "4320p 8K Ultra HD"
-
-#: src/hb-backend.c:268
-msgid "2160p 4K Ultra HD"
-msgstr "2160p 4K Ultra HD"
-
-#: src/hb-backend.c:269
-msgid "1440p 2.5K Quad HD"
-msgstr "1440p 2.5K Quad HD"
-
-#: src/hb-backend.c:270
-msgid "1080p Full HD"
-msgstr "1080p Full HD"
-
-#: src/hb-backend.c:271
-msgid "720p HD"
-msgstr "720p HD"
-
-#: src/hb-backend.c:272
-msgid "576p PAL"
-msgstr "576p PAL"
-
-#: src/hb-backend.c:273
-msgid "480p NTSC"
-msgstr "480p NTSC"
-
-#: src/hb-backend.c:286
-msgid "Height (Letterbox)"
-msgstr "高さ (レターボックス)"
-
-#: src/hb-backend.c:287
-msgid "Width (Pillarbox)"
-msgstr "幅 (ピラーボックス)"
-
-#: src/hb-backend.c:288
-msgid "Width &amp; Height"
-msgstr "幅 &amp; 高さ"
-
-#: src/hb-backend.c:299
-msgid "Black"
-msgstr "黒"
-
-#: src/hb-backend.c:300
-msgid "Dark Gray"
-msgstr "ダークグレー"
-
-#: src/hb-backend.c:301
-msgid "Gray"
-msgstr "グレー"
-
-#: src/hb-backend.c:302
-msgid "White"
-msgstr "白"
-
-#: src/hb-backend.c:313
-msgid "Spatial"
-msgstr "Spatial"
-
-#: src/hb-backend.c:314
-msgid "Temporal"
-msgstr "Temporal"
-
-#: src/hb-backend.c:326
+#: src/hb-backend.c:55 src/hb-backend.c:355
 msgid "Fast"
 msgstr "Fast"
 
-#: src/hb-backend.c:327
+#: src/hb-backend.c:55 src/hb-backend.c:2660
+msgid "Film"
+msgstr "映画"
+
+#: src/hb-backend.c:55
+msgid "Fine"
+msgstr "細かい"
+
+#: src/hb-backend.c:56 src/hb-backend.c:2662
+msgid "Grain"
+msgstr "グレイン"
+
+#: src/hb-backend.c:56
+msgid "High Motion"
+msgstr "動きが多い"
+
+#: src/hb-backend.c:56
+msgid "Large (16x16)"
+msgstr "大 (16x16)"
+
+#: src/hb-backend.c:56
+msgid "Less Sensitive"
+msgstr "低感度"
+
+#: src/hb-backend.c:57
+msgid "Light"
+msgstr "弱"
+
+#: src/hb-backend.c:57
+msgid "Medium"
+msgstr "中"
+
+#: src/hb-backend.c:57
+msgid "Medium (8x8)"
+msgstr "中 (8x8)"
+
+#: src/hb-backend.c:57
+msgid "Moderate"
+msgstr "やや強"
+
+#: src/hb-backend.c:57
+msgid "Music"
+msgstr "音楽"
+
+#: src/hb-backend.c:58
+msgid "Night Mode"
+msgstr "ナイトモード"
+
+#: src/hb-backend.c:58
+msgid "Skip Spatial Check"
+msgstr "空間チェックを省略"
+
+#: src/hb-backend.c:59
+msgid "Slow"
+msgstr "遅い"
+
+#: src/hb-backend.c:59
+msgid "Slower"
+msgstr "より遅い"
+
+#: src/hb-backend.c:59
+msgid "Small"
+msgstr "小"
+
+#: src/hb-backend.c:59
+msgid "Small (4x4)"
+msgstr "小 (4x4)"
+
+#: src/hb-backend.c:59
+msgid "Sprite"
+msgstr "スプライト"
+
+#: src/hb-backend.c:60
+msgid "Strong"
+msgstr "強"
+
+#: src/hb-backend.c:60
+msgid "Stronger"
+msgstr "より強"
+
+#: src/hb-backend.c:60
+msgid "Tape"
+msgstr "テープ"
+
+#: src/hb-backend.c:60
+msgid "Tiny"
+msgstr "極小"
+
+#: src/hb-backend.c:60
+msgid "Ultrafine"
+msgstr "極細"
+
+#: src/hb-backend.c:61
+msgid "Ultralight"
+msgstr "極弱"
+
+#: src/hb-backend.c:61
+msgid "Very Coarse"
+msgstr "非常に粗い"
+
+#: src/hb-backend.c:61
+msgid "Very Strong"
+msgstr "非常に強"
+
+#: src/hb-backend.c:61
+msgid "Very Wide"
+msgstr "非常に広い"
+
+#: src/hb-backend.c:62
+msgid "Voice"
+msgstr "音声"
+
+#: src/hb-backend.c:62
+msgid "Weak"
+msgstr "弱"
+
+#: src/hb-backend.c:62
+msgid "Wide"
+msgstr "広い"
+
+#. Audio mixdowns (libhb/common.c)
+#: src/hb-backend.c:64
+msgid "Mono"
+msgstr "モノラル"
+
+#: src/hb-backend.c:64
+msgid "Mono (Left Only)"
+msgstr "モノラル（左のみ）"
+
+#: src/hb-backend.c:64
+msgid "Mono (Right Only)"
+msgstr "モノラル（右のみ）"
+
+#: src/hb-backend.c:64
+msgid "Stereo"
+msgstr "ステレオ"
+
+#: src/hb-backend.c:65
+msgid "Dolby Surround"
+msgstr ""
+
+#: src/hb-backend.c:65
+msgid "Dolby Pro Logic II"
+msgstr ""
+
+#: src/hb-backend.c:65
+msgid "3.0 Channels"
+msgstr "3.0 チャンネル"
+
+#: src/hb-backend.c:66
+msgid "4.0 Channels"
+msgstr "4.0 チャンネル"
+
+#: src/hb-backend.c:66
+msgid "Quadrophonic"
+msgstr "4チャンネル"
+
+#: src/hb-backend.c:66
+msgid "5.1 Channels"
+msgstr "5.1 チャンネル"
+
+#: src/hb-backend.c:67
+msgid "6.1 Channels"
+msgstr "6.1 チャンネル"
+
+#: src/hb-backend.c:67
+msgid "7.1 Channels"
+msgstr "7.1 チャンネル"
+
+#: src/hb-backend.c:67
+msgid "7.1 (SDDS)"
+msgstr ""
+
+#: src/hb-backend.c:68
+msgid "7.1 (5F/2R/LFE)"
+msgstr ""
+
+#: src/hb-backend.c:68
+msgid "6-channel discrete"
+msgstr "6チャンネル ディスクリート"
+
+#. Audio encoders with descriptive names (libhb/common.c)
+#: src/hb-backend.c:70
+msgid "Auto Passthru"
+msgstr "自動パススルー"
+
+#. TRANSLATORS: %s is an audio codec name, e.g. "AAC Passthru"
+#: src/hb-backend.c:72 src/hb-backend.c:2707
+#, c-format
+msgid "%s Passthru"
+msgstr "%s パススルー"
+
+#: src/hb-backend.c:84
+msgid "Unnamed"
+msgstr ""
+
+#: src/hb-backend.c:85 src/hb-backend.c:428
+msgid "All"
+msgstr "すべて"
+
+#: src/hb-backend.c:96 src/hb-backend.c:121
+msgid "First Matching Selected Languages"
+msgstr "選択した言語と一致する最初のもの"
+
+#: src/hb-backend.c:97 src/hb-backend.c:122
+msgid "All Matching Selected Languages"
+msgstr "選択した言語と一致するすべてのもの"
+
+#: src/hb-backend.c:108
+msgid "Foreign Audio Subtitle Track"
+msgstr "外国語音声の字幕トラック"
+
+#: src/hb-backend.c:109
+msgid "First Selected Track"
+msgstr "最初に選択したトラック"
+
+#: src/hb-backend.c:110
+msgid "Foreign Audio, then First Selected Track"
+msgstr "外国語音声 → 最初に選択したトラック"
+
+#: src/hb-backend.c:132 src/queuehandler.c:163
+msgid "Chapters:"
+msgstr "チャプター:"
+
+#: src/hb-backend.c:133
+msgid "Seconds:"
+msgstr "秒:"
+
+#: src/hb-backend.c:134 src/queuehandler.c:184
+msgid "Frames:"
+msgstr "フレーム:"
+
+#: src/hb-backend.c:144
+msgid "Do Nothing"
+msgstr "なにもしない"
+
+#: src/hb-backend.c:145
+msgid "Quit Handbrake"
+msgstr "Handbrake を終了する"
+
+#: src/hb-backend.c:146
+msgid "Put Computer To Sleep"
+msgstr "コンピューターをスリープする"
+
+#: src/hb-backend.c:147
+msgid "Shutdown Computer"
+msgstr "コンピューターをシャットダウンする"
+
+#: src/hb-backend.c:195
+msgid "Week"
+msgstr "週"
+
+#: src/hb-backend.c:196
+msgid "Month"
+msgstr "月"
+
+#: src/hb-backend.c:197
+msgid "Year"
+msgstr "年"
+
+#: src/hb-backend.c:198
+msgid "Immortal"
+msgstr "永久"
+
+#: src/hb-backend.c:222 src/hb-backend.c:5075
+msgid "Decomb"
+msgstr "デコーム"
+
+#: src/hb-backend.c:223
+msgid "Yadif"
+msgstr "Yadif"
+
+#: src/hb-backend.c:224
+msgid "Bwdif"
+msgstr "Bwdif"
+
+#: src/hb-backend.c:235
+msgid "NLMeans"
+msgstr "NLMeans"
+
+#: src/hb-backend.c:236
+msgid "HQDN3D"
+msgstr "HQDN3D"
+
+#: src/hb-backend.c:247
+msgid "Unsharp"
+msgstr "アンシャープ"
+
+#: src/hb-backend.c:248
+msgid "Lapsharp"
+msgstr "LapSharp"
+
+#: src/hb-backend.c:259
+msgid "Conservative"
+msgstr "保守的"
+
+#: src/hb-backend.c:272
+msgid "90°"
+msgstr "90°"
+
+#: src/hb-backend.c:273
+msgid "180°"
+msgstr "180°"
+
+#: src/hb-backend.c:274
+msgid "270°"
+msgstr "270°"
+
+#: src/hb-backend.c:284 src/hb-backend.c:1604 src/hb-backend.c:1664
+#: src/hb-backend.c:1743
+msgid "Same as source"
+msgstr "ソースと同じ"
+
+#: src/hb-backend.c:285
+msgid "Limited"
+msgstr "限定"
+
+#: src/hb-backend.c:286
+msgid "Full"
+msgstr "フル"
+
+#: src/hb-backend.c:296
+msgid "4320p 8K Ultra HD"
+msgstr "4320p 8K Ultra HD"
+
+#: src/hb-backend.c:297
+msgid "2160p 4K Ultra HD"
+msgstr "2160p 4K Ultra HD"
+
+#: src/hb-backend.c:298
+msgid "1440p 2.5K Quad HD"
+msgstr "1440p 2.5K Quad HD"
+
+#: src/hb-backend.c:299
+msgid "1080p Full HD"
+msgstr "1080p Full HD"
+
+#: src/hb-backend.c:300
+msgid "720p HD"
+msgstr "720p HD"
+
+#: src/hb-backend.c:301
+msgid "576p PAL"
+msgstr "576p PAL"
+
+#: src/hb-backend.c:302
+msgid "480p NTSC"
+msgstr "480p NTSC"
+
+#: src/hb-backend.c:315
+msgid "Height (Letterbox)"
+msgstr "高さ (レターボックス)"
+
+#: src/hb-backend.c:316
+msgid "Width (Pillarbox)"
+msgstr "幅 (ピラーボックス)"
+
+#: src/hb-backend.c:317
+msgid "Width &amp; Height"
+msgstr "幅 &amp; 高さ"
+
+#: src/hb-backend.c:328
+msgid "Black"
+msgstr "黒"
+
+#: src/hb-backend.c:329
+msgid "Dark Gray"
+msgstr "ダークグレー"
+
+#: src/hb-backend.c:330
+msgid "Gray"
+msgstr "グレー"
+
+#: src/hb-backend.c:331
+msgid "White"
+msgstr "白"
+
+#: src/hb-backend.c:342
+msgid "Spatial"
+msgstr "Spatial"
+
+#: src/hb-backend.c:343
+msgid "Temporal"
+msgstr "Temporal"
+
+#: src/hb-backend.c:356
 msgid "Optimal"
 msgstr "Optimal"
 
-#: src/hb-backend.c:338
+#: src/hb-backend.c:367
 msgid "Strict"
 msgstr "厳密"
 
-#: src/hb-backend.c:339
+#: src/hb-backend.c:368
 msgid "Normal"
 msgstr "標準"
 
-#: src/hb-backend.c:350
+#: src/hb-backend.c:379
 msgid "Simple"
 msgstr "シンプル"
 
-#: src/hb-backend.c:351
+#: src/hb-backend.c:380
 msgid "Smart"
 msgstr "スマート"
 
-#: src/hb-backend.c:361
+#: src/hb-backend.c:390
 msgid "Diamond"
 msgstr "Diamond"
 
-#: src/hb-backend.c:362
+#: src/hb-backend.c:391
 msgid "Hexagon"
 msgstr "Hexagon"
 
-#: src/hb-backend.c:363
+#: src/hb-backend.c:392
 msgid "Uneven Multi-Hexagon"
 msgstr "Uneven Multi-Hexagon"
 
-#: src/hb-backend.c:364
+#: src/hb-backend.c:393
 msgid "Exhaustive"
 msgstr "Exhaustive"
 
-#: src/hb-backend.c:365
+#: src/hb-backend.c:394
 msgid "Hadamard Exhaustive"
 msgstr "Hadamard Exhaustive"
 
-#: src/hb-backend.c:375
+#: src/hb-backend.c:404
 msgid "0: SAD, no subpel"
 msgstr "0: SAD, サブペルなし"
 
-#: src/hb-backend.c:376
+#: src/hb-backend.c:405
 msgid "1: SAD, qpel"
 msgstr "1: SAD, qpel"
 
-#: src/hb-backend.c:377
+#: src/hb-backend.c:406
 msgid "2: SATD, qpel"
 msgstr "2: SATD, qpel"
 
-#: src/hb-backend.c:378
+#: src/hb-backend.c:407
 msgid "3: SATD: multi-qpel"
 msgstr "3: SATD: multi-qpel"
 
-#: src/hb-backend.c:379
+#: src/hb-backend.c:408
 msgid "4: SATD, qpel on all"
 msgstr "4: SATD, すべてに qpel"
 
-#: src/hb-backend.c:380
+#: src/hb-backend.c:409
 msgid "5: SATD, multi-qpel on all"
 msgstr "5: SATD, すべてに multi-qpel"
 
-#: src/hb-backend.c:381
+#: src/hb-backend.c:410
 msgid "6: RD in I/P-frames"
 msgstr "6: I/P-フレームに RD"
 
-#: src/hb-backend.c:382
+#: src/hb-backend.c:411
 msgid "7: RD in all frames"
 msgstr "7: 全フレームに RD"
 
-#: src/hb-backend.c:383
+#: src/hb-backend.c:412
 msgid "8: RD refine in I/P-frames"
 msgstr "8: I/P-フレームに RD リファイン"
 
-#: src/hb-backend.c:384
+#: src/hb-backend.c:413
 msgid "9: RD refine in all frames"
 msgstr "9: 全フレームに RD リファイン"
 
-#: src/hb-backend.c:385
+#: src/hb-backend.c:414
 msgid "10: QPRD in all frames"
 msgstr "10: 全フレームに QPRD"
 
-#: src/hb-backend.c:386
+#: src/hb-backend.c:415
 msgid "11: No early terminations in analysis"
 msgstr "11: 解析の早期中止なし"
 
-#: src/hb-backend.c:396
+#: src/hb-backend.c:425
 msgid "Most"
 msgstr "大部分"
 
-#: src/hb-backend.c:398
+#: src/hb-backend.c:427
 msgid "Some"
 msgstr "一部"
 
-#: src/hb-backend.c:411
+#: src/hb-backend.c:440
 msgid "Encode only"
 msgstr "エンコード時のみ"
 
-#: src/hb-backend.c:412
+#: src/hb-backend.c:441
 msgid "Always"
 msgstr "常に"
 
-#: src/hb-backend.c:425
+#: src/hb-backend.c:454
 msgid "Use System Language"
 msgstr "システム言語を使う"
 
-#: src/hb-backend.c:1728
+#: src/hb-backend.c:1757
 msgid "(NTSC Film)"
 msgstr "(NTSC フィルム)"
 
-#: src/hb-backend.c:1732
+#: src/hb-backend.c:1761
 msgid "(PAL Film/Video)"
 msgstr "(PAL フィルム/ビデオ)"
 
-#: src/hb-backend.c:1736
+#: src/hb-backend.c:1765
 msgid "(NTSC Video)"
 msgstr "(NTSC ビデオ)"
 
-#: src/hb-backend.c:2304
+#: src/hb-backend.c:2198
+msgid "Add New Category"
+msgstr "新しいカテゴリーを追加"
+
+#: src/hb-backend.c:2338
 #, c-format
 msgid "%s - (%05d.MPLS)"
 msgstr "%s - (%05d.MPLS)"
 
-#: src/hb-backend.c:2455
+#: src/hb-backend.c:2489
 #, c-format
 msgid "%3d - %02dh%02dm%02ds - %s"
 msgstr "%3d - %02dh%02dm%02ds - %s"
 
-#: src/hb-backend.c:2474
+#: src/hb-backend.c:2508
 #, c-format
 msgid "%3d - %02dh%02dm%02ds - (%05d.MPLS)"
 msgstr "%3d - %02dh%02dm%02ds - (%05d.MPLS)"
 
-#: src/hb-backend.c:2480
+#: src/hb-backend.c:2514
 #, c-format
 msgid "%3d - (%05d.MPLS)"
 msgstr "%3d - (%05d.MPLS)"
 
-#: src/hb-backend.c:2486
+#: src/hb-backend.c:2520
 #, c-format
 msgid "%3d - %02dh%02dm%02ds"
 msgstr "%3d - %02dh%02dm%02ds"
 
-#: src/hb-backend.c:2519
+#: src/hb-backend.c:2553
 msgid "No Titles"
 msgstr "タイトルなし"
 
+#: src/hb-backend.c:2663
+msgid "Still Image"
+msgstr "静止画"
+
+#. Should never happen
+#: src/hb-backend.c:2687 src/queuehandler.c:1196
+msgid "Unknown"
+msgstr "不明"
+
 #. No audio. set some default
-#: src/hb-backend.c:2791
+#: src/hb-backend.c:2890
 msgid "No Audio"
 msgstr "オーディオなし"
 
-#: src/hb-backend.c:4416 src/hb-backend.c:4424
+#: src/hb-backend.c:4516 src/hb-backend.c:4524
 msgid "Invalid Detelecine Settings"
 msgstr "無効なデテレシネ設定"
 
-#: src/hb-backend.c:4419 src/hb-backend.c:4450 src/hb-backend.c:4486
-#: src/hb-backend.c:4523 src/hb-backend.c:4548
+#: src/hb-backend.c:4519 src/hb-backend.c:4550 src/hb-backend.c:4586
+#: src/hb-backend.c:4623 src/hb-backend.c:4648
 msgid "Custom:"
 msgstr "カスタム:"
 
-#: src/hb-backend.c:4447 src/hb-backend.c:4455
+#: src/hb-backend.c:4547 src/hb-backend.c:4555
 msgid "Invalid Comb Detect Settings"
 msgstr "無効なコーム検出設定"
 
-#: src/hb-backend.c:4482 src/hb-backend.c:4491
+#: src/hb-backend.c:4582 src/hb-backend.c:4591
 msgid "Invalid Deinterlace Settings"
 msgstr "無効なインターレース除去設定"
 
-#: src/hb-backend.c:4484 src/hb-backend.c:4493 src/hb-backend.c:4520
-#: src/hb-backend.c:4545
+#: src/hb-backend.c:4584 src/hb-backend.c:4593 src/hb-backend.c:4620
+#: src/hb-backend.c:4645
 msgid "Filter:"
 msgstr "フィルタ:"
 
-#: src/hb-backend.c:4518
+#: src/hb-backend.c:4618
 msgid "Invalid Denoise Settings"
 msgstr "無効なノイズ除去設定"
 
-#: src/hb-backend.c:4543
+#: src/hb-backend.c:4643
 msgid "Invalid Sharpen Settings"
 msgstr "無効なシャープ化設定"
 
 #. mp4/theora combination is not supported.
-#: src/hb-backend.c:4572
+#: src/hb-backend.c:4672
 msgid ""
 "Theora is not supported in the MP4 container.\n"
 "\n"
@@ -3366,7 +3921,7 @@ msgstr ""
 "このまま続行すると、FFMPEG が選択されます。"
 
 #. webm only supports vp8, vp9 and av1.
-#: src/hb-backend.c:4581
+#: src/hb-backend.c:4681
 msgid ""
 "Only VP8, VP9 and AV1 is supported in the WebM container.\n"
 "\n"
@@ -3378,25 +3933,25 @@ msgstr ""
 "異なるコンテナかビデオコーデックを選択してください。\n"
 "続行すれば、どれかが自動選択されます。"
 
-#: src/hb-backend.c:4589 src/hb-backend.c:4640 src/hb-backend.c:4657
-#: src/hb-backend.c:4674 src/hb-backend.c:4731 src/hb-backend.c:4784
+#: src/hb-backend.c:4689 src/hb-backend.c:4740 src/hb-backend.c:4757
+#: src/hb-backend.c:4774 src/hb-backend.c:4831 src/hb-backend.c:4884
 msgid "Continue"
 msgstr "続行"
 
-#: src/hb-backend.c:4590
+#: src/hb-backend.c:4690
 msgid "Invalid Video Codec"
 msgstr "無効なビデオコーデック"
 
 #. No valid title, stop right there
-#: src/hb-backend.c:4613 src/hb-backend.c:4699
+#: src/hb-backend.c:4713 src/hb-backend.c:4799
 msgid "No title found.\n"
 msgstr "タイトルが見つかりませんでした。\n"
 
-#: src/hb-backend.c:4640 src/hb-backend.c:4657
+#: src/hb-backend.c:4740 src/hb-backend.c:4757
 msgid "Invalid Subtitle Selection"
 msgstr "無効な字幕選択"
 
-#: src/hb-backend.c:4641
+#: src/hb-backend.c:4741
 msgid ""
 "Only one subtitle may be burned into the video.\n"
 "\n"
@@ -3408,7 +3963,7 @@ msgstr ""
 "字幕の選択を変更してください。\n"
 "このまま続行すると一部の字幕は失われます。"
 
-#: src/hb-backend.c:4658
+#: src/hb-backend.c:4758
 msgid ""
 "WebM in HandBrake only supports burned subtitles.\n"
 "\n"
@@ -3420,11 +3975,11 @@ msgstr ""
 "字幕の選択を変更してください。\n"
 "続行すると、いくつかの字幕が失われます。"
 
-#: src/hb-backend.c:4674
+#: src/hb-backend.c:4774
 msgid "Subtitle File Not Found"
 msgstr "字幕ファイルが見つかりません"
 
-#: src/hb-backend.c:4675
+#: src/hb-backend.c:4775
 msgid ""
 "SRT file does not exist or not a regular file.\n"
 "\n"
@@ -3436,11 +3991,11 @@ msgstr ""
 "正しいファイルを選んでください。\n"
 "このまま続行するとこの字幕は無視されます。"
 
-#: src/hb-backend.c:4731 src/hb-backend.c:4784
+#: src/hb-backend.c:4831 src/hb-backend.c:4884
 msgid "Invalid Audio Selection"
 msgstr "無効な音声選択"
 
-#: src/hb-backend.c:4732
+#: src/hb-backend.c:4832
 msgid ""
 "The source does not support Pass-Thru.\n"
 "\n"
@@ -3452,7 +4007,7 @@ msgstr ""
 "別のオーディオコーデックを選択してください。\n"
 "このまま続行するとどれかひとつが選択されます。"
 
-#: src/hb-backend.c:4785
+#: src/hb-backend.c:4885
 #, c-format
 msgid ""
 "%s is not supported in the %s container.\n"
@@ -3465,51 +4020,51 @@ msgstr ""
 "別のオーディオコーデックを選択してください。\n"
 "このまま続行するとどれかひとつが選択されます。"
 
-#: src/hb-backend.c:4967
+#: src/hb-backend.c:5067
 msgid "Comb Detect"
 msgstr "くしノイズ検出"
 
-#: src/hb-backend.c:4969
+#: src/hb-backend.c:5069
 msgid "Detelecine"
 msgstr "デテレシネ"
 
-#: src/hb-backend.c:4971
+#: src/hb-backend.c:5071
 msgid "Deinterlace (Yadif)"
 msgstr "デインターレース (Yadif)"
 
-#: src/hb-backend.c:4973
+#: src/hb-backend.c:5073
 msgid "Deinterlace (Bwdif)"
 msgstr "デインターレース (Bwdif)"
 
-#: src/hb-backend.c:4977
+#: src/hb-backend.c:5077
 msgid "Deblock"
 msgstr "デブロック"
 
-#: src/hb-backend.c:4979
+#: src/hb-backend.c:5079
 msgid "Denoise (NLMeans)"
 msgstr "デノイズ (NLMeans)"
 
-#: src/hb-backend.c:4981
+#: src/hb-backend.c:5081
 msgid "Denoise (HQDN3D)"
 msgstr "デノイズ (HQDN3D)"
 
-#: src/hb-backend.c:4983
+#: src/hb-backend.c:5083
 msgid "Chroma Smooth"
 msgstr "クロマスムーズ"
 
-#: src/hb-backend.c:4985
+#: src/hb-backend.c:5085
 msgid "Sharpen (Unsharp)"
 msgstr "シャープ化 (Unsharp)"
 
-#: src/hb-backend.c:4987
+#: src/hb-backend.c:5087
 msgid "Rotate"
 msgstr "回転"
 
-#: src/hb-backend.c:4989
+#: src/hb-backend.c:5089
 msgid "Sharpen (lapsharp)"
 msgstr "シャープ化 (lapsharp)"
 
-#: src/hb-backend.c:4993
+#: src/hb-backend.c:5093
 msgid "Colorspace"
 msgstr "色空間"
 
@@ -3554,7 +4109,7 @@ msgstr "省電力モードが有効化されました。"
 msgid "%s free space remaining."
 msgstr "%s空いています。"
 
-#: src/notifications.c:158 src/queuehandler.c:1171
+#: src/notifications.c:158 src/queuehandler.c:1172
 msgid "Encoding Paused"
 msgstr "エンコード一時停止"
 
@@ -3566,71 +4121,101 @@ msgstr "マイプリセット"
 msgid "Preset Name"
 msgstr "プリセット名"
 
-#: src/presets.c:1318
+#: src/presets.c:622
+msgid "Web"
+msgstr "Web"
+
+#: src/presets.c:622
+msgid "Devices"
+msgstr "デバイス"
+
+#: src/presets.c:622
+msgid "Matroska"
+msgstr ""
+
+#: src/presets.c:623
+msgid "Hardware"
+msgstr "ハードウェア"
+
+#: src/presets.c:623
+msgid "Professional"
+msgstr "プロフェッショナル"
+
+#: src/presets.c:661
+msgid "Preset"
+msgstr "プリセット"
+
+#: src/presets.c:663 src/presets.c:1465
+msgid "Official"
+msgstr "公式"
+
+#: src/presets.c:1348
 msgid "ghb_presets_menu_init: Failed to find presets folder."
 msgstr "ghb_presets_menu_init: Failed to find presets folder."
 
-#: src/presets.c:1493
+#: src/presets.c:1524
 msgid "Failed to find parent folder when adding child."
 msgstr "子フォルダーを追加するときに親フォルダーの検索に失敗しました。"
 
-#: src/presets.c:1980
+#: src/presets.c:2029
 msgid "Load backup presets"
 msgstr "プリセットのバックアップを読み込む"
 
-#: src/presets.c:1980
+#: src/presets.c:2029
 msgid "Get me out of here!"
 msgstr "私をここから救って!"
 
-#: src/presets.c:1981
+#: src/presets.c:2030
 msgid ""
-"Presets found are newer than what is supported by this version of HandBrake!\n"
+"Presets found are newer than what is supported by this version of "
+"HandBrake!\n"
 "\n"
 "Would you like to continue?"
 msgstr ""
-"このバージョンでサポートされているものより新しいプリセットが見つかりました。\n"
+"このバージョンでサポートされているものより新しいプリセットが見つかりまし"
+"た。\n"
 "\n"
 "このまま続けますか?"
 
-#: src/presets.c:2161 src/presets.c:2543 src/title-add.c:124
-#: src/title-add.c:134
+#: src/presets.c:2210 src/presets.c:2592 src/title-add.c:125
+#: src/title-add.c:135
 msgid "Overwrite"
 msgstr "上書き"
 
-#: src/presets.c:2162 src/presets.c:2544
+#: src/presets.c:2211 src/presets.c:2593
 msgid "Overwrite Preset?"
 msgstr "プリセットを上書きしますか？"
 
-#: src/presets.c:2163 src/presets.c:2545
+#: src/presets.c:2212 src/presets.c:2594
 #, c-format
 msgid "The preset “%s” already exists. Do you want to overwrite it?"
 msgstr "プリセット \"%s\" はすでに存在します。上書きしますか？"
 
-#: src/presets.c:2252
+#: src/presets.c:2301
 msgid "Import Preset"
 msgstr "プリセットのインポート"
 
-#: src/presets.c:2258
+#: src/presets.c:2307
 msgid "Presets (*.json)"
 msgstr "プリセット (*.json)"
 
-#: src/presets.c:2367
+#: src/presets.c:2416
 msgid "Export Preset"
 msgstr "プリセットのエクスポート"
 
-#: src/presets.c:2768
+#: src/presets.c:2817
 msgid "_Delete"
 msgstr "削除(_D)"
 
-#: src/presets.c:2769
+#: src/presets.c:2818
 msgid "Delete Folder?"
 msgstr "フォルダを削除しますか？"
 
-#: src/presets.c:2769
+#: src/presets.c:2818
 msgid "Delete Preset?"
 msgstr "プリセットを削除しますか？"
 
-#: src/presets.c:2770
+#: src/presets.c:2819
 #, c-format
 msgid ""
 "Are you sure you want to delete “%s”?\n"
@@ -3639,44 +4224,49 @@ msgstr ""
 " “%s”を本当に削除しますか？\n"
 "削除されたものは復元できません。"
 
-#: src/preview.c:154
+#: src/preview.c:157
 msgid "Pause Preview"
 msgstr "プレビュー一時停止"
 
-#: src/preview.c:158
+#: src/preview.c:161
 msgid "Stop Encoding Preview"
 msgstr "エンコードプレビュー停止"
 
-#: src/preview.c:162
+#: src/preview.c:165
 msgid "Play Preview"
 msgstr "プレビュー再生"
 
-#: src/preview.c:288
+#: src/preview.c:291
 msgid "Playback Error"
 msgstr "再生エラー"
 
-#: src/preview.c:291
+#: src/preview.c:294
 msgid "The video could not be played. For more details, see the Activity Log."
-msgstr "このビデオは再生できませんでした。詳細はアクティビティログを見てください。"
+msgstr ""
+"このビデオは再生できませんでした。詳細はアクティビティログを見てください。"
 
-#: src/queuehandler.c:128
+#: src/preview.c:470
+msgid "Done"
+msgstr "完了"
+
+#: src/queuehandler.c:129
 #, c-format
 msgid "%s (Modified)"
 msgstr "%s (変更済み)"
 
-#: src/queuehandler.c:176
+#: src/queuehandler.c:177
 msgid "Time:"
 msgstr "時間:"
 
-#: src/queuehandler.c:220
+#: src/queuehandler.c:221
 msgid "Align A/V"
 msgstr "A/V同期"
 
-#: src/queuehandler.c:230
+#: src/queuehandler.c:231
 msgid "iPod 5G"
 msgstr "iPod 5G"
 
-#: src/queuehandler.c:262
+#: src/queuehandler.c:263
 #, c-format
 msgid ""
 "%d:%d:%d:%d Crop\n"
@@ -3689,42 +4279,42 @@ msgstr ""
 "%d:%d ピクセルアスペクト比\n"
 "%s 表示アスペクト比"
 
-#: src/queuehandler.c:291
+#: src/queuehandler.c:292
 #, c-format
 msgid "%s, Bitrate %dkbps"
 msgstr "%s, ビットレート %d kbps"
 
-#: src/queuehandler.c:297
+#: src/queuehandler.c:298
 #, c-format
 msgid "%s, Constant Quality %.4g(%s)"
 msgstr "%s, 固定品質 %.4g (%s)"
 
-#: src/queuehandler.c:304
+#: src/queuehandler.c:305
 #, c-format
 msgid " (Multi Pass)"
 msgstr "(複数パス)"
 
-#: src/queuehandler.c:336
+#: src/queuehandler.c:337
 #, c-format
 msgid "%sPreset %s"
 msgstr "%sプリセット%s"
 
-#: src/queuehandler.c:341
+#: src/queuehandler.c:342
 #, c-format
 msgid "%sTune %s"
 msgstr "%sチューン%s"
 
-#: src/queuehandler.c:346
+#: src/queuehandler.c:347
 #, c-format
 msgid "%sProfile %s"
 msgstr "%sプロファイル%s"
 
-#: src/queuehandler.c:351
+#: src/queuehandler.c:352
 #, c-format
 msgid "%sLevel %s"
 msgstr "%sレベル%s"
 
-#: src/queuehandler.c:368
+#: src/queuehandler.c:369
 #, c-format
 msgid ""
 "\n"
@@ -3733,7 +4323,7 @@ msgstr ""
 "\n"
 "固定フレームレート %s fps"
 
-#: src/queuehandler.c:372
+#: src/queuehandler.c:373
 #, c-format
 msgid ""
 "\n"
@@ -3742,7 +4332,7 @@ msgstr ""
 "\n"
 "最大フレームレート %s fps (またはそれ以下)"
 
-#: src/queuehandler.c:377
+#: src/queuehandler.c:378
 #, c-format
 msgid ""
 "\n"
@@ -3751,76 +4341,76 @@ msgstr ""
 "\n"
 "可変フレームレート %s fps"
 
-#: src/queuehandler.c:545
+#: src/queuehandler.c:546
 msgid "kbps"
 msgstr "kbps"
 
-#: src/queuehandler.c:679 src/queuehandler.c:704
+#: src/queuehandler.c:680 src/queuehandler.c:705
 msgid "Pending"
 msgstr "待ち"
 
-#: src/queuehandler.c:691 src/queuehandler.c:1182
+#: src/queuehandler.c:692 src/queuehandler.c:1183
 msgid "Completed"
 msgstr "完了"
 
-#: src/queuehandler.c:695 src/queuehandler.c:1186
+#: src/queuehandler.c:696 src/queuehandler.c:1187
 msgid "Canceled"
 msgstr "中止済み"
 
-#: src/queuehandler.c:699 src/queuehandler.c:1190
+#: src/queuehandler.c:700 src/queuehandler.c:1191
 msgid "Failed"
 msgstr "失敗"
 
-#: src/queuehandler.c:740 src/queuehandler.c:768 src/queuehandler.c:1230
-#: src/queuehandler.c:1258
+#: src/queuehandler.c:741 src/queuehandler.c:769 src/queuehandler.c:1231
+#: src/queuehandler.c:1259
 #, c-format
 msgid "%d Day %02d:%02d:%02d"
 msgstr "%d 日 %02d:%02d:%02d"
 
-#: src/queuehandler.c:743 src/queuehandler.c:771 src/queuehandler.c:1233
-#: src/queuehandler.c:1261
+#: src/queuehandler.c:744 src/queuehandler.c:772 src/queuehandler.c:1234
+#: src/queuehandler.c:1262
 #, c-format
 msgid "%d Days %02d:%02d:%02d"
 msgstr "%d 日 %02d:%02d:%02d"
 
-#: src/queuehandler.c:784 src/queuehandler.c:1274
+#: src/queuehandler.c:785 src/queuehandler.c:1275
 msgid "B"
 msgstr "B"
 
-#: src/queuehandler.c:788 src/queuehandler.c:1278
+#: src/queuehandler.c:789 src/queuehandler.c:1279
 msgid "KB"
 msgstr "KB"
 
-#: src/queuehandler.c:793 src/queuehandler.c:1283
+#: src/queuehandler.c:794 src/queuehandler.c:1284
 msgid "MB"
 msgstr "MB"
 
-#: src/queuehandler.c:809 src/queuehandler.c:1299
+#: src/queuehandler.c:810 src/queuehandler.c:1300
 msgid "Not Available"
 msgstr "利用不可"
 
-#: src/queuehandler.c:1134
+#: src/queuehandler.c:1135
 msgid "Foreign Audio Search"
 msgstr "吹き替え字幕検索"
 
-#: src/queuehandler.c:1138
+#: src/queuehandler.c:1139
 msgid "Encode"
 msgstr "エンコード"
 
-#: src/queuehandler.c:1142
+#: src/queuehandler.c:1143
 msgid "Encode Analysis Pass"
 msgstr "解析パス実行中"
 
-#: src/queuehandler.c:1146
+#: src/queuehandler.c:1147
 msgid "Encode Final Pass"
 msgstr "最終パスエンコード中"
 
 #. Should never happen
-#: src/queuehandler.c:1151
+#: src/queuehandler.c:1152
 msgid "Error"
 msgstr "エラー"
 
-#: src/queuehandler.c:1155
+#: src/queuehandler.c:1156
 #, c-format
 msgid ""
 "pass %d of %d\n"
@@ -3829,32 +4419,27 @@ msgstr ""
 "パス %d / %d\n"
 "%s"
 
-#: src/queuehandler.c:1167
+#: src/queuehandler.c:1168
 msgid "Scanning Title"
 msgstr "タイトルをスキャン中"
 
-#: src/queuehandler.c:1175
+#: src/queuehandler.c:1176
 msgid "Encoding In Progress"
 msgstr "エンコード処理中"
 
-#. Should never happen
-#: src/queuehandler.c:1195
-msgid "Unknown"
-msgstr "不明"
-
-#: src/queuehandler.c:1383
+#: src/queuehandler.c:1384
 msgid "Export Queue"
 msgstr "キューをエクスポート"
 
-#: src/queuehandler.c:1466
+#: src/queuehandler.c:1467
 msgid "Import Queue"
 msgstr "キューをインポート"
 
-#: src/queuehandler.c:1616
+#: src/queuehandler.c:1617
 msgid "Low Disk Space: Encoding Paused"
 msgstr "ディスク容量低下: エンコードを一時停止します"
 
-#: src/queuehandler.c:1619
+#: src/queuehandler.c:1620
 #, c-format
 msgid ""
 "The destination filesystem is almost full: %s free.\n"
@@ -3865,43 +4450,43 @@ msgstr ""
 "出力先:%s\n"
 "続行すると、エンコードは正常完了しないかもしれません。"
 
-#: src/queuehandler.c:1624
+#: src/queuehandler.c:1625
 msgid "Resume, I've fixed the problem"
 msgstr "続行 - 問題を解決済み"
 
-#: src/queuehandler.c:1625
+#: src/queuehandler.c:1626
 msgid "Resume, Don't tell me again"
 msgstr "続行 - 次から表示しない"
 
-#: src/queuehandler.c:1700
+#: src/queuehandler.c:1701
 msgid "Remove Item in Progress?"
 msgstr "進行中のアイテムを削除しますか？"
 
-#: src/queuehandler.c:1702
+#: src/queuehandler.c:1703
 msgid "Cancel and Remove"
 msgstr "キャンセルして削除"
 
-#: src/queuehandler.c:1842 src/queuehandler.c:1855
+#: src/queuehandler.c:1848 src/queuehandler.c:1867
 msgid "Stop"
 msgstr "停止"
 
-#: src/queuehandler.c:1843 src/queuehandler.c:1856
+#: src/queuehandler.c:1849 src/queuehandler.c:1868
 msgid "Stop Encoding"
 msgstr "エンコードを停止します"
 
-#: src/queuehandler.c:1868
+#: src/queuehandler.c:1880
 msgid "S_top Encoding"
 msgstr "エンコードの停止(_T)"
 
-#: src/queuehandler.c:1886 src/queuehandler.c:1899
-msgid "Resume"
-msgstr "再開"
-
-#: src/queuehandler.c:1887 src/queuehandler.c:1900
+#: src/queuehandler.c:1899 src/queuehandler.c:1912
 msgid "Resume Encoding"
 msgstr "エンコードの再開"
 
 #: src/queuehandler.c:1911
+msgid "Resume"
+msgstr "再開"
+
+#: src/queuehandler.c:1923
 msgid "_Resume Encoding"
 msgstr "エンコードの再開(_R)"
 
@@ -3918,48 +4503,40 @@ msgstr "映像に焼き込む"
 msgid "Passthru"
 msgstr "パススルー"
 
-#: src/subtitlehandler.c:120
-msgid "Default"
-msgstr "既定"
-
-#: src/subtitlehandler.c:1235
-msgid "Add Subtitles"
-msgstr "字幕を追加"
-
-#: src/subtitlehandler.c:1453
+#: src/subtitlehandler.c:1451
 #, c-format
 msgid "Preferred Language: %s"
 msgstr "既定の言語: %s"
 
-#: src/subtitlehandler.c:1466
+#: src/subtitlehandler.c:1464
 #, c-format
 msgid "Add %s subtitle track if default audio is not %s"
 msgstr "デフォルト音声が %2$s でない場合 %1$s 字幕トラックを追加"
 
-#: src/subtitlehandler.c:1471
+#: src/subtitlehandler.c:1469
 #, c-format
 msgid "Add subtitle track if default audio is not your preferred language"
 msgstr "既定のオーディオが優先言語でないときに字幕トラックを追加"
 
-#: src/title-add.c:103 src/title-add.c:112
+#: src/title-add.c:104 src/title-add.c:113
 msgid "Invalid Destination"
 msgstr "出力先が無効です"
 
-#: src/title-add.c:104
+#: src/title-add.c:105
 #, c-format
-msgid "“%s” is is not a valid directory."
-msgstr "“%s” は正しいディレクトリではありません。"
+msgid "“%s” is not a valid directory."
+msgstr "「%s」は有効なフォルダーではありません。"
 
-#: src/title-add.c:113
+#: src/title-add.c:114
 #, c-format
 msgid "“%s” is not a writable directory."
 msgstr "“%s” は書き込み可能なディレクトリではありません。"
 
-#: src/title-add.c:124 src/title-add.c:134
+#: src/title-add.c:125 src/title-add.c:135
 msgid "Overwrite File?"
 msgstr "ファイルを上書きしますか？"
 
-#: src/title-add.c:125
+#: src/title-add.c:126
 #, c-format
 msgid ""
 "The file “%s” already exists.\n"
@@ -3968,7 +4545,7 @@ msgstr ""
 "ファイル “%s” はすでに存在します。\n"
 "上書きしますか？"
 
-#: src/title-add.c:135
+#: src/title-add.c:136
 #, c-format
 msgid ""
 "Destination: %s\n"
@@ -3981,22 +4558,22 @@ msgstr ""
 "他のキュージョブが同じ保存先を指定しています。\n"
 "上書きしてよろしいですか?"
 
-#: src/title-add.c:352
+#: src/title-add.c:353
 msgid ""
 "Duplicate destination files detected. Duplicates will not be added to the "
 "queue."
 msgstr "保存先が重複しています。重複したものはキューには追加されません。"
 
-#: src/title-add.c:445
+#: src/title-add.c:446
 msgid "Select this title for adding to the queue.\n"
 msgstr "キューに追加するためにこのファイルを選択します。\n"
 
 #. Title label
-#: src/title-add.c:453
+#: src/title-add.c:454
 msgid "No Title"
 msgstr "タイトルなし"
 
-#: src/title-add.c:463
+#: src/title-add.c:464
 msgid ""
 "There is another title with the same destination file name.\n"
 "This title will not be added to the queue unless you change\n"
@@ -4005,21 +4582,39 @@ msgstr ""
 "異なるタイトルで保存ファイル名が同じジョブが存在します。\n"
 "出力ファイル名を変更しないかぎりこのタイトルはキューに追加されません。\n"
 
-#: src/title-add.c:832
+#: src/title-add.c:833 src/title-add.c:971
 msgid "OK"
 msgstr "OK"
 
-#: src/title-add.c:832
+#: src/title-add.c:833 src/title-add.c:971
 msgid "Cannot Add Titles"
 msgstr "タイトルを追加できません"
 
-#: src/title-add.c:833
+#: src/title-add.c:834 src/title-add.c:972
 msgid ""
 "The filenames are not unique. Please choose\n"
 "a unique destination filename for each title."
 msgstr ""
 "ファイル名が重複しています。タイトルごとに\n"
 "個別のファイル名を出力先として選んで下さい。"
+
+#: src/title-add.c:891
+#, c-format
+msgid "Convert %d clip"
+msgid_plural "Convert %d clips"
+msgstr[0] "%d 個のクリップを変換"
+
+#: src/title-add.c:910
+msgid "Settings changes apply to every clip."
+msgstr "設定の変更はすべてのクリップに適用されます。"
+
+#: src/title-add.c:911
+msgid "Settings changes only affect the selected clip."
+msgstr "設定の変更は選択したクリップにのみ適用されます。"
+
+#: src/title-add.c:921
+msgid "Add all clips to the queue"
+msgstr "すべてのクリップをキューに追加"
 
 #: src/videohandler.c:154
 msgid "Additional advanced arguments that can be passed to the video encoder."
@@ -4033,14 +4628,104 @@ msgstr "エンコーダパラメータの全リスト:"
 msgid "Warning: lossless"
 msgstr "警告: ロスレス"
 
-#: data/fr.handbrake.ghb.desktop.in:3
+#: data/fr.handbrake.HandBrakeAdw.desktop.in:2
+msgid "HandBrake-Adw"
+msgstr ""
+
+#: data/fr.handbrake.HandBrakeAdw.desktop.in:3
 msgid "Media Transcoder"
 msgstr "メディアトランスコーダー"
 
-#: data/fr.handbrake.ghb.desktop.in:4
+#: data/fr.handbrake.HandBrakeAdw.desktop.in:4
 msgid "Transcodes DVD, Blu-ray, and other media"
 msgstr "DVD、ブルーレイや他メディアのトランスコード"
 
-#: data/fr.handbrake.ghb.desktop.in:10
+#: data/fr.handbrake.HandBrakeAdw.desktop.in:10
 msgid "Format Converter;Video Encoder;"
 msgstr "形式変換;ビデオエンコーダー;"
+
+#~ msgid ""
+#~ "Copyright © 2008-2024 John Stebbins\n"
+#~ "Copyright © 2004-2024, HandBrake Devs"
+#~ msgstr ""
+#~ "Copyright © 2008-2024 John Stebbins\n"
+#~ "Copyright © 2004-2024, HandBrake Devs"
+
+#~ msgid "Add To Queue"
+#~ msgstr "キューに追加"
+
+#~ msgid "Preview"
+#~ msgstr "プレビュー"
+
+#~ msgid "Activity"
+#~ msgstr "アクティビティ"
+
+#~ msgid "<b>Source:</b>"
+#~ msgstr "<b>ソース:</b>"
+
+#~ msgid "<b>Title:</b>"
+#~ msgstr "<b>タイトル:</b>"
+
+#~ msgid "<b>Preset:</b>"
+#~ msgstr "<b>プリセット:</b>"
+
+#~ msgid "<u><i>Modified</i></u>"
+#~ msgstr "<u><i>修正あり</i></u>"
+
+#~ msgid "Format:"
+#~ msgstr "フォーマット:"
+
+#~ msgid "Duration:"
+#~ msgstr "時間:"
+
+#~ msgid "Tracks:"
+#~ msgstr "トラック:"
+
+#~ msgid "Filters:"
+#~ msgstr "フィルター:"
+
+#~ msgid "Size:"
+#~ msgstr "サイズ:"
+
+#~ msgid "<b>Source Dimensions</b>"
+#~ msgstr "<b>ソース解像度</b>"
+
+#~ msgid "Storage Size:"
+#~ msgstr "格納サイズ:"
+
+#~ msgid "Aspect Ratio:"
+#~ msgstr "アスペクト比:"
+
+#~ msgid "<b>Orientation &amp; Cropping</b>"
+#~ msgstr "<b>向き &amp; 切り抜き</b>"
+
+#~ msgid "<b>Resolution &amp; Scaling</b>"
+#~ msgstr "<b>解像度 &amp; 拡大縮小</b>"
+
+#~ msgid "<b>Borders</b>"
+#~ msgstr "<b>境界線</b>"
+
+#~ msgid "<b>Final Dimensions</b>"
+#~ msgstr "<b>最終解像度</b>"
+
+#~ msgid "Constant Quality:"
+#~ msgstr "画質指定:"
+
+#~ msgid "Bitrate (kbps):    "
+#~ msgstr "ビットレート指定 (kbps):"
+
+#~ msgid "<b>Save As:</b>"
+#~ msgstr "<b>ファイル名:</b>"
+
+#~ msgid "<b>To:</b>"
+#~ msgstr "<b>保存先:</b>"
+
+#~ msgid "Add Audio Track"
+#~ msgstr "オーディオトラックを追加"
+
+#~ msgid "Add Subtitles"
+#~ msgstr "字幕を追加"
+
+#, c-format
+#~ msgid "“%s” is is not a valid directory."
+#~ msgstr "“%s” は正しいディレクトリではありません。"

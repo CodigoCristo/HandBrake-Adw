@@ -2,26 +2,29 @@
 # Copyright (C) 2026 HandBrake Team
 # This file is distributed under the same license as the ghb package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
+#
 # Translators:
 # Ilya Ilyushenok <ilya4795@gmail.com>, 2024
 # Victor, 2025
 # VictorR2007 <victorr2007@yandex.ru>, 2026
-# 
+#
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: ghb 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-15 17:30+0100\n"
+"POT-Creation-Date: 2026-12-17 23:58-0500\n"
 "PO-Revision-Date: 2018-10-10 18:14+0000\n"
 "Last-Translator: VictorR2007 <victorr2007@yandex.ru>, 2026\n"
-"Language-Team: Russian (https://app.transifex.com/HandBrakeProject/teams/92423/ru/)\n"
+"Language-Team: Russian (https://app.transifex.com/HandBrakeProject/teams/"
+"92423/ru/)\n"
+"Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ru\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
 
 #: src/ui/menu.ui:6
 msgid "_File"
@@ -44,7 +47,7 @@ msgid "_Preferences"
 msgstr "_Параметры"
 
 #. Toss up a warning dialog
-#: src/ui/menu.ui:30 src/ui/menu.ui:210 src/callbacks.c:3802
+#: src/ui/menu.ui:30 src/ui/menu.ui:210 src/callbacks.c:4303
 msgid "_Quit"
 msgstr "_Выход"
 
@@ -64,11 +67,11 @@ msgstr "Добавить _несколько"
 msgid "Add A_ll"
 msgstr "Добавить в_се"
 
-#: src/ui/menu.ui:53 src/queuehandler.c:1876
+#: src/ui/menu.ui:53 src/queuehandler.c:1888
 msgid "_Start Encoding"
 msgstr "_Начать кодирование"
 
-#: src/ui/menu.ui:57 src/queuehandler.c:1919
+#: src/ui/menu.ui:57 src/queuehandler.c:1931
 msgid "_Pause Encoding"
 msgstr "_Приостановить кодирование"
 
@@ -108,10 +111,10 @@ msgstr "Установить по умолчанию"
 msgid "_New Preset…"
 msgstr "_Новая предустановка…"
 
-#: src/ui/menu.ui:107 src/ui/menu.ui:229 src/ui/menu.ui:268 src/ui/ghb.ui:6199
-#: src/ui/ghb.ui:6289 src/ui/ghb.ui:6629 src/ui/ghb.ui:6901
-#: src/callbacks.c:2123 src/chapters.c:455 src/ghb-file-button.c:219
-#: src/presets.c:2369 src/queuehandler.c:1386
+#: src/ui/menu.ui:107 src/ui/menu.ui:229 src/ui/menu.ui:268 src/ui/ghb.ui:8686
+#: src/ui/ghb.ui:8776 src/ui/ghb.ui:9116 src/ui/ghb.ui:9166
+#: src/callbacks.c:2403 src/chapters.c:455 src/ghb-file-button.c:219
+#: src/presets.c:2418 src/queuehandler.c:1387
 msgid "_Save"
 msgstr "_Сохранить"
 
@@ -227,7 +230,7 @@ msgstr "_Сбросить"
 msgid "_Add New Track"
 msgstr "_Добавить новую дорожку"
 
-#: src/ui/ghb.ui:93
+#: src/ui/ghb.ui:94
 msgid ""
 "Render the subtitle over the video.\n"
 "\n"
@@ -237,11 +240,11 @@ msgstr ""
 "\n"
 "Субтитры будут на части видео и не могут быть отключены."
 
-#: src/ui/ghb.ui:96
+#: src/ui/ghb.ui:97
 msgid "<b>Burned In</b>"
 msgstr "<b>Встроенные</b>"
 
-#: src/ui/ghb.ui:100 src/ui/ghb.ui:6870
+#: src/ui/ghb.ui:101 src/ui/ghb.ui:6601
 msgid ""
 "Set the default output subtitle track.\n"
 "\n"
@@ -259,11 +262,11 @@ msgstr ""
 "Это эффективно для создания «форсированной» дорожки\n"
 "в выводе."
 
-#: src/ui/ghb.ui:107
+#: src/ui/ghb.ui:108
 msgid "<b>Default</b>"
 msgstr "<b>По умолчанию</b>"
 
-#: src/ui/ghb.ui:111 src/ui/ghb.ui:6846
+#: src/ui/ghb.ui:112 src/ui/ghb.ui:6577
 msgid ""
 "Use only subtitles that have been flagged\n"
 "as forced in the source subtitle track\n"
@@ -279,11 +282,11 @@ msgstr ""
 "субтитры во время сцен, где кто-то говорит\n"
 "на иностранном языке."
 
-#: src/ui/ghb.ui:117
+#: src/ui/ghb.ui:118
 msgid "<b>Forced Only</b>"
 msgstr "<b>Только форсированные</b>"
 
-#: src/ui/ghb.ui:121
+#: src/ui/ghb.ui:122
 msgid ""
 "Add (or subtract) an offset (in milliseconds)\n"
 "to the start of the SRT subtitle track.\n"
@@ -299,11 +302,11 @@ msgstr ""
 "не совпадает с началом видео.\n"
 "Этот параметр позволяет синхронизировать файлы."
 
-#: src/ui/ghb.ui:127
+#: src/ui/ghb.ui:128
 msgid "<b>SRT Offset</b>"
 msgstr "<b>Смещение SRT</b>"
 
-#: src/ui/ghb.ui:131
+#: src/ui/ghb.ui:132
 msgid ""
 "The source subtitle track\n"
 "\n"
@@ -329,71 +332,70 @@ msgstr ""
 "иностранным языком.Эту опцию лучше всего использовать в\n"
 "сочетании с опцией «Форсированные»."
 
-#: src/ui/ghb.ui:142
+#: src/ui/ghb.ui:143
 msgid "<b>Track</b>"
 msgstr "<b>Дорожка</b>"
 
-#: src/ui/ghb.ui:146 src/ui/ghb.ui:1440
+#: src/ui/ghb.ui:147
 msgid "Presets"
 msgstr "Предустановки"
 
-#: src/ui/ghb.ui:157
+#: src/ui/ghb.ui:158
 msgid "Save as new preset"
 msgstr "Сохранить как новую предустановку"
 
-#: src/ui/ghb.ui:166 src/ui/ghb.ui:430
+#: src/ui/ghb.ui:167 src/ui/ghb.ui:431
 msgid "Actions"
 msgstr "Действия"
 
-#: src/ui/ghb.ui:205
+#: src/ui/ghb.ui:206
 msgid "HandBrake Queue"
 msgstr "Очередь"
 
-#: src/ui/ghb.ui:212 src/ui/ghb.ui:1416 src/queuehandler.c:1849
-#: src/queuehandler.c:1862
+#: src/ui/ghb.ui:213 src/ui/ghb.ui:2761 src/queuehandler.c:1857
+#: src/queuehandler.c:1874
 msgid "Start Encoding"
 msgstr "Начать кодирование"
 
-#: src/ui/ghb.ui:213 src/ui/ghb.ui:1417 src/ui/ghb.ui:4233
-#: src/queuehandler.c:1848 src/queuehandler.c:1861
+#: src/ui/ghb.ui:214 src/ui/ghb.ui:6724 src/queuehandler.c:1873
 msgid "Start"
 msgstr "Старт"
 
-#: src/ui/ghb.ui:221 src/ui/ghb.ui:1424 src/queuehandler.c:1893
-#: src/queuehandler.c:1906
+#: src/ui/ghb.ui:222 src/ui/ghb.ui:2773 src/queuehandler.c:1905
+#: src/queuehandler.c:1918
 msgid "Pause Encoding"
 msgstr "Приостановить кодирование"
 
-#: src/ui/ghb.ui:222 src/ui/ghb.ui:1425 src/queuehandler.c:1892
-#: src/queuehandler.c:1905
+#: src/ui/ghb.ui:223 src/queuehandler.c:1917
 msgid "Pause"
 msgstr "Пауза"
 
-#: src/ui/ghb.ui:235 src/ui/ghb.ui:1456
+#: src/ui/ghb.ui:236 src/ui/ghb.ui:2076 src/callbacks.c:5652
+#: src/callbacks.c:5654
 msgid "Queue"
 msgstr "Очередь"
 
-#: src/ui/ghb.ui:241
+#: src/ui/ghb.ui:242
 msgid "0 jobs pending"
 msgstr "0 заданий в ожидании"
 
-#: src/ui/ghb.ui:251
+#: src/ui/ghb.ui:252
 msgid "Options"
 msgstr "Параметры"
 
-#: src/ui/ghb.ui:322 src/ui/ghb.ui:4617
+#: src/ui/ghb.ui:323 src/ui/ghb.ui:2093
 msgid "When Done:"
 msgstr "По завершении:"
 
-#: src/ui/ghb.ui:335
+#: src/ui/ghb.ui:336
 msgid "Show/hide the queue details panel"
 msgstr "Показать/скрыть панель сведений об очереди"
 
-#: src/ui/ghb.ui:364 src/ui/ghb.ui:1733
+#: src/ui/ghb.ui:365
 msgid "Summary"
 msgstr "Описание"
 
-#: src/ui/ghb.ui:382
+#: src/ui/ghb.ui:383
 msgid ""
 "Mark selected queue entry as pending.\n"
 "Resets the queue job to pending and ready to run again."
@@ -401,167 +403,198 @@ msgstr ""
 "Отметить выбранные записи очереди, как в ожидании.\n"
 "Сбросить ожидание очереди заданий и продолжить выполнять задание снова."
 
-#: src/ui/ghb.ui:397
+#: src/ui/ghb.ui:398
 msgid "Reset"
 msgstr "Сбросить"
 
-#: src/ui/ghb.ui:419
+#: src/ui/ghb.ui:420
 msgid "Edit"
 msgstr "Изменить"
 
-#: src/ui/ghb.ui:456 src/ui/ghb.ui:2999 src/ui/ghb.ui:3123 src/ui/ghb.ui:3264
-#: src/ui/ghb.ui:3661 src/hb-backend.c:4418 src/hb-backend.c:4425
-#: src/hb-backend.c:4449 src/hb-backend.c:4457 src/hb-backend.c:4485
-#: src/hb-backend.c:4494 src/hb-backend.c:4521 src/hb-backend.c:4546
+#: src/ui/ghb.ui:457 src/ui/ghb.ui:4145 src/ui/ghb.ui:4361 src/ui/ghb.ui:4579
+#: src/ui/ghb.ui:5230 src/hb-backend.c:4518 src/hb-backend.c:4525
+#: src/hb-backend.c:4549 src/hb-backend.c:4557 src/hb-backend.c:4585
+#: src/hb-backend.c:4594 src/hb-backend.c:4621 src/hb-backend.c:4646
 msgid "Preset:"
 msgstr "Предустановка:"
 
-#: src/ui/ghb.ui:483
+#: src/ui/ghb.ui:484
 msgid "Source:"
 msgstr "Источник:"
 
-#: src/ui/ghb.ui:515 src/ui/ghb.ui:4282
+#: src/ui/ghb.ui:516 src/ui/ghb.ui:6808
 msgid "Title:"
 msgstr "Название:"
 
-#: src/ui/ghb.ui:546
+#: src/ui/ghb.ui:547
 msgid "Destination:"
 msgstr "Назначение:"
 
-#: src/ui/ghb.ui:578
+#: src/ui/ghb.ui:579
 msgid "Dimensions:"
 msgstr "Размеры:"
 
-#: src/ui/ghb.ui:605
+#: src/ui/ghb.ui:606
 msgid "Video:"
 msgstr "Видео:"
 
-#: src/ui/ghb.ui:632
+#: src/ui/ghb.ui:633
 msgid "Audio:"
 msgstr "Звук:"
 
-#: src/ui/ghb.ui:659
+#: src/ui/ghb.ui:660
 msgid "Subtitles:"
 msgstr "Субтитры:"
 
-#: src/ui/ghb.ui:691
+#: src/ui/ghb.ui:692
 msgid "Statistics"
 msgstr "Статистика"
 
-#: src/ui/ghb.ui:720
+#: src/ui/ghb.ui:721
 msgid "Pass:"
 msgstr "Проход:"
 
-#: src/ui/ghb.ui:748
+#: src/ui/ghb.ui:749
 msgid "Start Time:"
 msgstr "Время начала:"
 
-#: src/ui/ghb.ui:775
+#: src/ui/ghb.ui:776
 msgid "End Time:"
 msgstr "Время завершения:"
 
-#: src/ui/ghb.ui:806
+#: src/ui/ghb.ui:807
 msgid "Paused Duration:"
 msgstr "Продолжительность паузы:"
 
-#: src/ui/ghb.ui:837
+#: src/ui/ghb.ui:838
 msgid "Encode Time:"
 msgstr "Время кодирования:"
 
-#: src/ui/ghb.ui:864
+#: src/ui/ghb.ui:865
 msgid "File Size:"
 msgstr "Размер файла:"
 
-#: src/ui/ghb.ui:891
+#: src/ui/ghb.ui:892
 msgid "Status:"
 msgstr "Состояние:"
 
-#: src/ui/ghb.ui:923 src/ui/ghb.ui:958 src/ui/ghb.ui:980 src/ui/ghb.ui:1008
-#: src/ui/ghb.ui:1040
+#: src/ui/ghb.ui:924 src/ui/ghb.ui:959 src/ui/ghb.ui:981 src/ui/ghb.ui:1009
+#: src/ui/ghb.ui:1041
 msgid "Activity Log"
 msgstr "Журнал действий"
 
-#: src/ui/ghb.ui:1300
+#: src/ui/ghb.ui:990
+msgid "Copy log to clipboard"
+msgstr "Скопировать журнал в буфер обмена"
+
+#: src/ui/ghb.ui:997
+msgid "Open log directory"
+msgstr "Открыть папку журналов"
+
+#: src/ui/ghb.ui:1301
 msgid "About HandBrake"
 msgstr "О программе"
 
-#: src/ui/ghb.ui:1303
+#: src/ui/ghb.ui:1304
 msgid ""
-"Copyright © 2008-2024 John Stebbins\n"
-"Copyright © 2004-2024, HandBrake Devs"
+"Copyright © 2008-2026 John Stebbins\n"
+"Copyright © 2004-2026, HandBrake Devs"
 msgstr ""
-"Авторские права © 2008-2024 John Stebbins\n"
-"Авторские права © 2004-2024, HandBrake Devs"
 
-#: src/ui/ghb.ui:1305
+#: src/ui/ghb.ui:1306
 msgid "Multithreaded video transcoder"
 msgstr "Многопоточный транскодер видео"
 
-#: src/ui/ghb.ui:1334 data/fr.handbrake.ghb.desktop.in:2
+#: src/ui/ghb.ui:1358 src/ui/ghb.ui:1382
 msgid "HandBrake"
 msgstr "HandBrake"
 
-#: src/ui/ghb.ui:1363 src/callbacks.c:4630
-msgid "Choose Video Source"
-msgstr "Выбрать исходное видео"
+#: src/ui/ghb.ui:1390 src/ui/ghb.ui:1990
+msgid "Main Menu"
+msgstr "Главное меню"
 
-#: src/ui/ghb.ui:1364 src/callbacks.c:1855 src/callbacks.c:4629
-msgid "Open Source"
-msgstr "Открыть источник"
+#: src/ui/ghb.ui:1414
+msgid "Drop your videos here"
+msgstr "Перетащите видео сюда"
 
-#: src/ui/ghb.ui:1391
-msgid "Add to Queue"
-msgstr "Добавить в очередь"
+#: src/ui/ghb.ui:1422
+msgid "Or choose where to add them from."
+msgstr "Или выберите, откуда их добавить."
 
-#: src/ui/ghb.ui:1392
-msgid "Add To Queue"
-msgstr "Добавить в очередь"
+#: src/ui/ghb.ui:1442
+msgid "Add Videos"
+msgstr "Добавить видео"
 
-#: src/ui/ghb.ui:1439
-msgid "Show Presets Window"
-msgstr "Показать окно предустановок"
+#: src/ui/ghb.ui:1459 src/ui/ghb.ui:2262
+msgid "Folder"
+msgstr "Папка"
 
-#: src/ui/ghb.ui:1447
-msgid "Show Preview Window"
-msgstr "Показать окно просмотра"
+#: src/ui/ghb.ui:1468
+msgid "Open a DVD or Blu-ray disc"
+msgstr "Открыть DVD или Blu-ray"
 
-#: src/ui/ghb.ui:1448
-msgid "Preview"
-msgstr "Предварительный просмотр"
+#: src/ui/ghb.ui:1472
+msgid "Disc"
+msgstr "Диск"
 
-#: src/ui/ghb.ui:1455
-msgid "Show Queue"
-msgstr "Показать очередь"
+#: src/ui/ghb.ui:1588 src/ui/ghb.ui:1614 src/ui/ghb.ui:1675 src/ui/ghb.ui:8941
+msgid "Video Preview"
+msgstr "Предпросмотр видео"
 
-#: src/ui/ghb.ui:1463
-msgid "Show Activity Window"
-msgstr "Показать окно активности"
+#: src/ui/ghb.ui:1684
+msgid "Play"
+msgstr "Воспроизвести"
 
-#: src/ui/ghb.ui:1464
-msgid "Activity"
-msgstr "Активность"
+#: src/ui/ghb.ui:1729
+msgid "<b>Angle:</b>"
+msgstr "<b>Угол:</b>"
 
-#: src/ui/ghb.ui:1482
-msgid "<b>Source:</b>"
-msgstr "<b>Источник:</b>"
+#: src/ui/ghb.ui:1737
+msgid "For multi-angle DVD's, select the desired angle to encode."
+msgstr "Для нескольких ракурсов DVD, выберите нужный ракурс для кодирования."
 
-#: src/ui/ghb.ui:1498 src/hb-backend.c:54 src/hb-backend.c:66
-#: src/hb-backend.c:78 src/hb-backend.c:91 src/hb-backend.c:129
-#: src/hb-backend.c:229 src/hb-backend.c:274 src/hb-backend.c:285
-#: src/hb-backend.c:312 src/hb-backend.c:397 src/hb-backend.c:2863
-#: src/subtitlehandler.c:1439
-msgid "None"
-msgstr "Нет"
+#: src/ui/ghb.ui:1748
+msgid "<b>Range:</b>"
+msgstr "<b>Диапазон:</b>"
 
-#: src/ui/ghb.ui:1526 src/callbacks.c:4602
-msgid "Scanning..."
-msgstr "Сканирование…"
+#: src/ui/ghb.ui:1754
+msgid "Range of title to encode. Can be chapters, seconds, or frames."
+msgstr ""
+"Диапазон заголовков для кодирования. Могут быть главы, секунды или кадры."
 
-#: src/ui/ghb.ui:1546
-msgid "<b>Title:</b>"
-msgstr "<b>Название:</b>"
+#: src/ui/ghb.ui:1761
+msgid "Precise Range"
+msgstr "Точный диапазон"
 
-#: src/ui/ghb.ui:1564
+#: src/ui/ghb.ui:1780
+msgid "Set the first chapter to encode."
+msgstr "Установить первую главу для кодирования."
+
+#: src/ui/ghb.ui:1791
+msgid "-"
+msgstr "-"
+
+#: src/ui/ghb.ui:1799
+msgid "Set the last chapter to encode."
+msgstr "Установить последнюю главу для кодирования."
+
+#: src/ui/ghb.ui:1819 src/ui/ghb.ui:9051
+msgid "<b>Duration:</b>"
+msgstr "<b>Продолжительность:</b>"
+
+#: src/ui/ghb.ui:1828
+msgid "hh:mm:ss"
+msgstr "чч:мм:сс"
+
+#: src/ui/ghb.ui:1841
+msgid "Use All"
+msgstr "Использовать всё"
+
+#: src/ui/ghb.ui:1842
+msgid "Encode the whole video"
+msgstr "Кодировать всё видео"
+
+#: src/ui/ghb.ui:1862
 msgid ""
 "Set the title to encode.\n"
 "By default the longest title is chosen.\n"
@@ -571,78 +604,109 @@ msgstr ""
 "По умолчанию выбрано длинное название.\n"
 "Часто  это название функций DVD."
 
-#: src/ui/ghb.ui:1580
-msgid "<b>Angle:</b>"
-msgstr "<b>Угол:</b>"
+#: src/ui/ghb.ui:1886
+msgid "Show Clips"
+msgstr "Показать клипы"
 
-#: src/ui/ghb.ui:1588
-msgid "For multi-angle DVD's, select the desired angle to encode."
-msgstr "Для нескольких ракурсов DVD, выберите нужный ракурс для кодирования."
+#: src/ui/ghb.ui:1897 src/callbacks.c:5131
+msgid "Choose Video Source"
+msgstr "Выбрать исходное видео"
 
-#: src/ui/ghb.ui:1599
-msgid "<b>Range:</b>"
-msgstr "<b>Диапазон:</b>"
+#: src/ui/ghb.ui:1898 src/ui/ghb.ui:7223 src/ui/ghb.ui:7499 src/ui/ghb.ui:7926
+#: src/callbacks.c:5130
+msgid "Add"
+msgstr "Добавить"
 
-#: src/ui/ghb.ui:1605
-msgid "Range of title to encode. Can be chapters, seconds, or frames."
-msgstr ""
-"Диапазон заголовков для кодирования. Могут быть главы, секунды или кадры."
+#: src/ui/ghb.ui:1933 src/callbacks.c:2856 src/callbacks.c:3003
+#: src/hb-backend.c:58 src/hb-backend.c:83 src/hb-backend.c:95
+#: src/hb-backend.c:107 src/hb-backend.c:120 src/hb-backend.c:158
+#: src/hb-backend.c:258 src/hb-backend.c:303 src/hb-backend.c:314
+#: src/hb-backend.c:341 src/hb-backend.c:426 src/hb-backend.c:2659
+#: src/hb-backend.c:2963 src/subtitlehandler.c:1437
+msgid "None"
+msgstr "Нет"
 
-#: src/ui/ghb.ui:1613
-msgid "Set the first chapter to encode."
-msgstr "Установить первую главу для кодирования."
+#: src/ui/ghb.ui:1960 src/callbacks.c:5103
+msgid "Scanning..."
+msgstr "Сканирование…"
 
-#: src/ui/ghb.ui:1624
-msgid "-"
-msgstr "-"
+#: src/ui/ghb.ui:1979
+msgid "Show Settings"
+msgstr "Показать настройки"
 
-#: src/ui/ghb.ui:1631
-msgid "Set the last chapter to encode."
-msgstr "Установить последнюю главу для кодирования."
+#: src/ui/ghb.ui:2000
+msgid "Show Activity Window"
+msgstr "Показать окно активности"
 
-#: src/ui/ghb.ui:1649
-msgid "<b>Preset:</b>"
-msgstr "<b>Предустановка:</b>"
+#: src/ui/ghb.ui:2011
+msgid "Show Preview Window"
+msgstr "Показать окно просмотра"
 
-#: src/ui/ghb.ui:1666
-msgid "Choose Preset"
-msgstr "Выберите предустановку"
+#: src/ui/ghb.ui:2020
+msgid "Show Presets Window"
+msgstr "Показать окно предустановок"
 
-#: src/ui/ghb.ui:1675
-msgid "<u><i>Modified</i></u>"
-msgstr "<u><i>Изменён</i></u>"
+#: src/ui/ghb.ui:2078
+msgid "Show Queue"
+msgstr "Показать очередь"
 
-#: src/ui/ghb.ui:1681 src/ui/ghb.ui:3936 src/ui/ghb.ui:4090
-msgid "Reload"
-msgstr "Перезагрузить"
+#: src/ui/ghb.ui:2107 src/ui/ghb.ui:2756 src/title-add.c:894
+msgid "Convert"
+msgstr "Конвертировать"
 
-#: src/ui/ghb.ui:1684
-msgid ""
-"Reload the settings for the currently selected preset.\n"
-"Modifications will be discarded."
-msgstr "Перезагрузить настройки для текущей выбранной предустановки."
+#: src/ui/ghb.ui:2116
+msgid "Back to Video"
+msgstr "Назад к видео"
 
-#: src/ui/ghb.ui:1693
-msgid "Save New Preset"
-msgstr "Сохранить новую предустановку"
+#: src/ui/ghb.ui:2149
+msgid "All Clips"
+msgstr "Все клипы"
 
-#: src/ui/ghb.ui:1696
-msgid "Save the current settings to a new Preset."
-msgstr "Применить текущие настройки в новую предустановку."
+#: src/ui/ghb.ui:2156
+msgid "Only This One"
+msgstr "Только этот"
 
-#: src/ui/ghb.ui:1746
-msgid "Format:"
-msgstr "Формат:"
+#: src/ui/ghb.ui:2179
+msgid "Save"
+msgstr "Сохранение"
 
-#: src/ui/ghb.ui:1760
+#: src/ui/ghb.ui:2201
+msgid "Name"
+msgstr "Имя"
+
+#: src/ui/ghb.ui:2213
+msgid "Destination filename for your encode."
+msgstr "Название папки для перекодированных файлов."
+
+#: src/ui/ghb.ui:2233
+msgid "Format"
+msgstr "Формат"
+
+#: src/ui/ghb.ui:2242
 msgid "Format to mux encoded tracks to."
 msgstr "Формат мультиплексора кодирования дорожек."
 
-#: src/ui/ghb.ui:1770 src/queuehandler.c:225
+#: src/ui/ghb.ui:2271
+msgid "Destination directory for your encode."
+msgstr "Папка назначения для перекодированных файлов."
+
+#: src/ui/ghb.ui:2273 src/title-add.c:481
+msgid "Destination Directory"
+msgstr "Каталог назначения"
+
+#: src/ui/ghb.ui:2285
+msgid "Additional Options"
+msgstr "Дополнительные параметры"
+
+#: src/ui/ghb.ui:2286
+msgid "Container and metadata"
+msgstr "Контейнер и метаданные"
+
+#: src/ui/ghb.ui:2297 src/queuehandler.c:226
 msgid "Web Optimized"
 msgstr "Оптимизация для интернет-трансляции"
 
-#: src/ui/ghb.ui:1772
+#: src/ui/ghb.ui:2299
 msgid ""
 "Optimize the layout of the MP4 file for progressive download.\n"
 "This allows a player to initiate playback before downloading the entire file."
@@ -650,157 +714,170 @@ msgstr ""
 "Оптимизирует структуру файлов mp4 для последовательной загрузки.\n"
 "Это позволяет проигрывателю начать воспроизведение до загрузки всего файла."
 
-#: src/ui/ghb.ui:1785
+#: src/ui/ghb.ui:2308
 msgid "Align A/V Start"
 msgstr "Запуск выравнивания А/В"
 
-#: src/ui/ghb.ui:1787
+#: src/ui/ghb.ui:2310
 msgid ""
 "Aligns the initial timestamps of all audio and video streams by\n"
 "inserting blank frames or dropping frames. May improve audio/video\n"
 "sync for broken players that do not honor MP4 edit lists."
 msgstr ""
 "Выравнивает начальные временные метки всех аудио- и видеопотоков,\n"
-"вставляя пустые кадры или пропуская кадры. Может улучшить синхронизацию аудио / видео\n"
+"вставляя пустые кадры или пропуская кадры. Может улучшить синхронизацию "
+"аудио / видео\n"
 " для проигрывателей, которые не читают списки редактирования MP4."
 
-#: src/ui/ghb.ui:1801
+#: src/ui/ghb.ui:2320
 msgid "iPod 5G Support"
 msgstr "Поддержка iPod 5G"
 
-#: src/ui/ghb.ui:1803
+#: src/ui/ghb.ui:2322
 msgid "Add iPod Atom needed by some older iPods."
 msgstr "Добавить iPod Atom, необходимый некоторым старым плеерам."
 
-#: src/ui/ghb.ui:1815
+#: src/ui/ghb.ui:2330
 msgid "Passthru Common Metadata"
 msgstr "Передача через общие метаданные"
 
-#: src/ui/ghb.ui:1817
+#: src/ui/ghb.ui:2332
 msgid "Copy metadata from source to output."
 msgstr "Копировать метаданные из источника в выходные данные"
 
-#: src/ui/ghb.ui:1850
-msgid "Duration:"
-msgstr "Продолжительность:"
+#: src/ui/ghb.ui:2352
+msgid "Contents"
+msgstr "Содержимое"
 
-#: src/ui/ghb.ui:1863
-msgid "hh:mm:ss"
-msgstr "чч:мм:сс"
-
-#: src/ui/ghb.ui:1874
-msgid "Tracks:"
-msgstr "Дорожки:"
-
-#: src/ui/ghb.ui:1907
-msgid "Filters:"
-msgstr "Фильтры:"
-
-#: src/ui/ghb.ui:1940
-msgid "Size:"
-msgstr "Размер:"
-
-#: src/ui/ghb.ui:1987 src/ui/ghb.ui:2018 src/ui/ghb.ui:6454
-msgid "Video Preview"
-msgstr "Предпросмотр видео"
-
-#: src/ui/ghb.ui:2076
+#: src/ui/ghb.ui:2385 src/ui/ghb.ui:2815
 msgid "Dimensions"
 msgstr "Размер изображения"
 
-#: src/ui/ghb.ui:2090
-msgid "<b>Source Dimensions</b>"
-msgstr "<b>Размеры источника</b>"
+#: src/ui/ghb.ui:2446 src/ui/ghb.ui:3913 src/ui/ghb.ui:4965
+msgid "Filters"
+msgstr "Фильтры"
 
-#: src/ui/ghb.ui:2105 src/ui/ghb.ui:2751
-msgid "Storage Size:"
-msgstr "Размер источника:"
+#: src/ui/ghb.ui:2501 src/ui/ghb.ui:4754 src/callbacks.c:6387
+msgid "Video"
+msgstr "Видео"
 
-#: src/ui/ghb.ui:2128 src/ui/ghb.ui:2778
-msgid "Display Size:"
-msgstr "Размер дисплея:"
+#: src/ui/ghb.ui:2564 src/ui/ghb.ui:5501
+msgid "Audio"
+msgstr "Аудио"
 
-#: src/ui/ghb.ui:2151 src/ui/ghb.ui:2845
-msgid "Aspect Ratio:"
-msgstr "Соотношение сторон:"
+#: src/ui/ghb.ui:2612 src/ui/ghb.ui:6094
+msgid "Subtitles"
+msgstr "Субтитры"
 
-#: src/ui/ghb.ui:2183
-msgid "<b>Orientation &amp; Cropping</b>"
-msgstr "<b>Ориентация и обрезка</b>"
+#: src/ui/ghb.ui:2660 src/ui/ghb.ui:6633
+msgid "Chapters"
+msgstr "Главы"
 
-#: src/ui/ghb.ui:2202
-msgid "Flipping:"
-msgstr "Отражение:"
+#: src/ui/ghb.ui:2708 src/ui/ghb.ui:6766
+msgid "Tags"
+msgstr "Теги"
 
-#: src/ui/ghb.ui:2211
-msgid "Horizontal ⇌"
-msgstr "По горизонтали ⇌"
+#: src/ui/ghb.ui:2788
+msgid "To Queue"
+msgstr "В очередь"
 
-#: src/ui/ghb.ui:2213
-msgid "Flip video horizontally."
-msgstr "Отразить видео по горизонтали."
+#: src/ui/ghb.ui:2792 src/title-add.c:922
+msgid "Add to Queue"
+msgstr "Добавить в очередь"
 
-#: src/ui/ghb.ui:2226
-msgid "Rotation:"
-msgstr "Вращение:"
+#: src/ui/ghb.ui:2863
+msgid "Original"
+msgstr "Оригинал"
 
-#: src/ui/ghb.ui:2237
-msgid "Rotate the video clockwise in 90 degree increments."
-msgstr "Повернуть видео по часовой стрелке на 90 градусов."
+#: src/ui/ghb.ui:2899
+msgid "Output"
+msgstr "Результат"
 
-#: src/ui/ghb.ui:2249
-msgid "Cropping:"
-msgstr "Обрезка:"
+#: src/ui/ghb.ui:2925
+msgid "Change Dimensions"
+msgstr "Изменить размеры"
 
-#: src/ui/ghb.ui:2260
-msgid "How to apply crop settings."
-msgstr "Как применить настройки обрезки."
+#: src/ui/ghb.ui:2932
+msgid ""
+"The video keeps the resolution, framing and orientation of the original. The "
+"preset does not change them either."
+msgstr "Видео сохраняет разрешение, кадрирование и ориентацию оригинала. Пресет их тоже не меняет."
 
-#: src/ui/ghb.ui:2274
-msgid "Left Crop"
-msgstr "Обрезка слева"
+#: src/ui/ghb.ui:2997
+msgid "Choose Preset"
+msgstr "Выберите предустановку"
 
-#: src/ui/ghb.ui:2288
-msgid "Top Crop"
-msgstr "Обрезка сверху"
+#: src/ui/ghb.ui:3023
+msgid "Modified"
+msgstr "Изменено"
 
-#: src/ui/ghb.ui:2302
-msgid "Bottom Crop"
-msgstr "Обрезка снизу"
+#: src/ui/ghb.ui:3030 src/ui/ghb.ui:5583 src/ui/ghb.ui:6176
+msgid "Reload"
+msgstr "Перезагрузить"
 
-#: src/ui/ghb.ui:2316
-msgid "Right Crop"
-msgstr "Обрезка справа"
+#: src/ui/ghb.ui:3033
+msgid ""
+"Reload the settings for the currently selected preset.\n"
+"Modifications will be discarded."
+msgstr "Перезагрузить настройки для текущей выбранной предустановки."
 
-#: src/ui/ghb.ui:2347
-msgid "<b>Resolution &amp; Scaling</b>"
-msgstr "<b>Разрешение и масштабирование</b>"
+#: src/ui/ghb.ui:3042
+msgid "Save New Preset"
+msgstr "Сохранить новую предустановку"
 
-#: src/ui/ghb.ui:2365
+#: src/ui/ghb.ui:3045
+msgid "Save the current settings to a new Preset."
+msgstr "Применить текущие настройки в новую предустановку."
+
+#: src/ui/ghb.ui:3068
+msgid "Resolution"
+msgstr "Разрешение"
+
+#: src/ui/ghb.ui:3094
 msgid "Resolution Limit:"
 msgstr "Ограничения разрешения:"
 
-#: src/ui/ghb.ui:2375
+#: src/ui/ghb.ui:3106
 msgid "Resolution limits for common video formats."
 msgstr "Ограничения разрешения для распространенных видеоформатов."
 
-#: src/ui/ghb.ui:2388
+#: src/ui/ghb.ui:3131
 msgid "Maximum Size:"
 msgstr "Максимальный размер:"
 
-#: src/ui/ghb.ui:2400
+#: src/ui/ghb.ui:3144
 msgid "This is the maximum width that the video will be stored at."
 msgstr "Это максимальная ширина для сохранения видео."
 
-#: src/ui/ghb.ui:2425
+#: src/ui/ghb.ui:3163
 msgid "This is the maximum height that the video will be stored at."
 msgstr "Это максимальная высота для сохранения видео."
 
-#: src/ui/ghb.ui:2437
+#: src/ui/ghb.ui:3184
+msgid "Optimal Size"
+msgstr "Оптимальный размер"
+
+#: src/ui/ghb.ui:3186
+msgid "Use highest resolution permitted by above settings."
+msgstr ""
+"Использовать самое высокое разрешение, разрешенное вышеуказанными "
+"настройками."
+
+#: src/ui/ghb.ui:3193
+msgid "Allow Upscaling"
+msgstr "Разрешить апскейлинг"
+
+#: src/ui/ghb.ui:3195
+msgid "If not enabled, scaled dimensions will be limited to source dimensions."
+msgstr ""
+"Если этот параметр не включен, размеры масштабирования будут ограничены "
+"исходными размерами."
+
+#: src/ui/ghb.ui:3220
 msgid "Anamorphic:"
 msgstr "Анаморфотный:"
 
-#: src/ui/ghb.ui:2447
+#: src/ui/ghb.ui:3232
 msgid ""
 "<b>Anamorphic Modes:</b><small><tt>\n"
 "    Automatic - Use a pixel aspect ratio that maximizes\n"
@@ -814,151 +891,200 @@ msgstr ""
 "максимизирует разрешение источника при сохранении\n"
 "исходного соотношения сторон дисплея\n"
 "Нет - принудительное соотношение сторон пикселей 1:1.\n"
-"Пользовательский - введите пользовательское соотношение сторон пикселей.</tt></small>"
+"Пользовательский - введите пользовательское соотношение сторон пикселей.</"
+"tt></small>"
 
-#: src/ui/ghb.ui:2464
+#: src/ui/ghb.ui:3260
 msgid "Pixel Aspect:"
 msgstr "Пропорции в пикселах:"
 
-#: src/ui/ghb.ui:2475
+#: src/ui/ghb.ui:3272
 msgid ""
 "Pixel aspect defines the shape of the pixels.\n"
 "\n"
-"A 1:1 ratio defines a square pixel.  Other values define rectangular shapes.\n"
+"A 1:1 ratio defines a square pixel.  Other values define rectangular "
+"shapes.\n"
 "Players will scale the image in order to achieve the specified aspect."
 msgstr ""
 "Соотношение сторон пикселей определяет форму пикселей.\n"
 "\n"
-"Соотношение 1:1 определяет квадратный пиксель. Другие значения определяют прямоугольные формы.\n"
-"Проигрыватели будут масштабировать изображение, чтобы достичь указанного соотношения."
+"Соотношение 1:1 определяет квадратный пиксель. Другие значения определяют "
+"прямоугольные формы.\n"
+"Проигрыватели будут масштабировать изображение, чтобы достичь указанного "
+"соотношения."
 
-#: src/ui/ghb.ui:2490
+#: src/ui/ghb.ui:3283
 msgid ":"
 msgstr ":"
 
-#: src/ui/ghb.ui:2501
+#: src/ui/ghb.ui:3292
 msgid ""
 "Pixel aspect defines the shape of the pixels.\n"
-"A 1:1 ratio defines a square pixel.  Other values define rectangular shapes.\n"
+"A 1:1 ratio defines a square pixel.  Other values define rectangular "
+"shapes.\n"
 "Players will scale the image in order to achieve the specified aspect."
 msgstr ""
 "Соотношение сторон пикселей определяет форму пикселей.\n"
-"Соотношение 1:1 определяет квадратный пиксель. Другие значения определяют прямоугольные формы.\n"
-"Проигрыватели будут масштабировать изображение, чтобы достичь указанного соотношения."
+"Соотношение 1:1 определяет квадратный пиксель. Другие значения определяют "
+"прямоугольные формы.\n"
+"Проигрыватели будут масштабировать изображение, чтобы достичь указанного "
+"соотношения."
 
-#: src/ui/ghb.ui:2515
+#: src/ui/ghb.ui:3318
 msgid "Scaled Size:"
 msgstr "Размер масштабирования:"
 
-#: src/ui/ghb.ui:2526
+#: src/ui/ghb.ui:3330
 msgid ""
 "This is the width that the video will be stored at.\n"
-"The actual display dimensions will differ if the pixel aspect ratio is not 1:1."
+"The actual display dimensions will differ if the pixel aspect ratio is not "
+"1:1."
 msgstr ""
 "Это ширина, в которой будет храниться видео.\n"
-"Фактические размеры дисплей будут отличаться, если соотношение сторон пиксела не равно 1:1."
+"Фактические размеры дисплей будут отличаться, если соотношение сторон "
+"пиксела не равно 1:1."
 
-#: src/ui/ghb.ui:2539 src/ui/ghb.ui:2801
+#: src/ui/ghb.ui:3339 src/ui/ghb.ui:3413
 msgid "×"
 msgstr "×"
 
-#: src/ui/ghb.ui:2550
+#: src/ui/ghb.ui:3348
 msgid ""
 "This is the height that the video will be stored at.\n"
-"The actual display dimensions will differ if the pixel aspect ratio is not 1:1."
+"The actual display dimensions will differ if the pixel aspect ratio is not "
+"1:1."
 msgstr ""
 "Это высота, в которой будет храниться видео.\n"
-"Фактические размеры дисплей будут отличаться, если соотношение сторон пиксела не равно 1:1."
+"Фактические размеры дисплей будут отличаться, если соотношение сторон "
+"пиксела не равно 1:1."
 
-#: src/ui/ghb.ui:2562
-msgid "Optimal Size"
-msgstr "Оптимальный размер"
+#: src/ui/ghb.ui:3370
+msgid "Display"
+msgstr "Отображение"
 
-#: src/ui/ghb.ui:2564
-msgid "Use highest resolution permitted by above settings."
-msgstr ""
-"Использовать самое высокое разрешение, разрешенное вышеуказанными "
-"настройками."
+#: src/ui/ghb.ui:3393 src/ui/ghb.ui:3470
+msgid "Display Size:"
+msgstr "Размер дисплея:"
 
-#: src/ui/ghb.ui:2576
-msgid "Allow Upscaling"
-msgstr "Разрешить апскейлинг"
-
-#: src/ui/ghb.ui:2578
-msgid ""
-"If not enabled, scaled dimensions will be limited to source dimensions."
-msgstr ""
-"Если этот параметр не включен, размеры масштабирования будут ограничены "
-"исходными размерами."
-
-#: src/ui/ghb.ui:2602
-msgid "<b>Borders</b>"
-msgstr "<b>Рамки</b>"
-
-#: src/ui/ghb.ui:2621
-msgid "Fill:"
-msgstr "Заливка:"
-
-#: src/ui/ghb.ui:2633
-msgid "Add a border around the video."
-msgstr "Добавить рамку вокруг видео."
-
-#: src/ui/ghb.ui:2646
-msgid "Left Pad"
-msgstr "Левая область"
-
-#: src/ui/ghb.ui:2660
-msgid "Top Pad"
-msgstr "Верхняя область"
-
-#: src/ui/ghb.ui:2674
-msgid "Bottom Pad"
-msgstr "Нижняя область"
-
-#: src/ui/ghb.ui:2688
-msgid "Right Pad"
-msgstr "Правая область"
-
-#: src/ui/ghb.ui:2701
-msgid "Color:"
-msgstr "Цвет:"
-
-#: src/ui/ghb.ui:2713
-msgid "Color of border added around video."
-msgstr "Цвет рамки вокруг видео."
-
-#: src/ui/ghb.ui:2737
-msgid "<b>Final Dimensions</b>"
-msgstr "<b>Окончательные размеры</b>"
-
-#: src/ui/ghb.ui:2789 src/ui/ghb.ui:2812 src/ui/ghb.ui:2825
+#: src/ui/ghb.ui:3405 src/ui/ghb.ui:3422 src/ui/ghb.ui:3445
 msgid "Changing the display size will stretch the video."
 msgstr "Изменение размера отображения приведет к растяжению видео."
 
-#: src/ui/ghb.ui:2823 src/hb-backend.c:128 src/hb-backend.c:231
-#: src/hb-backend.c:315
+#: src/ui/ghb.ui:3443 src/hb-backend.c:157 src/hb-backend.c:260
+#: src/hb-backend.c:344 src/hb-backend.c:2658
 msgid "Automatic"
 msgstr "Автоматически"
 
-#: src/ui/ghb.ui:2874
-msgid "Filters"
-msgstr "Фильтры"
+#: src/ui/ghb.ui:3503
+msgid "Orientation"
+msgstr "Ориентация"
 
-#: src/ui/ghb.ui:2884
+#: src/ui/ghb.ui:3529
+msgid "Rotation:"
+msgstr "Вращение:"
+
+#: src/ui/ghb.ui:3542
+msgid "Rotate the video clockwise in 90 degree increments."
+msgstr "Повернуть видео по часовой стрелке на 90 градусов."
+
+#: src/ui/ghb.ui:3568
+msgid "Flipping:"
+msgstr "Отражение:"
+
+#: src/ui/ghb.ui:3579
+msgid "Horizontal ⇌"
+msgstr "По горизонтали ⇌"
+
+#: src/ui/ghb.ui:3581
+msgid "Flip video horizontally."
+msgstr "Отразить видео по горизонтали."
+
+#: src/ui/ghb.ui:3602
+msgid "Cropping"
+msgstr "Обрезка"
+
+#: src/ui/ghb.ui:3628
+msgid "Cropping:"
+msgstr "Обрезка:"
+
+#: src/ui/ghb.ui:3641
+msgid "How to apply crop settings."
+msgstr "Как применить настройки обрезки."
+
+#: src/ui/ghb.ui:3668
+msgid "Top Crop"
+msgstr "Обрезка сверху"
+
+#: src/ui/ghb.ui:3682
+msgid "Left Crop"
+msgstr "Обрезка слева"
+
+#: src/ui/ghb.ui:3695
+msgid "Right Crop"
+msgstr "Обрезка справа"
+
+#: src/ui/ghb.ui:3708
+msgid "Bottom Crop"
+msgstr "Обрезка снизу"
+
+#: src/ui/ghb.ui:3733
+msgid "Borders"
+msgstr "Поля"
+
+#: src/ui/ghb.ui:3759
+msgid "Fill:"
+msgstr "Заливка:"
+
+#: src/ui/ghb.ui:3773
+msgid "Add a border around the video."
+msgstr "Добавить рамку вокруг видео."
+
+#: src/ui/ghb.ui:3800
+msgid "Top Pad"
+msgstr "Верхняя область"
+
+#: src/ui/ghb.ui:3813
+msgid "Left Pad"
+msgstr "Левая область"
+
+#: src/ui/ghb.ui:3826
+msgid "Right Pad"
+msgstr "Правая область"
+
+#: src/ui/ghb.ui:3839
+msgid "Bottom Pad"
+msgstr "Нижняя область"
+
+#: src/ui/ghb.ui:3870
+msgid "Color:"
+msgstr "Цвет:"
+
+#: src/ui/ghb.ui:3884
+msgid "Color of border added around video."
+msgstr "Цвет рамки вокруг видео."
+
+#: src/ui/ghb.ui:3940
+msgid "Interlacing"
+msgstr "Чересстрочность"
+
+#: src/ui/ghb.ui:3966
 msgid "Detelecine:"
 msgstr "Детелесин:"
 
-#: src/ui/ghb.ui:2895
+#: src/ui/ghb.ui:3979
 msgid ""
 "This filter removes 'combing' artifacts that are the result of telecining.\n"
 "\n"
-"Telecining is a process that adjusts film framerates that are 24fps to NTSC video frame rates which are 30fps."
+"Telecining is a process that adjusts film framerates that are 24fps to NTSC "
+"video frame rates which are 30fps."
 msgstr ""
-"Этот фильтр устраняет артефакты «гребенки», которые являются результатом телесина.\n"
+"Этот фильтр устраняет артефакты «гребенки», которые являются результатом "
+"телесина.\n"
 "\n"
-"Телесин, это процесс, который регулирует частоту кадров фильма 24fps в NTSC, в видео с частотой кадров 30fps."
+"Телесин, это процесс, который регулирует частоту кадров фильма 24fps в NTSC, "
+"в видео с частотой кадров 30fps."
 
-#: src/ui/ghb.ui:2911 src/ui/ghb.ui:3337
+#: src/ui/ghb.ui:4007 src/ui/ghb.ui:4705
 msgid ""
 "Custom detelecine filter string format\n"
 "\n"
@@ -968,11 +1094,11 @@ msgstr ""
 "\n"
 "JunkLeft:JunkRight:JunkTop:JunkBottom:StrictBreaks:MetricPlane:Parity"
 
-#: src/ui/ghb.ui:2926
+#: src/ui/ghb.ui:4033
 msgid "Interlace Detection:"
 msgstr "Предустановки деинтерлейсинга:"
 
-#: src/ui/ghb.ui:2937
+#: src/ui/ghb.ui:4046
 msgid ""
 "This filter detects interlaced frames.\n"
 "\n"
@@ -981,10 +1107,11 @@ msgid ""
 msgstr ""
 "Этот фильтр обнаруживает чересстрочные кадры.\n"
 "\n"
-"Если включен фильтр деинтерлейса, только фрагменты, которые этот фильтр находит\n"
+"Если включен фильтр деинтерлейса, только фрагменты, которые этот фильтр "
+"находит\n"
 " чересстрочным, будут исправлены."
 
-#: src/ui/ghb.ui:2952
+#: src/ui/ghb.ui:4074
 msgid ""
 "Custom interlace detection filter string format\n"
 "\n"
@@ -993,14 +1120,15 @@ msgid ""
 msgstr ""
 "Пользовательский фильтр формата обнаружения чередования строки\n"
 "\n"
-"Режим: пространственный Метрика: движение Отсечение: пространственное Отсечение: маска Режим фильтра:\n"
+"Режим: пространственный Метрика: движение Отсечение: пространственное "
+"Отсечение: маска Режим фильтра:\n"
 "Блокировка отсечения: блокировка ширины: блокировка высоты"
 
-#: src/ui/ghb.ui:2968
+#: src/ui/ghb.ui:4101
 msgid "Deinterlace:"
 msgstr "Деинтерлейсинг:"
 
-#: src/ui/ghb.ui:2979
+#: src/ui/ghb.ui:4114
 msgid ""
 "Choose decomb or deinterlace filter.\n"
 "\n"
@@ -1012,7 +1140,7 @@ msgstr ""
 "Фильтр устранения гребёнки поддерживает множество алгоритмов интерполяции.\n"
 "Фильтр деинтерлейса является классическим деинтерлейсером YADIF.\n"
 
-#: src/ui/ghb.ui:3006
+#: src/ui/ghb.ui:4152
 msgid ""
 "Choose decomb or deinterlace filter options.\n"
 "\n"
@@ -1026,32 +1154,40 @@ msgstr ""
 "Фильтр деинтерлейса является классическим деинтерлейсером YADIF.\n"
 "    "
 
-#: src/ui/ghb.ui:3033
+#: src/ui/ghb.ui:4186
+msgid "Cleanup"
+msgstr "Очистка"
+
+#: src/ui/ghb.ui:4212
 msgid "Deblock Filter:"
 msgstr "Фильтр подавления блоков:"
 
-#: src/ui/ghb.ui:3044
+#: src/ui/ghb.ui:4225
 msgid ""
 "The deblocking filter removes a common type of compression artifact.\n"
 "If your source exhibits 'blockiness', this filter may help clean it up."
 msgstr ""
-"Фильтр для устранения «блочности» устраняет распространенный тип артефактов сжатия.\n"
-"Если в источнике существует «блочность», этот фильтр может помочь в ее очистке."
+"Фильтр для устранения «блочности» устраняет распространенный тип артефактов "
+"сжатия.\n"
+"Если в источнике существует «блочность», этот фильтр может помочь в ее "
+"очистке."
 
-#: src/ui/ghb.ui:3061 src/ui/ghb.ui:3141 src/ui/ghb.ui:3203 src/ui/ghb.ui:3281
-#: src/ui/ghb.ui:3720 src/hb-backend.c:4522 src/hb-backend.c:4547
+#: src/ui/ghb.ui:4254 src/ui/ghb.ui:4384 src/ui/ghb.ui:4473 src/ui/ghb.ui:4601
+#: src/ui/ghb.ui:5297 src/hb-backend.c:4622 src/hb-backend.c:4647
 msgid "Tune:"
 msgstr "Настройки:"
 
-#: src/ui/ghb.ui:3068
+#: src/ui/ghb.ui:4267
 msgid ""
 "The deblocking filter removes a common type of compression artifact.\n"
 "    If your source exhibits 'blockiness', this filter may help clean it up."
 msgstr ""
-"Фильтр для устранения «блочности» устраняет распространенный тип артефактов сжатия.\n"
-"Если в источнике существует «блочность», этот фильтр может помочь в ее очистке."
+"Фильтр для устранения «блочности» устраняет распространенный тип артефактов "
+"сжатия.\n"
+"Если в источнике существует «блочность», этот фильтр может помочь в ее "
+"очистке."
 
-#: src/ui/ghb.ui:3077 src/ui/ghb.ui:3219
+#: src/ui/ghb.ui:4293 src/ui/ghb.ui:4512
 msgid ""
 "Custom deblock filter string format\n"
 "\n"
@@ -1061,31 +1197,35 @@ msgstr ""
 "\n"
 "    strength=weak|strong:thresh=0-100:blocksize=4-512"
 
-#: src/ui/ghb.ui:3094
+#: src/ui/ghb.ui:4319
 msgid "Denoise Filter:"
 msgstr "Фильтр шумоподавления:"
 
-#: src/ui/ghb.ui:3105
+#: src/ui/ghb.ui:4332
 msgid ""
 "Denoise filtering reduces or removes the appearance of noise and grain.\n"
-"Film grain and other types of high frequency noise are difficult to compress.\n"
+"Film grain and other types of high frequency noise are difficult to "
+"compress.\n"
 "Using this filter on such sources can result in smaller file sizes."
 msgstr ""
 "Фильтр шумоподавления уменьшает или устраняет появление шума и зернистости.\n"
 "Зернистость фильма и другие виды высокочастотного шума сложно сжимать.\n"
-"Использование этого фильтра на таких источниках может привести к уменьшению размеров файлов."
+"Использование этого фильтра на таких источниках может привести к уменьшению "
+"размеров файлов."
 
-#: src/ui/ghb.ui:3130 src/ui/ghb.ui:3148
+#: src/ui/ghb.ui:4368 src/ui/ghb.ui:4391
 msgid ""
 "Denoise filtering reduces or removes the appearance of noise and grain.\n"
-"    Film grain and other types of high frequency noise are difficult to compress.\n"
+"    Film grain and other types of high frequency noise are difficult to "
+"compress.\n"
 "    Using this filter on such sources can result in smaller file sizes."
 msgstr ""
 "Фильтр шумоподавления уменьшает или устраняет появление шума и зернистости.\n"
 "Зернистость фильма и другие виды высокочастотного шума сложно сжимать.\n"
-"Использование этого фильтра на таких источниках может привести к уменьшению размеров файлов."
+"Использование этого фильтра на таких источниках может привести к уменьшению "
+"размеров файлов."
 
-#: src/ui/ghb.ui:3158 src/ui/ghb.ui:3297
+#: src/ui/ghb.ui:4405 src/ui/ghb.ui:4621
 msgid ""
 "Custom denoise filter string format\n"
 "\n"
@@ -1095,31 +1235,33 @@ msgstr ""
 "\n"
 "SpatialLuma:SpatialChroma:TemporalLuma:TemporalChroma"
 
-#: src/ui/ghb.ui:3175
+#: src/ui/ghb.ui:4431
 msgid "Chroma Smooth Filter:"
 msgstr "Фильтр сглаживания цветности:"
 
-#: src/ui/ghb.ui:3186
+#: src/ui/ghb.ui:4444
 msgid ""
 "The chroma smooth filter removes common color artifacts.\n"
 "Lower resolution analog source content may benefit from this filter."
 msgstr ""
 "Фильтр сглаживания цветности удаляет распространенные цветовые артефакты.\n"
-"Этот фильтр может принести пользу аналоговому исходному контенту с более низким разрешением."
+"Этот фильтр может принести пользу аналоговому исходному контенту с более "
+"низким разрешением."
 
-#: src/ui/ghb.ui:3210
+#: src/ui/ghb.ui:4486
 msgid ""
 "The chroma smooth filter removes common color artifacts.\n"
 "    Lower resolution analog source content may benefit from this filter."
 msgstr ""
 "Фильтр сглаживания цветности удаляет распространенные цветовые артефакты.\n"
-"Этот фильтр может принести пользу аналоговому исходному контенту с более низким разрешением."
+"Этот фильтр может принести пользу аналоговому исходному контенту с более "
+"низким разрешением."
 
-#: src/ui/ghb.ui:3236
+#: src/ui/ghb.ui:4538
 msgid "Sharpen Filter:"
 msgstr "Фильтр резкости:"
 
-#: src/ui/ghb.ui:3247
+#: src/ui/ghb.ui:4551
 msgid ""
 "Sharpen filtering enhances edges and other\n"
 "high frequency components in the video."
@@ -1127,7 +1269,7 @@ msgstr ""
 "Фильтрация резкости усиливает края и другиеr\n"
 "высокочастотные компоненты в видео."
 
-#: src/ui/ghb.ui:3271 src/ui/ghb.ui:3288
+#: src/ui/ghb.ui:4586 src/ui/ghb.ui:4608
 msgid ""
 "Sharpen filtering enhances edges and other\n"
 "    high frequency components in the video."
@@ -1135,39 +1277,39 @@ msgstr ""
 "Фильтрация резкости усиливает края и другиеr\n"
 "высокочастотные компоненты в видео."
 
-#: src/ui/ghb.ui:3314
+#: src/ui/ghb.ui:4641
+msgid "Color"
+msgstr "Цвет"
+
+#: src/ui/ghb.ui:4667
 msgid "Colorspace:"
 msgstr "Цветовое пространство:"
 
-#: src/ui/ghb.ui:3325
+#: src/ui/ghb.ui:4680
 msgid "Translate the colorspace of the source."
 msgstr "Перенести цветовое пространство источника."
 
-#: src/ui/ghb.ui:3351 src/hb-backend.c:4991
+#: src/ui/ghb.ui:4725 src/hb-backend.c:5091
 msgid "Grayscale"
 msgstr "Чёрно-белое"
 
-#: src/ui/ghb.ui:3353
+#: src/ui/ghb.ui:4727
 msgid "If enabled, filter colour components out of video."
 msgstr "Если включено, фильтр вывода оттенков цвета в видео."
 
-#: src/ui/ghb.ui:3370 src/callbacks.c:5831
-msgid "Video"
-msgstr "Видео"
-
-#: src/ui/ghb.ui:3385
+#: src/ui/ghb.ui:4799
 msgid "Video Encoder:"
 msgstr "Кодировщик видео:"
 
-#: src/ui/ghb.ui:3395
+#: src/ui/ghb.ui:4811
 msgid "Available video encoders."
 msgstr "Доступные кодировщики видео."
 
-#: src/ui/ghb.ui:3406
+#: src/ui/ghb.ui:4837
 msgid "Framerate:"
 msgstr "Частота кадров:"
 
-#: src/ui/ghb.ui:3416
+#: src/ui/ghb.ui:4849
 msgid ""
 "Output framerate.\n"
 "\n"
@@ -1179,19 +1321,19 @@ msgstr ""
 "Рекомендуется «Как в источнике». Если исходное видео имеет\n"
 "переменную частоту кадров, выбор «Как в источнике» сохранит ее."
 
-#: src/ui/ghb.ui:3432
+#: src/ui/ghb.ui:4872
 msgid "Constant Framerate"
 msgstr "Постоянная частота кадров"
 
-#: src/ui/ghb.ui:3433
+#: src/ui/ghb.ui:4873
 msgid "Enables constant framerate output."
 msgstr "Включает постоянную частоту кадров вывода."
 
-#: src/ui/ghb.ui:3440
+#: src/ui/ghb.ui:4880
 msgid "Peak Framerate (VFR)"
 msgstr "Пик частоты кадров (VFR)"
 
-#: src/ui/ghb.ui:3441
+#: src/ui/ghb.ui:4881
 msgid ""
 "Enables variable framerate output with a peak\n"
 "    rate determined by the framerate setting.\n"
@@ -1203,11 +1345,11 @@ msgstr ""
 "\n"
 "VFR не совместим с некоторыми проигрывателями."
 
-#: src/ui/ghb.ui:3452
+#: src/ui/ghb.ui:4892
 msgid "Variable Framerate"
 msgstr "Переменная частота кадров"
 
-#: src/ui/ghb.ui:3453
+#: src/ui/ghb.ui:4893
 msgid ""
 "Enables variable framerate output.\n"
 "\n"
@@ -1217,11 +1359,11 @@ msgstr ""
 "\n"
 "VFR не совместим с некоторыми проигрывателями."
 
-#: src/ui/ghb.ui:3470
+#: src/ui/ghb.ui:4922
 msgid "Color Range:"
 msgstr "Цветовой диапазон."
 
-#: src/ui/ghb.ui:3481
+#: src/ui/ghb.ui:4935
 msgid ""
 "Color Range. Determines the values of the reference black and white. Set to "
 "limited to maximize compatibility."
@@ -1229,17 +1371,23 @@ msgstr ""
 "Цветовой диапазон. Определяет значения эталонного чёрного и белого. "
 "Установите значение «Ограниченный» для максимальной совместимости."
 
-#: src/ui/ghb.ui:3501
-msgid "Constant Quality:"
-msgstr "Постоянное качество:"
+#: src/ui/ghb.ui:5000 src/ui/ghb.ui:5097 src/ui/ghb.ui:5830
+#: src/audiohandler.c:1786
+msgid "Quality"
+msgstr "Качество"
 
-#: src/ui/ghb.ui:3502
+#: src/ui/ghb.ui:5020
+msgid "Constant Quality"
+msgstr "Постоянное качество"
+
+#: src/ui/ghb.ui:5021
 msgid ""
 "Set the desired quality factor.\n"
 "  The encoder targets a certain quality.\n"
 "  The scale used by each video encoder is different.\n"
 "\n"
-"  x264's scale is logarithmic and lower values correspond to higher quality.\n"
+"  x264's scale is logarithmic and lower values correspond to higher "
+"quality.\n"
 "  So small decreases in value will result in progressively larger increases\n"
 "  in the resulting file size.  A value of 0 means lossless and will result\n"
 "  in a file size that is larger than the original source, unless the source\n"
@@ -1252,15 +1400,41 @@ msgstr ""
 "Конкретное качество для кодировщика целевого файла.\n"
 "Шкала, используемая каждым видео кодировщиком, различается.\n"
 "\n"
-"Шкала X264 является логарифмической и более низкие значения соответствуют более\n"
-"высокому качеству. Так, небольшое снижение значения приведет к прогрессивно более значительному\n"
-"увеличению размера файла. Значение 0 означает без потерь и приведет к размеру файла не больше, чем\n"
+"Шкала X264 является логарифмической и более низкие значения соответствуют "
+"более\n"
+"высокому качеству. Так, небольшое снижение значения приведет к прогрессивно "
+"более значительному\n"
+"увеличению размера файла. Значение 0 означает без потерь и приведет к "
+"размеру файла не больше, чем\n"
 "у источника, если только источник также без потерь.\n"
 "\n"
 "У FFMpeg и Theora шкала является более линейной.\n"
 "Эти кодировщики не имеет режима без потерь."
 
-#: src/ui/ghb.ui:3541
+#: src/ui/ghb.ui:5040
+msgid "Average Bitrate"
+msgstr "Средний битрейт"
+
+#: src/ui/ghb.ui:5041 src/ui/ghb.ui:5134
+msgid ""
+"Set the average bitrate.\n"
+"\n"
+"The instantaneous bitrate can be much higher or lower at any point in time.\n"
+"But the average over a long duration will be the value set here.  If you "
+"need\n"
+"to limit instantaneous bitrate, look into x264's vbv-bufsize and vbv-maxrate "
+"settings."
+msgstr ""
+"Установите средний битрейт.\n"
+"\n"
+"Кратковременный битрейт может быть гораздо выше или ниже в любой момент "
+"времени.\n"
+"Но средний, на протяжении длительного срока, будет на установленном здесь "
+"значении.\n"
+"Если нужно ограничить кратковременный битрейт, смотрите настройки x264 vbv-"
+"bufsize и vbv-maxrate."
+
+#: src/ui/ghb.ui:5082
 msgid ""
 "Set the desired quality factor.\n"
 "The encoder targets a certain quality.\n"
@@ -1279,45 +1453,31 @@ msgstr ""
 "Конкретное качество для кодировщика целевого файла.\n"
 "Шкала, используемая каждым видео кодировщиком, различается.\n"
 "\n"
-"Шкала X264 является логарифмической и более низкие значения соответствуют более\n"
-"высокому качеству. Так, небольшое снижение значения приведет к прогрессивно более значительному\n"
-"увеличению размера файла. Значение 0 означает без потерь и приведет к размеру файла не больше, чем\n"
+"Шкала X264 является логарифмической и более низкие значения соответствуют "
+"более\n"
+"высокому качеству. Так, небольшое снижение значения приведет к прогрессивно "
+"более значительному\n"
+"увеличению размера файла. Значение 0 означает без потерь и приведет к "
+"размеру файла не больше, чем\n"
 "у источника, если только источник также без потерь.\n"
 "\n"
 "У FFMpeg и Theora шкала является более линейной.\n"
 "Эти кодировщики не имеет режима без потерь."
 
-#: src/ui/ghb.ui:3557 src/ui/ghb.ui:7073 src/audiohandler.c:1790
-msgid "Quality"
-msgstr "Качество"
+#: src/ui/ghb.ui:5120
+msgid "Average bitrate (kbps)"
+msgstr "Средний битрейт (кбит/с)"
 
-#: src/ui/ghb.ui:3568
-msgid "Bitrate (kbps):    "
-msgstr "Битрейт (кбит/с):   "
-
-#: src/ui/ghb.ui:3569 src/ui/ghb.ui:3586
-msgid ""
-"Set the average bitrate.\n"
-"\n"
-"The instantaneous bitrate can be much higher or lower at any point in time.\n"
-"But the average over a long duration will be the value set here.  If you need\n"
-"to limit instantaneous bitrate, look into x264's vbv-bufsize and vbv-maxrate settings."
-msgstr ""
-"Установите средний битрейт.\n"
-"\n"
-"Кратковременный битрейт может быть гораздо выше или ниже в любой момент времени.\n"
-"Но средний, на протяжении длительного срока, будет на установленном здесь значении.\n"
-"Если нужно ограничить кратковременный битрейт, смотрите настройки x264 vbv-bufsize и vbv-maxrate."
-
-#: src/ui/ghb.ui:3615
+#: src/ui/ghb.ui:5163
 msgid "Multi-Pass Encoding"
 msgstr "Многопроходное кодирование"
 
-#: src/ui/ghb.ui:3617
+#: src/ui/ghb.ui:5165
 msgid ""
 "Perform Multi Pass Encoding.\n"
 "\n"
-"The 'Bitrate' option is prerequisite. During the analysis passes, statistics about\n"
+"The 'Bitrate' option is prerequisite. During the analysis passes, statistics "
+"about\n"
 "the video are collected.  Then in the final pass, those statistics are used\n"
 "to make bitrate allocation decisions."
 msgstr ""
@@ -1327,11 +1487,11 @@ msgstr ""
 "статистика о видео.  Затем на последнем проходе эта статистика используется\n"
 "для принятия решений о распределении битрейта."
 
-#: src/ui/ghb.ui:3628
+#: src/ui/ghb.ui:5176
 msgid "Turbo Analysis Pass"
 msgstr "Проход турбо-анализа"
 
-#: src/ui/ghb.ui:3630
+#: src/ui/ghb.ui:5178
 msgid ""
 "During the analysis pass of a multi pass encode, use settings that speed "
 "things along."
@@ -1339,33 +1499,45 @@ msgstr ""
 "Во время анализа многопроходного кодирования используйте настройки, "
 "ускоряющие работу."
 
-#: src/ui/ghb.ui:3675
+#: src/ui/ghb.ui:5200
+msgid "Encoder Options"
+msgstr "Параметры кодировщика"
+
+#: src/ui/ghb.ui:5259
 msgid ""
-"Adjusts encoder settings to trade off compression efficiency against encoding speed.\n"
+"Adjusts encoder settings to trade off compression efficiency against "
+"encoding speed.\n"
 "\n"
 "This establishes your default encoder settings.\n"
 "Tunes, profiles, levels and extra options string will be applied to this.\n"
-"You should generally set this option to the slowest you can bear since slower\n"
+"You should generally set this option to the slowest you can bear since "
+"slower\n"
 "settings will result in better quality or smaller files.\n"
 "\n"
-"Adjust the slider to the right to increase compression efficiency at the expense of encoding speed,\n"
-"or to the left to increase encoding speed at the expense of compression efficiency."
+"Adjust the slider to the right to increase compression efficiency at the "
+"expense of encoding speed,\n"
+"or to the left to increase encoding speed at the expense of compression "
+"efficiency."
 msgstr ""
-"Регулирует настройки кодировщика, балансируя между эффективностью сжатия и скоростью кодирования.\n"
+"Регулирует настройки кодировщика, балансируя между эффективностью сжатия и "
+"скоростью кодирования.\n"
 "\n"
 "Это определяют настройки кодировщика по умолчанию.\n"
-"Регулировка, профили, уровни и дополнительные параметры строки, будут применять это.\n"
-"Как правило, нужно установить этот параметр на самый медленный, Медленная настройка\n"
+"Регулировка, профили, уровни и дополнительные параметры строки, будут "
+"применять это.\n"
+"Как правило, нужно установить этот параметр на самый медленный, Медленная "
+"настройка\n"
 "приведёт к улучшению качества или несколько меньшему размеру файла.\n"
 "\n"
-"Переместите ползунок вправо, чтобы увеличить эффективность сжатия за счёт скорости кодирования,\n"
+"Переместите ползунок вправо, чтобы увеличить эффективность сжатия за счёт "
+"скорости кодирования,\n"
 "или влево, чтобы увеличить скорость кодирования за счёт эффективности сжатия."
 
-#: src/ui/ghb.ui:3693
+#: src/ui/ghb.ui:5272
 msgid "Encoder Preset"
 msgstr "Предустановка кодировщика"
 
-#: src/ui/ghb.ui:3730
+#: src/ui/ghb.ui:5309
 msgid ""
 "Tune settings to optimize for common scenarios.\n"
 "\n"
@@ -1375,15 +1547,17 @@ msgid ""
 msgstr ""
 "Оптимизированные настройки параметров для выполнения типовых сценариев.\n"
 "\n"
-"Это может улучшить эффективность для конкретных характеристик исходного или заданных\n"
-"характеристик выходного файла. Изменения будут применены после предустановки, но\n"
+"Это может улучшить эффективность для конкретных характеристик исходного или "
+"заданных\n"
+"характеристик выходного файла. Изменения будут применены после "
+"предустановки, но\n"
 "до всех остальных параметров."
 
-#: src/ui/ghb.ui:3744
+#: src/ui/ghb.ui:5333 src/hb-backend.c:2664
 msgid "Fast Decode"
 msgstr "Быстрое кодирование"
 
-#: src/ui/ghb.ui:3746
+#: src/ui/ghb.ui:5335
 msgid ""
 "Reduce decoder CPU usage.\n"
 "\n"
@@ -1391,13 +1565,14 @@ msgid ""
 msgstr ""
 "Уменьшает использование CPU при декодировании.\n"
 "\n"
-"Установите ее, если ваше устройство  имеет затруднение с воспроизведением на выходе (пропускает кадры)."
+"Установите ее, если ваше устройство  имеет затруднение с воспроизведением на "
+"выходе (пропускает кадры)."
 
-#: src/ui/ghb.ui:3761
+#: src/ui/ghb.ui:5346 src/hb-backend.c:2665
 msgid "Zero Latency"
 msgstr "Нулевая задержка"
 
-#: src/ui/ghb.ui:3763
+#: src/ui/ghb.ui:5348
 msgid ""
 "Minimize latency between input to encoder and output of decoder.\n"
 "\n"
@@ -1413,11 +1588,11 @@ msgstr ""
 "Поскольку HandBrake не подходит  трансляции потокового вещания,\n"
 "этот параметр не имеет здесь большого значения."
 
-#: src/ui/ghb.ui:3781
+#: src/ui/ghb.ui:5380
 msgid "Profile:"
 msgstr "Профиль:"
 
-#: src/ui/ghb.ui:3791
+#: src/ui/ghb.ui:5392
 msgid ""
 "Sets and ensures compliance with the specified profile.\n"
 "\n"
@@ -1427,11 +1602,11 @@ msgstr ""
 "\n"
 "Подавляет все другие настройки."
 
-#: src/ui/ghb.ui:3804
+#: src/ui/ghb.ui:5421
 msgid "Level:"
 msgstr "Уровень:"
 
-#: src/ui/ghb.ui:3814
+#: src/ui/ghb.ui:5433
 msgid ""
 "Sets and ensures compliance with the specified level.\n"
 "\n"
@@ -1441,997 +1616,223 @@ msgstr ""
 "\n"
 "Подавляет все другие настройки."
 
-#: src/ui/ghb.ui:3830
+#: src/ui/ghb.ui:5458
 msgid "Additional Options:"
 msgstr "Дополнительные параметры:"
 
-#: src/ui/ghb.ui:3870
-msgid "Audio"
-msgstr "Аудио"
-
-#: src/ui/ghb.ui:3887
+#: src/ui/ghb.ui:5526
 msgid "Add audio tracks to the list"
 msgstr "Добавить в список звуковые дорожки"
 
-#: src/ui/ghb.ui:3899
-msgid "Show audio default selection options"
-msgstr "Показать параметры выбора звука по умолчанию"
-
-#: src/ui/ghb.ui:3913 src/ui/ghb.ui:4067
-msgid "Selection Behavior…"
-msgstr "Выбор поведения…"
-
-#: src/ui/ghb.ui:3922
-msgid "Reload all audio settings from defaults"
-msgstr "Перезагрузить все настройки звука по умолчанию"
-
-#: src/ui/ghb.ui:3951
-msgid "Remove the selected audio track"
-msgstr "Удалить выбранную звуковую дорожку"
-
-#: src/ui/ghb.ui:3965 src/ui/ghb.ui:4119 src/ui/ghb.ui:4765 src/ui/ghb.ui:5041
-msgid "Remove"
-msgstr "Удалить"
-
-#: src/ui/ghb.ui:3974
-msgid "Remove all audio tracks"
-msgstr "Удалить все звуковые дорожки"
-
-#: src/ui/ghb.ui:3988 src/ui/ghb.ui:4142
-msgid "Clear"
-msgstr "Очистить"
-
-#: src/ui/ghb.ui:4024
-msgid "Subtitles"
-msgstr "Субтитры"
-
-#: src/ui/ghb.ui:4040
+#: src/ui/ghb.ui:5537 src/ui/ghb.ui:6130
 msgid "Tracks"
 msgstr "Дорожки"
 
-#: src/ui/ghb.ui:4041
-msgid "Add subtitle tracks to the list"
-msgstr "Добавить дорожки субтитров в список"
-
-#: src/ui/ghb.ui:4053
-msgid "Show subtitle default selection options"
-msgstr "Показать параметры выбора субтитров по умолчанию"
-
-#: src/ui/ghb.ui:4076
-msgid "Reload all subtitle settings from defaults"
-msgstr "Перезагрузить все настройки субтитров по умолчанию"
-
-#: src/ui/ghb.ui:4105
-msgid "Remove the selected subtitle track"
-msgstr "Удалить выбранную дорожку субтитров"
-
-#: src/ui/ghb.ui:4128
-msgid "Remove all subtitle tracks"
-msgstr "Удалить все дорожки субтитров"
-
-#: src/ui/ghb.ui:4178
-msgid "Chapters"
-msgstr "Главы"
-
-#: src/ui/ghb.ui:4189 src/callbacks.c:2521 src/queuehandler.c:215
-msgid "Chapter Markers"
-msgstr "Маркеры глав"
-
-#: src/ui/ghb.ui:4191
-msgid "Add chapter markers to output file."
-msgstr "Добавить маркеры глав в выходной файл."
-
-#: src/ui/ghb.ui:4198
-msgid "Import Chapters"
-msgstr "Импорт глав"
-
-#: src/ui/ghb.ui:4200
-msgid "Import chapter list from an XML file"
-msgstr "Импортировать список глав из файла XML"
-
-#: src/ui/ghb.ui:4208
-msgid "Export Chapters"
-msgstr "Экспорт главы"
-
-#: src/ui/ghb.ui:4210
-msgid "Export chapter list as an XML file"
-msgstr "Экспортировать список глав в виде файла XML"
-
-#: src/ui/ghb.ui:4226
-msgid "Index"
-msgstr "Индекс"
-
-#: src/ui/ghb.ui:4240
-msgid "Duration"
-msgstr "Продолжительность"
-
-#: src/ui/ghb.ui:4246
-msgid "Title"
-msgstr "Название"
-
-#: src/ui/ghb.ui:4272
-msgid "Tags"
-msgstr "Теги"
-
-#: src/ui/ghb.ui:4310
-msgid "Actors:"
-msgstr "Актеры:"
-
-#: src/ui/ghb.ui:4338
-msgid "Director:"
-msgstr "Режиссёр:"
-
-#: src/ui/ghb.ui:4366
-msgid "Release Date:"
-msgstr "Дата выпуска:"
-
-#: src/ui/ghb.ui:4394
-msgid "Comment:"
-msgstr "Комментарий:"
-
-#: src/ui/ghb.ui:4422
-msgid "Genre:"
-msgstr "Жанр:"
-
-#: src/ui/ghb.ui:4450 src/ui/ghb.ui:6250 src/ui/ghb.ui:6402
-msgid "Description:"
-msgstr "Описание:"
-
-#: src/ui/ghb.ui:4478
-msgid "Plot:"
-msgstr "Сюжет:"
-
-#: src/ui/ghb.ui:4529
-msgid "<b>Save As:</b>"
-msgstr "<b>Сохранить как:</b>"
-
-#: src/ui/ghb.ui:4541
-msgid "Destination filename for your encode."
-msgstr "Название папки для перекодированных файлов."
-
-#: src/ui/ghb.ui:4555
-msgid "<b>To:</b>"
-msgstr "<b>В:</b>"
-
-#: src/ui/ghb.ui:4566
-msgid "Destination directory for your encode."
-msgstr "Папка назначения для перекодированных файлов."
-
-#: src/ui/ghb.ui:4568 src/title-add.c:480
-msgid "Destination Directory"
-msgstr "Каталог назначения"
-
-#: src/ui/ghb.ui:4647
-msgid "Subtitle Selection Behavior"
-msgstr "Выбор поведения субтитров"
-
-#: src/ui/ghb.ui:4673 src/ui/ghb.ui:4955
-msgid "Track Selection Behavior:"
-msgstr "Выбор поведения дорожки:"
-
-#: src/ui/ghb.ui:4684
-msgid "Choose which subtitle tracks of the source media are used."
-msgstr "Выберите, какие дорожки субтитров исходного носителя используются."
-
-#: src/ui/ghb.ui:4734
-msgid ""
-"Create a list of languages you would like to select subtitles for.\n"
-"  Tracks matching these languages will be selected using the chosen Selection Behavior.\n"
-"\n"
-"  The first language in this list is your \"preferred\" language and will be used\n"
-"  for determining subtitle selection settings when there is foreign audio."
-msgstr ""
-"Создайте список языков, для которых вы хотели бы выбрать субтитры.\n"
-"Дорожки, соответствующие этим языкам, будут выбраны с помощью «Выбор поведения».\n"
-"\n"
-"Первый язык в этом списке «Предпочтительных» языков и будет использоваться\n"
-"для определения настроек выбора субтитров при наличии иностранного звука."
-
-#: src/ui/ghb.ui:4752 src/ui/ghb.ui:5028 src/ui/ghb.ui:5440
-msgid "Add"
-msgstr "Добавить"
-
-#: src/ui/ghb.ui:4778 src/ui/ghb.ui:5054
-msgid "Available Languages"
-msgstr "Доступные языки"
-
-#: src/ui/ghb.ui:4787 src/ui/ghb.ui:5063
-msgid "Selected Languages"
-msgstr "Выбранные языки"
-
-#: src/ui/ghb.ui:4797
-msgid "Preferred Language: None"
-msgstr "Предпочитаемый язык: нет"
-
-#: src/ui/ghb.ui:4814
-msgid "Add Foreign Audio Scan Pass"
-msgstr "Добавить в проход сканирование иностранного языка"
-
-#: src/ui/ghb.ui:4816
-msgid ""
-"Add \"Foreign Audio Scan\" when the default audio track is your preferred language.\n"
-"  This search pass finds short sequences of foreign audio and provides subtitles for them.\n"
-"\n"
-"  This option requires a language to be set in the Selected Languages list."
-msgstr ""
-"Добавить «Сканирование иностранного звука», если звуковая дорожка по умолчанию является вашим предпочтительным языком.\n"
-" Этот поисковый запрос позволяет находить короткие фрагменты иностранной аудиозаписи и добавлять к ним субтитры.\n"
-"\n"
-" Для этого параметра требуется указать язык в списке выбранных языков."
-
-#: src/ui/ghb.ui:4827
-msgid "Add subtitle track if default audio is foreign"
-msgstr "Добавить дорожку субтитров, если по умолчанию будет иностранный звук"
-
-#: src/ui/ghb.ui:4829
-msgid ""
-"When the default audio track is not your preferred language, add a subtitle track.\n"
-"\n"
-"  This option requires a language to be set in the Selected Languages list."
-msgstr ""
-"Когда для звуковой дорожки по умолчанию нет нужного языка, добавить дорожку субтитров.\n"
-"\n"
-" Эта опция требует установки  языка в списке выбранных языков."
-
-#: src/ui/ghb.ui:4839
-msgid "Add Closed Captions when available"
-msgstr "Добавлять скрытые субтитры, когда возможно"
-
-#: src/ui/ghb.ui:4841
-msgid ""
-"Closed captions are text subtitles that can be added to any container as a "
-"soft subtitle track"
-msgstr ""
-"Текстовые субтитры, которые могут быть добавлены в любой контейнер, как "
-"дорожка мягких субтитров"
-
-#: src/ui/ghb.ui:4848 src/ui/ghb.ui:5298
-msgid "Passthru track names"
-msgstr "Названия транзитных дорожек"
-
-#: src/ui/ghb.ui:4850
-msgid "Preserve the source track names"
-msgstr "Сохранять названия исходных дорожек"
-
-#: src/ui/ghb.ui:4861
-msgid "Burn-In Behavior*:"
-msgstr "Поведение вшитых субтитров*:"
-
-#: src/ui/ghb.ui:4868
-msgid ""
-"Set the behavior of subtitle \"Burn-In\".\n"
-"\n"
-"  Burned-In subtitles are part of the video and can not be disabled during playback.\n"
-"  Only one subtitle track can be burned! Since conflicts can occur, the first chosen wins."
-msgstr ""
-"Установить поведение «Вшитых» субтитров.\n"
-"\n"
-" Вшитые субтитры являются частью видео и не могут быть отключены во время воспроизведения.\n"
-" Может быть записана только одна дорожка субтитров! Могут возникать конфликты. Победит первый выбранный."
-
-#: src/ui/ghb.ui:4883
-msgid "Burn-In for deficient players*:"
-msgstr "Вшитые субтитры для слабых проигрывателей*:"
-
-#: src/ui/ghb.ui:4889
-msgid "DVD Subtitles"
-msgstr "Субтитры DVD"
-
-#: src/ui/ghb.ui:4891
-msgid ""
-"Burn the first selected DVD subtitle track. All other DVD subtitle tracks will be discarded.\n"
-"  Use this option if your player software or device does not support DVD subtitles.\n"
-"\n"
-"  Only one subtitle track can be burned! Since conflicts can occur, the first chosen wins."
-msgstr ""
-"Записать первую выбранную дорожку субтитров DVD. Все остальные дорожки субтитров DVD будут отброшены.\n"
-" Используйте эту опцию, если ваш проигрыватель или устройство не поддерживает субтитры DVD.\n"
-"\n"
-" Может быть записана только одна дорожка субтитров! Могут возникать конфликты. Победит первый выбранный."
-
-#: src/ui/ghb.ui:4901
-msgid "Blu-ray Subtitles"
-msgstr "Субтитры Blu-ray"
-
-#: src/ui/ghb.ui:4903
-msgid ""
-"Burn the first selected Blu-ray subtitle track. All other Blu-ray subtitle tracks will be discarded.\n"
-"  Use this option if your player software or device does not support Blu-ray subtitles.\n"
-"\n"
-"  Only one subtitle track can be burned! Since conflicts can occur, the first chosen wins."
-msgstr ""
-"Записать первую выбранную дорожку субтитров Blu-ray. Все остальные дорожки субтитров Blu-ray будут отброшены.\n"
-" Используйте эту опцию, если ваш проигрыватель или устройство не поддерживает субтитры Blu-ray.\n"
-"\n"
-" Может быть записана только одна дорожка субтитров! Могут возникать конфликты. Победит первый выбранный."
-
-#: src/ui/ghb.ui:4916
-msgid ""
-"<small>* Only one of the above subtitle burn options will be applied, "
-"starting with the top.</small>"
-msgstr ""
-"<small>* Будет применяться только один из указанных выше вариантов "
-"субтитров, начиная с верхнего.</small>"
-
-#: src/ui/ghb.ui:4917
-msgid ""
-"Only one subtitle track can be burned! Since conflicts can occur, the first "
-"chosen wins."
-msgstr ""
-"Может быть записана только одна дорожка субтитров! Могут возникать "
-"конфликты. Победит первый выбранный."
-
-#: src/ui/ghb.ui:4925
-msgid "Audio Selection Behavior"
-msgstr "Выбор поведения звука"
-
-#: src/ui/ghb.ui:4966
-msgid "Choose which audio tracks of the source media are used."
-msgstr "Выберите, какие звуковые дорожки исходного носителя используются."
-
-#: src/ui/ghb.ui:5014
-msgid ""
-"Create a list of languages you would like to select audio for.\n"
-"Tracks matching these languages will be selected using the chosen Selection Behavior."
-msgstr ""
-"Создать список языков, которые вы хотите выбрать для аудио.\n"
-"Дорожки, соответствующие этим языкам, будут выбраны с помощью «Выбор поведения»."
-
-#: src/ui/ghb.ui:5087
-msgid "Auto Passthru:"
-msgstr "Автопроходные без перекодирования:"
-
-#: src/ui/ghb.ui:5096
-msgid "MP2"
-msgstr "MP2"
-
-#: src/ui/ghb.ui:5098
-msgid ""
-"Enable this if your playback device supports MP2.\n"
-"This permits MP2 passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"Включите это, если ваше устройство воспроизведения поддерживает MP2.\n"
-"Это позволяет при необходимости вызвать MP2, если включен автоматический выбор."
-
-#: src/ui/ghb.ui:5111
-msgid "MP3"
-msgstr "MP3"
-
-#: src/ui/ghb.ui:5113
-msgid ""
-"Enable this if your playback device supports MP3.\n"
-"This permits MP3 passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"Включите это, если ваше устройство воспроизведения поддерживает MP3.\n"
-"Это позволяет при необходимости вызвать MP3, если включен автоматический выбор."
-
-#: src/ui/ghb.ui:5126
-msgid "AC-3"
-msgstr "AC-3"
-
-#: src/ui/ghb.ui:5128
-msgid ""
-"Enable this if your playback device supports AC-3.\n"
-"This permits AC-3 passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"Включите это, если ваше устройство воспроизведения поддерживает AC-3.\n"
-"Это позволяет при необходимости вызвать AC-3, если включен автоматический выбор."
-
-#: src/ui/ghb.ui:5141
-msgid "EAC-3"
-msgstr "EAC-3"
-
-#: src/ui/ghb.ui:5143
-msgid ""
-"Enable this if your playback device supports EAC-3.\n"
-"This permits EAC-3 passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"Включите это, если ваше устройство воспроизведения поддерживает EAC-3.\n"
-"Это позволяет при необходимости вызвать EAC-3, если включен автоматический выбор."
-
-#: src/ui/ghb.ui:5156
-msgid "DTS"
-msgstr "DTS"
-
-#: src/ui/ghb.ui:5158
-msgid ""
-"Enable this if your playback device supports DTS.\n"
-"This permits DTS passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"Включите это, если ваше устройство воспроизведения поддерживает DTS.\n"
-"Это позволяет при необходимости вызвать DTS, если включен автоматический выбор."
-
-#: src/ui/ghb.ui:5171
-msgid "DTS-HD"
-msgstr "DTS-HD"
-
-#: src/ui/ghb.ui:5173
-msgid ""
-"Enable this if your playback device supports DTS-HD.\n"
-"This permits DTS-HD passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"Включите это, если ваше устройство воспроизведения поддерживает DTS-HD.\n"
-"Это позволяет при необходимости вызвать DTS-HD, если включен автоматический выбор."
-
-#: src/ui/ghb.ui:5186
-msgid "TrueHD"
-msgstr "TrueHD"
-
-#: src/ui/ghb.ui:5188
-msgid ""
-"Enable this if your playback device supports TrueHD.\n"
-"This permits TrueHD passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"Включите это, если ваше устройство воспроизведения поддерживает TrueHD.\n"
-"Это позволяет при необходимости вызвать TrueHD, если включен автоматический выбор."
-
-#: src/ui/ghb.ui:5201
-msgid "ALAC"
-msgstr "ALAC"
-
-#: src/ui/ghb.ui:5203
-msgid ""
-"Enable this if your playback device supports ALAC.\n"
-"This permits ALAC passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"Включите это, если ваше устройство воспроизведения поддерживает ALAC.\n"
-"Это позволяет при необходимости вызвать ALAC, если включен автоматический выбор."
-
-#: src/ui/ghb.ui:5216
-msgid "FLAC"
-msgstr "FLAC"
-
-#: src/ui/ghb.ui:5218
-msgid ""
-"Enable this if your playback device supports FLAC.\n"
-"This permits FLAC passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"Включите это, если ваше устройство воспроизведения поддерживает FLAC.\n"
-"Это позволяет при необходимости вызвать FLAC, если включен автоматический выбор."
-
-#: src/ui/ghb.ui:5231
-msgid "AAC"
-msgstr "AAC"
-
-#: src/ui/ghb.ui:5233
-msgid ""
-"Enable this if your playback device supports AAC.\n"
-"This permits AAC passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"Включите это, если ваше устройство воспроизведения поддерживает AAC.\n"
-"Это позволяет при необходимости вызвать AAC, если включен автоматический выбор."
-
-#: src/ui/ghb.ui:5246
-msgid "Vorbis"
-msgstr "Vorbis"
-
-#: src/ui/ghb.ui:5248
-msgid ""
-"Enable this if your playback device supports Vorbis.\n"
-"This permits Vorbis passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"Включите это, если ваше устройство воспроизведения поддерживает Vorbis.\n"
-"Это позволяет при необходимости вызвать  Vorbis, если включен автоматический выбор."
-
-#: src/ui/ghb.ui:5261
-msgid "Opus"
-msgstr "Opus"
-
-#: src/ui/ghb.ui:5263
-msgid ""
-"Enable this if your playback device supports Opus.\n"
-"This permits Opus passthru to be selected when automatic passthru selection is enabled."
-msgstr ""
-"Включите это, если ваше устройство воспроизведения поддерживает Opus.\n"
-"Это позволяет при необходимости вызвать  Opus, если включен автоматический выбор."
-
-#: src/ui/ghb.ui:5284
-msgid "Passthru Fallback:"
-msgstr "Резервный без перекодирования:"
-
-#: src/ui/ghb.ui:5290
-msgid ""
-"Set the audio codec to encode with when a suitable track can not be found "
-"for audio passthru."
-msgstr ""
-"Установить кодировщика аудио для кодирования с тем, что бы использовать "
-"когда подходящий декодер не найден."
-
-#: src/ui/ghb.ui:5300
-msgid "Preserve the source track names."
-msgstr "Сохранять названия исходных дорожек."
-
-#: src/ui/ghb.ui:5314
-msgid "Autonaming:"
-msgstr "Автоматическое присвоение имени:"
-
-#: src/ui/ghb.ui:5320
-msgid "Set the automatic naming behaviour."
-msgstr "Установить режим автоматического присвоения имен."
-
-#: src/ui/ghb.ui:5336
-msgid "Audio encoder settings for each selected track:"
-msgstr "Настройки аудиокодера для каждой выбранной дорожки:"
-
-#: src/ui/ghb.ui:5337
-msgid "Each selected source track will be encoded with all selected encoders"
-msgstr ""
-"Каждая дорожка выбранного источника будет закодирована со всеми выбранными "
-"кодировщиками."
-
-#: src/ui/ghb.ui:5347 src/ui/ghb.ui:6984
-msgid "Encoder"
-msgstr "Кодировщик"
-
-#: src/ui/ghb.ui:5353 src/ui/ghb.ui:6993
-msgid "Bitrate/Quality"
-msgstr "Битрейт/Качество"
-
-#: src/ui/ghb.ui:5359
-msgid "Mixdown"
-msgstr "Микширование"
-
-#: src/ui/ghb.ui:5365
-msgid "Samplerate"
-msgstr "Частота дискретизации"
-
-#: src/ui/ghb.ui:5371 src/ui/ghb.ui:7024 src/queuehandler.c:550
-msgid "Gain"
-msgstr "Усиление"
-
-#: src/ui/ghb.ui:5377 src/ui/ghb.ui:7039
-msgid "DRC"
-msgstr "DRC"
-
-#: src/ui/ghb.ui:5405
-msgid "Add Track"
-msgstr "Добавить дорожку"
-
-#: src/ui/ghb.ui:5406
-msgid ""
-"Add an audio encoder.\n"
-"Each selected source track will be encoded with all selected encoders."
-msgstr ""
-"Добавить аудио кодировщик.\n"
-"Каждая дорожка выбранного источника будет закодирована со всеми выбранными кодировщиками."
-
-#: src/ui/ghb.ui:5413
-msgid "Use only first encoder for secondary audio"
-msgstr "Использовать только первый кодировщик для вторичного аудиосигнала"
-
-#: src/ui/ghb.ui:5415
-msgid ""
-"Only the primary audio track will be encoded with the full encoder list.\n"
-"  All other secondary audio output tracks will be encoded with first encoder only."
-msgstr ""
-"Только основная звуковая дорожка будет закодирован полным списком кодировщиков.\n"
-"Все другие, вторичные звуковые дорожки, будут закодированы только первым кодировщиком."
-
-#: src/ui/ghb.ui:5428
-msgid "Add Multiple Titles"
-msgstr "Добавить несколько заголовков"
-
-#: src/ui/ghb.ui:5434 src/ui/ghb.ui:6193 src/ui/ghb.ui:6283 src/ui/ghb.ui:6623
-#: src/ui/ghb.ui:6895 src/hb-backend.c:4590 src/hb-backend.c:4640
-#: src/hb-backend.c:4657 src/hb-backend.c:4674 src/hb-backend.c:4731
-#: src/hb-backend.c:4784 src/presets.c:2161 src/presets.c:2543
-#: src/presets.c:2768 src/title-add.c:124 src/title-add.c:134
-msgid "Cancel"
-msgstr "Отмена"
-
-#: src/ui/ghb.ui:5458
-msgid "Select All"
-msgstr "Выбрать все"
-
-#: src/ui/ghb.ui:5460
-msgid "Mark all titles for adding to the queue"
-msgstr "Отметить все названия для добавления в очередь"
-
-#: src/ui/ghb.ui:5469
-msgid "Clear All"
-msgstr "Очистить все"
-
-#: src/ui/ghb.ui:5471
-msgid "Unmark all titles"
-msgstr "Снять все названия"
-
-#: src/ui/ghb.ui:5480
-msgid "Invert Selection"
-msgstr "Обратить выделение"
-
-#: src/ui/ghb.ui:5513 src/title-add.c:357
-msgid "Destination files OK.  No duplicates detected."
-msgstr "С файлами назначения все хорошо. Дубликаты не обнаружены."
-
-#: src/ui/ghb.ui:5525
-msgid "Preferences"
-msgstr "Параметры"
-
-#: src/ui/ghb.ui:5570
-msgid "General"
-msgstr "Общие"
-
-#: src/ui/ghb.ui:5577
-msgid "Use automatic naming (uses modified source name)"
-msgstr ""
-"Использовать автоматический идентификатор (использует измененное исходное "
-"имя)"
-
-#: src/ui/ghb.ui:5579
-msgid "Create destination filename from source filename or volume label"
-msgstr "Создать имя файла назначения из имени исходного файла или метки тома"
-
-#: src/ui/ghb.ui:5594
-msgid "Auto-Name Template"
-msgstr "Шаблон автонаименования"
-
-#: src/ui/ghb.ui:5602
-msgid ""
-"Available Options: {source-path} {source} {title} {preset} {chapters} {date}"
-" {time} {creation-date} {creation-time} {modification-date} {modification-"
-"time} {codec} {bit-depth} {quality} {bitrate} {width} {height}"
-msgstr ""
-"Доступные параметры: {source-path} {source} {title} {preset} {chapters} "
-"{date} {time} {creation-date} {creation-time} {modification-date} "
-"{modification-time} {codec} {bit-depth} {quality} {bitrate} {width} {height}"
-
-#: src/ui/ghb.ui:5616
-msgid "Use iPod/iTunes friendly (.m4v) file extension for MP4"
-msgstr ""
-"Использовать дружественное iPod/iTunes расширение файла (.m4v) для MP4"
-
-#: src/ui/ghb.ui:5627
-msgid "Number of previews"
-msgstr "Количество миниатюр"
-
-#: src/ui/ghb.ui:5650
-msgid "Minimum DVD/Blu-ray title duration (seconds)"
-msgstr "Минимальная продолжительность заголовка DVD/Blu-ray (в секундах)"
-
-#: src/ui/ghb.ui:5673
-msgid "Maximum DVD/Blu-ray title duration (seconds)"
-msgstr "Максимальная продолжительность заголовка DVD/Blu-ray (в секундах)"
-
-#: src/ui/ghb.ui:5693
-msgid "Keep duplicate titles"
-msgstr "Сохранять повторяющиеся заголовки"
-
-#: src/ui/ghb.ui:5699
-msgid "Use the same settings for all titles in a batch"
-msgstr "Использовать те же настройки для всех заголовков в партии"
-
-#: src/ui/ghb.ui:5701
-msgid ""
-"When checked, every title will use the same settings when adding a\n"
-"batch of titles to the queue.\n"
-"\n"
-"Uncheck this if you want to allow changing each title's settings independently."
-msgstr ""
-"Если флажок установлен, каждый заголовок будет использовать те же настройки\n"
-"при добавлении в очередь партии.\n"
-"\n"
-"Снимите этот флажок, если вы хотите разрешить изменение настроек каждого заголовка независимо."
-
-#: src/ui/ghb.ui:5711
-msgid "Show preview image in Summary tab"
-msgstr "Показывать изображение предварительного просмотра на вкладке «Сводка»"
-
-#: src/ui/ghb.ui:5714
-msgid ""
-"Uncheck this if you want to hide the video preview image on the Summary tab "
-"for privacy reasons."
-msgstr ""
-"Снимите этот флажок, если хотите скрыть изображение предварительного "
-"просмотра видео на вкладке «Сводка» из соображений конфиденциальности."
-
-#: src/ui/ghb.ui:5723
-msgid "Excluded File Extensions:"
-msgstr "Исключенные расширения файлов:"
-
-#: src/ui/ghb.ui:5732
-msgid ""
-"The following file extensions will be ignored when scanning a folder. The "
-"list is case insensitive."
-msgstr ""
-"Следующие расширения файлов будут игнорироваться при сканировании папки. "
-"Список нечувствителен к регистру."
-
-#: src/ui/ghb.ui:5742
-msgctxt "Queue tab in Preferences window"
-msgid "Queue"
-msgstr "Очередь"
-
-#: src/ui/ghb.ui:5755
-msgid "Pause queue if disk space is lower than:"
-msgstr "Приостановить очередь, если на диске осталось меньше места, чем:"
-
-#: src/ui/ghb.ui:5771
-msgid "Disk Free Space Limit"
-msgstr "Ограничение на свободное дисковое пространство"
-
-#: src/ui/ghb.ui:5779 src/queuehandler.c:798 src/queuehandler.c:1288
-msgid "GB"
-msgstr "ГБ"
-
-#: src/ui/ghb.ui:5789
-msgid "Clear completed jobs after an encode completes"
-msgstr "Очистить завершенные задания после завершения кодирования"
-
-#: src/ui/ghb.ui:5791
-msgid ""
-"By default, completed jobs remain in the queue and are marked as complete.\n"
-"  Check this if you want the queue to clean itself up by deleting completed jobs."
-msgstr ""
-"По умолчанию, выполненные задания остаются в очереди и помечаются как завершенные.\n"
-"Отметьте это, если хотите очищать очередь до окончания выполнения задания."
-
-#: src/ui/ghb.ui:5799
-msgid "Power Saving"
-msgstr "Энергосбережение"
-
-#: src/ui/ghb.ui:5813
-msgid "Pause encoding when in Power Saver mode"
-msgstr "Приостанавливать кодирование в режиме энергосбережения"
-
-#: src/ui/ghb.ui:5817
-msgid ""
-"If checked, encoding will be paused when the device\n"
-"enters Power Saver mode. Encoding will resume when\n"
-"Power Saver mode is disabled."
-msgstr ""
-"Если этот флажок установлен, кодирование будет приостановлено, когда устройство перейдет\n"
-"в режим энергосбережения. Кодирование возобновится после отключения\n"
-"режима энергосбережения."
-
-#: src/ui/ghb.ui:5825
-msgid "Pause encoding when on battery power"
-msgstr "Приостанавливать кодирование при питании от батареи"
-
-#: src/ui/ghb.ui:5829
-msgid ""
-"If checked, encoding will be paused when charger is\n"
-"unplugged. Encoding will resume when reconnected to\n"
-"a mains power source."
-msgstr ""
-"Если этот флажок установлен, кодирование будет приостановлено при отключении\n"
-"зарядного устройства. Кодирование возобновится при повторном подключении\n"
-"к источнику питания."
-
-#: src/ui/ghb.ui:5837
-msgid "Pause encoding when battery is low"
-msgstr "Приостанавливать кодирование при низком заряде батареи"
-
-#: src/ui/ghb.ui:5841
-msgid ""
-"If checked, encoding will be paused when the battery\n"
-"level is low. Encoding will resume when the\n"
-"battery is charged."
-msgstr ""
-"Если этот флажок установлен, кодирование будет приостановлено при низком\n"
-"ровне заряда батареи. Кодирование возобновится, когда\n"
-"аккумулятор будет заряжен."
-
-#: src/ui/ghb.ui:5853
-msgid "When Done"
-msgstr "По завершении"
-
-#: src/ui/ghb.ui:5865
-msgid "Default action when queue is completed:"
-msgstr "Действие по умолчанию при заполнении очереди:"
-
-#: src/ui/ghb.ui:5878
-msgid "Show notification when queue is completed"
-msgstr "Показывать уведомление о заполнении очереди"
-
-#: src/ui/ghb.ui:5886
-msgid "Show notification when each item is completed"
-msgstr "Показывать уведомление о завершении каждого пункта"
-
-#: src/ui/ghb.ui:5897
-msgid "Send file to:"
-msgstr "Отправить файл по адресу:"
-
-#: src/ui/ghb.ui:5920
-msgid "Advanced"
-msgstr "Дополнительно"
-
-#: src/ui/ghb.ui:5933
-msgid "Select the language to use for the HandBrake user interface."
-msgstr "Выберите язык пользовательского интерфейса HandBrake."
-
-#: src/ui/ghb.ui:5936
-msgid "Display Language:"
-msgstr "Язык отображения:"
-
-#: src/ui/ghb.ui:5956
-msgid "Set a custom directory for Handbrake temporary files"
-msgstr "Установить собственный каталог для временных файлов"
-
-#: src/ui/ghb.ui:5958 src/ui/ghb.ui:5974
-msgid ""
-"Temporary files that HandBrake creates will be placed under this directory.\n"
-"\n"
-"  Changing this setting will require restarting HandBrake.\n"
-"\n"
-"  This setting overrides the TEMP environment variable that is normally used to define this directory.\n"
-"\n"
-"  Flatpak users may need to set this for certain workflows to work properly. The default size of the TEMP directory in a flatpak sandbox is 1/2 physical memory size and may be too small for things like the 2-pass stats file."
-msgstr ""
-"Временные файлы, создаваемые HandBrake, будут размещаться в этом каталоге.\n"
-"\n"
-"  Изменение этого параметра потребует перезапуска HandBrake.\n"
-"\n"
-"  Этот параметр переопределяет переменную среды TEMP, которая обычно   используется для определения этого каталога.\n"
-"\n"
-"  Пользователям Flatpak может потребоваться настроить это для правильной работы   определенных рабочих процессов. Размер каталога TEMP по умолчанию в песочнице   Flatpak равен 1/2 размера физической памяти и может быть слишком мал для таких   вещей, как файл статистики за 2 прохода."
-
-#: src/ui/ghb.ui:5983
-msgid "Temp Directory"
-msgstr "Временный каталог"
-
-#: src/ui/ghb.ui:6007
-msgid "Constant Quality fractional granularity"
-msgstr "Незначительная зернистость при постоянном качестве"
-
-#: src/ui/ghb.ui:6019
-msgid "Use dvdnav (instead of libdvdread)"
-msgstr "Использовать dvdnav (вместо libdvdread)"
-
-#: src/ui/ghb.ui:6037
-msgid "Put individual encode logs in same location as movie"
-msgstr ""
-"Помещать индивидуальные логи кодирования в то же расположение, что и фильм"
-
-#: src/ui/ghb.ui:6057
-msgid "Activity Log Verbosity Level"
-msgstr "Подробный журнал уровня деятельности"
-
-#: src/ui/ghb.ui:6076
-msgid "Activity Log Longevity"
-msgstr "Долговечный журнала операций"
-
-#: src/ui/ghb.ui:6089
-msgid "Scale down High Definition previews"
-msgstr "Уменьшать высокую четкость просмотра"
-
-#: src/ui/ghb.ui:6101
-msgid "Automatically Scan DVD when loaded"
-msgstr "Автоматически сканировать DVD при загрузке"
-
-#: src/ui/ghb.ui:6103
-msgid "Scans the DVD whenever a new disc is loaded"
-msgstr "Сканировать DVD после загрузки нового диска"
-
-#: src/ui/ghb.ui:6130
-msgid "Activity Window Font Size"
-msgstr "Размер шрифта окна активности"
-
-#: src/ui/ghb.ui:6148
-msgid "Allow Tweaks"
-msgstr "Разрешить тонкие настройки"
-
-#: src/ui/ghb.ui:6161
-msgid "Allow HandBrake For Dummies"
-msgstr "Сделать HandBrake для чайников"
-
-#: src/ui/ghb.ui:6185
-msgid "Rename Preset"
-msgstr "Переименовать предустановку"
-
-#: src/ui/ghb.ui:6229 src/ui/ghb.ui:6363
-msgid "Preset Name:"
-msgstr "Название предустановки:"
-
-#: src/ui/ghb.ui:6275
-msgid "New Preset"
-msgstr "Новая предустановка"
-
-#: src/ui/ghb.ui:6318
-msgid "Category:"
-msgstr "Категория:"
-
-#: src/ui/ghb.ui:6328
-msgid "Set the category that this preset will be shown under."
-msgstr "Установить категорию, в которой будет отображаться эта предустановка."
-
-#: src/ui/ghb.ui:6339
-msgid "Category Name:"
-msgstr "Название категории:"
-
-#: src/ui/ghb.ui:6388
-msgid "Default Preset"
-msgstr "Предустановка по умолчанию"
-
-#: src/ui/ghb.ui:6390
-msgid "Make this the default Preset when HandBrake starts"
-msgstr "Сделать эту предустановку по умолчанию при запуске HandBrake"
-
-#: src/ui/ghb.ui:6429
-msgid "HandBrake Preview"
-msgstr "Предпросмотр"
-
-#: src/ui/ghb.ui:6499
-msgid "Select preview frames."
-msgstr "Выбор кадра просмотра."
-
-#: src/ui/ghb.ui:6514 src/preview.c:167
-msgid ""
-"Encode and play a short sequence of video starting from the current preview "
-"position."
-msgstr ""
-"Кодировать и воспроизводить короткие последовательности видео, начиная с "
-"текущего положения просмотра."
-
-#: src/ui/ghb.ui:6527
-msgid "Preview Video Position"
-msgstr "Предварительный просмотр позиции видео"
-
-#: src/ui/ghb.ui:6540
-msgid "Preview Encode Progress"
-msgstr "Предпросмотр хода кодирования"
-
-#: src/ui/ghb.ui:6549
-msgid "Click to toggle full screen mode"
-msgstr "Нажмите, чтобы переключить полноэкранный режим"
-
-#: src/ui/ghb.ui:6564
-msgid "<b>Duration:</b>"
-msgstr "<b>Продолжительность:</b>"
-
-#: src/ui/ghb.ui:6572
-msgid "Set the duration of the live preview in seconds."
-msgstr "Установить продолжительность предварительного просмотра в секундах."
-
-#: src/ui/ghb.ui:6582
-msgid "Source Resolution"
-msgstr "Разрешение источника"
-
-#: src/ui/ghb.ui:6585
-msgid "Reset preview window to the source video's resolution"
-msgstr ""
-"Сбросить окно предварительного просмотра до разрешения исходного видео"
-
-#: src/ui/ghb.ui:6615 src/subtitlehandler.c:1811
-msgid "Edit Subtitles"
-msgstr "Редактировать субтитры"
-
-#: src/ui/ghb.ui:6653
-msgid "Import SRT"
-msgstr "Импорт SRT"
-
-#: src/ui/ghb.ui:6654
-msgid "Enable settings to import an SRT subtitle file"
-msgstr "Включить настройки импорта файла субтитров SRT"
-
-#: src/ui/ghb.ui:6661
-msgid "Import SSA"
-msgstr "Импорт SSA"
-
-#: src/ui/ghb.ui:6662
-msgid "Enable settings to import an SSA subtitle file"
-msgstr "Включить настройки для импорта файла субтитров SSA"
-
-#: src/ui/ghb.ui:6670
-msgid "Embedded Subtitle List"
-msgstr "Список встроенных субтитров"
-
-#: src/ui/ghb.ui:6671
-msgid "Enable settings to select embedded subtitles"
-msgstr "Включить настройки выбранных встроенных субтитров"
-
-#: src/ui/ghb.ui:6686 src/ui/ghb.ui:6927
+#: src/ui/ghb.ui:5544
+msgid "Show audio default selection options"
+msgstr "Показать параметры выбора звука по умолчанию"
+
+#: src/ui/ghb.ui:5559 src/ui/ghb.ui:6152
+msgid "Selection Behavior…"
+msgstr "Выбор поведения…"
+
+#: src/ui/ghb.ui:5568
+msgid "Reload all audio settings from defaults"
+msgstr "Перезагрузить все настройки звука по умолчанию"
+
+#: src/ui/ghb.ui:5598
+msgid "Remove the selected audio track"
+msgstr "Удалить выбранную звуковую дорожку"
+
+#: src/ui/ghb.ui:5613 src/ui/ghb.ui:6206 src/ui/ghb.ui:7236 src/ui/ghb.ui:7512
+msgid "Remove"
+msgstr "Удалить"
+
+#: src/ui/ghb.ui:5622
+msgid "Remove all audio tracks"
+msgstr "Удалить все звуковые дорожки"
+
+#: src/ui/ghb.ui:5637 src/ui/ghb.ui:6230
+msgid "Clear"
+msgstr "Очистить"
+
+#: src/ui/ghb.ui:5675 src/ui/ghb.ui:6268
+msgid "Track"
+msgstr "Дорожка"
+
+#: src/ui/ghb.ui:5701 src/ui/ghb.ui:6340
 msgid "Source Track"
 msgstr "Дорожка источника"
 
-#: src/ui/ghb.ui:6696
-msgid "List of subtitle tracks available from your source."
-msgstr "Список дорожек субтитров доступных в источнике."
+#: src/ui/ghb.ui:5714
+msgid "List of audio tracks available from your source."
+msgstr "Список доступных в источнике звуковых дорожек."
 
-#: src/ui/ghb.ui:6706 src/ui/ghb.ui:6948
+#: src/ui/ghb.ui:5737 src/ui/ghb.ui:6375
 msgid "Track Name:"
 msgstr "Название дорожки:"
 
-#: src/ui/ghb.ui:6718
+#: src/ui/ghb.ui:5746
+msgid ""
+"Set the audio track name.\n"
+"\n"
+"Players may use this in the audio selection list."
+msgstr ""
+"Установить название звуковой дорожки.\n"
+"\n"
+"Проигрыватели могут использовать это списке выбора звука. "
+
+#: src/ui/ghb.ui:5775 src/ui/ghb.ui:7833
+msgid "Encoder"
+msgstr "Кодировщик"
+
+#: src/ui/ghb.ui:5787 src/audiohandler.c:1769
+msgid "Set the audio codec to encode this track with."
+msgstr "Установить аудио кодек для кодирования этой дорожки."
+
+#: src/ui/ghb.ui:5810 src/ui/ghb.ui:7839
+msgid "Bitrate/Quality"
+msgstr "Битрейт/Качество"
+
+#: src/ui/ghb.ui:5823 src/audiohandler.c:1783
+msgid "Bitrate"
+msgstr "Битрейт"
+
+#: src/ui/ghb.ui:5824
+msgid "Enable bitrate setting"
+msgstr "Включить настройку битрейта"
+
+#: src/ui/ghb.ui:5831
+msgid "Enable quality setting"
+msgstr "Включить настройку качества"
+
+#: src/ui/ghb.ui:5842 src/audiohandler.c:1801
+msgid "Set the bitrate to encode this track with."
+msgstr "Установить битрейт для кодирования этой дорожки."
+
+#: src/ui/ghb.ui:5852
+msgid ""
+"<b>Quality:</b> For output codec's that support it, adjust the quality of "
+"the output."
+msgstr ""
+"<b>Качество:</b> Для выходного кодека, который поддерживают это, установить "
+"качество вывода."
+
+#: src/ui/ghb.ui:5869
+msgid "00.0"
+msgstr "00.0"
+
+#: src/ui/ghb.ui:5898
+msgid "Mix"
+msgstr "Смешивание"
+
+#: src/ui/ghb.ui:5910 src/audiohandler.c:1853
+msgid "Set the mixdown of the output audio track."
+msgstr "Установить микширование каналов выходной звуковой дорожки."
+
+#: src/ui/ghb.ui:5936
+msgid "Sample Rate"
+msgstr "Частота дискретизации"
+
+#: src/ui/ghb.ui:5949 src/audiohandler.c:1866
+msgid "Set the sample rate of the output audio track."
+msgstr "Установить частоту дискретизации дорожки вывода звука."
+
+#: src/ui/ghb.ui:5975 src/ui/ghb.ui:7857 src/queuehandler.c:551
+msgid "Gain"
+msgstr "Усиление"
+
+#: src/ui/ghb.ui:5991 src/audiohandler.c:1887
+msgid ""
+"<b>Audio Gain:</b> Adjust the amplification or attenuation of the output "
+"audio track."
+msgstr ""
+"<b>Усиление звука:</b> Регулирует усиление или ослабление звуковой дорожки "
+"вывода."
+
+#. Audio Gain Label
+#: src/ui/ghb.ui:6004 src/audiohandler.c:1898
+msgid "0dB"
+msgstr "0дБ"
+
+#: src/ui/ghb.ui:6033 src/ui/ghb.ui:6053 src/audiohandler.c:1918
+msgid ""
+"<b>Dynamic Range Compression:</b> Adjust the dynamic range of the output "
+"audio track.\n"
+"\n"
+"For source audio that has a wide dynamic range (very loud and very soft "
+"sequences),\n"
+"DRC allows you to 'compress' the range by making loud sounds softer and soft "
+"sounds louder."
+msgstr ""
+"<b>Динамическое сжатие диапазона:</b>\n"
+"Для источника звука, который имеет широкий динамический диапазон. Очень "
+"громкие и очень мягкие последовательности, DRC позволяет сжимать диапазон, "
+"делая громкие разделы мягче и мягкие разделы громче."
+
+#: src/ui/ghb.ui:6037 src/ui/ghb.ui:7863
+msgid "DRC"
+msgstr "DRC"
+
+#. Audio DRC Label
+#: src/ui/ghb.ui:6066 src/audiohandler.c:431 src/audiohandler.c:785
+#: src/audiohandler.c:1196 src/audiohandler.c:1932 src/callbacks.c:6243
+#: src/hb-backend.c:58 src/hb-backend.c:221 src/hb-backend.c:234
+#: src/hb-backend.c:246 src/hb-backend.c:271 src/hb-backend.c:354
+#: src/hb-backend.c:366 src/hb-backend.c:378 src/hb-backend.c:439
+#, c-format
+msgid "Off"
+msgstr "Выкл"
+
+#: src/ui/ghb.ui:6119
+msgid "Add subtitle tracks to the list"
+msgstr "Добавить дорожки субтитров в список"
+
+#: src/ui/ghb.ui:6137
+msgid "Show subtitle default selection options"
+msgstr "Показать параметры выбора субтитров по умолчанию"
+
+#: src/ui/ghb.ui:6161
+msgid "Reload all subtitle settings from defaults"
+msgstr "Перезагрузить все настройки субтитров по умолчанию"
+
+#: src/ui/ghb.ui:6191
+msgid "Remove the selected subtitle track"
+msgstr "Удалить выбранную дорожку субтитров"
+
+#: src/ui/ghb.ui:6215
+msgid "Remove all subtitle tracks"
+msgstr "Удалить все дорожки субтитров"
+
+#: src/ui/ghb.ui:6293
+msgid "Import SRT"
+msgstr "Импорт SRT"
+
+#: src/ui/ghb.ui:6294
+msgid "Enable settings to import an SRT subtitle file"
+msgstr "Включить настройки импорта файла субтитров SRT"
+
+#: src/ui/ghb.ui:6301
+msgid "Import SSA"
+msgstr "Импорт SSA"
+
+#: src/ui/ghb.ui:6302
+msgid "Enable settings to import an SSA subtitle file"
+msgstr "Включить настройки для импорта файла субтитров SSA"
+
+#: src/ui/ghb.ui:6310
+msgid "Embedded Subtitle List"
+msgstr "Список встроенных субтитров"
+
+#: src/ui/ghb.ui:6311
+msgid "Enable settings to select embedded subtitles"
+msgstr "Включить настройки выбранных встроенных субтитров"
+
+#: src/ui/ghb.ui:6352
+msgid "List of subtitle tracks available from your source."
+msgstr "Список дорожек субтитров доступных в источнике."
+
+#: src/ui/ghb.ui:6384
 msgid ""
 "Set the subtitle track name.\n"
 "\n"
@@ -2441,23 +1842,11 @@ msgstr ""
 "\n"
 "Проигрыватели могут использовать это списке выбора субтитров."
 
-#: src/ui/ghb.ui:6740
+#: src/ui/ghb.ui:6414
 msgid "Language"
 msgstr "Язык"
 
-#: src/ui/ghb.ui:6749
-msgid "Character Code"
-msgstr "Кодировка"
-
-#: src/ui/ghb.ui:6758
-msgid "File:"
-msgstr "Файл:"
-
-#: src/ui/ghb.ui:6768
-msgid "Offset (ms)"
-msgstr "Смещение (мс)"
-
-#: src/ui/ghb.ui:6778
+#: src/ui/ghb.ui:6426
 msgid ""
 "Set the language of this subtitle.\n"
 "This value will be used by players in subtitle menus."
@@ -2465,7 +1854,11 @@ msgstr ""
 "Установить язык этих субтитров.\n"
 "Это значение будет использоваться проигрывателями в меню субтитров."
 
-#: src/ui/ghb.ui:6790
+#: src/ui/ghb.ui:6454
+msgid "Character Code"
+msgstr "Кодировка"
+
+#: src/ui/ghb.ui:6466
 msgid ""
 "Set the character code used by the SRT file you are importing.\n"
 "\n"
@@ -2479,28 +1872,35 @@ msgstr ""
 "Мы переводим набор символов в UTF-8.\n"
 "Кодировка источника необходима для того, чтобы выполнить этот перевод."
 
-#: src/ui/ghb.ui:6811
+#: src/ui/ghb.ui:6502
+msgid "File:"
+msgstr "Файл:"
+
+#: src/ui/ghb.ui:6508
 msgid "Select the SRT file to import."
 msgstr "Выберите файл srt для импорта."
 
-#: src/ui/ghb.ui:6813
+#: src/ui/ghb.ui:6510
 msgid "Import File"
 msgstr "Импорт файла"
 
-#: src/ui/ghb.ui:6827
-msgid "Adjust the offset in milliseconds between video and SRT timestamps"
-msgstr ""
-"Установить смещение в миллисекундах между видео и  метками времени SRT"
+#: src/ui/ghb.ui:6535
+msgid "Offset (ms)"
+msgstr "Смещение (мс)"
 
-#: src/ui/ghb.ui:6844 src/subtitlehandler.c:116
+#: src/ui/ghb.ui:6549
+msgid "Adjust the offset in milliseconds between video and SRT timestamps"
+msgstr "Установить смещение в миллисекундах между видео и  метками времени SRT"
+
+#: src/ui/ghb.ui:6575 src/subtitlehandler.c:116
 msgid "Forced Subtitles Only"
 msgstr "Только форсированные субтитры"
 
-#: src/ui/ghb.ui:6858
+#: src/ui/ghb.ui:6589
 msgid "Burn into video"
 msgstr "Записать в видео"
 
-#: src/ui/ghb.ui:6860
+#: src/ui/ghb.ui:6591
 msgid ""
 "Render the subtitle over the video.\n"
 "The subtitle will be part of the video and can not be disabled."
@@ -2508,108 +1908,926 @@ msgstr ""
 "Отображение субтитров на видео.\n"
 "Субтитры будут на части видео и не могут быть отключены."
 
-#: src/ui/ghb.ui:6868
+#: src/ui/ghb.ui:6599
 msgid "Set Default Track"
 msgstr "Установить дорожку по умолчанию"
 
-#: src/ui/ghb.ui:6887 src/audiohandler.c:1508
-msgid "Edit Audio Track"
-msgstr "Изменить звуковую дорожку"
+#: src/ui/ghb.ui:6665 src/callbacks.c:2850 src/queuehandler.c:216
+msgid "Chapter Markers"
+msgstr "Маркеры глав"
 
-#: src/ui/ghb.ui:6938
-msgid "List of audio tracks available from your source."
-msgstr "Список доступных в источнике звуковых дорожек."
+#: src/ui/ghb.ui:6667
+msgid "Add chapter markers to output file."
+msgstr "Добавить маркеры глав в выходной файл."
 
-#: src/ui/ghb.ui:6960
+#: src/ui/ghb.ui:6686
+msgid "Import Chapters"
+msgstr "Импорт глав"
+
+#: src/ui/ghb.ui:6688
+msgid "Import chapter list from an XML file"
+msgstr "Импортировать список глав из файла XML"
+
+#: src/ui/ghb.ui:6696
+msgid "Export Chapters"
+msgstr "Экспорт главы"
+
+#: src/ui/ghb.ui:6698
+msgid "Export chapter list as an XML file"
+msgstr "Экспортировать список глав в виде файла XML"
+
+#: src/ui/ghb.ui:6717
+msgid "Index"
+msgstr "Индекс"
+
+#: src/ui/ghb.ui:6731
+msgid "Duration"
+msgstr "Продолжительность"
+
+#: src/ui/ghb.ui:6737
+msgid "Title"
+msgstr "Название"
+
+#: src/ui/ghb.ui:6842
+msgid "Actors:"
+msgstr "Актеры:"
+
+#: src/ui/ghb.ui:6876
+msgid "Director:"
+msgstr "Режиссёр:"
+
+#: src/ui/ghb.ui:6910
+msgid "Release Date:"
+msgstr "Дата выпуска:"
+
+#: src/ui/ghb.ui:6944
+msgid "Comment:"
+msgstr "Комментарий:"
+
+#: src/ui/ghb.ui:6978
+msgid "Genre:"
+msgstr "Жанр:"
+
+#: src/ui/ghb.ui:7012 src/ui/ghb.ui:8737 src/ui/ghb.ui:8889
+msgid "Description:"
+msgstr "Описание:"
+
+#: src/ui/ghb.ui:7046
+msgid "Plot:"
+msgstr "Сюжет:"
+
+#: src/ui/ghb.ui:7118
+msgid "Subtitle Selection Behavior"
+msgstr "Выбор поведения субтитров"
+
+#: src/ui/ghb.ui:7144 src/ui/ghb.ui:7426
+msgid "Track Selection Behavior:"
+msgstr "Выбор поведения дорожки:"
+
+#: src/ui/ghb.ui:7155
+msgid "Choose which subtitle tracks of the source media are used."
+msgstr "Выберите, какие дорожки субтитров исходного носителя используются."
+
+#: src/ui/ghb.ui:7205
 msgid ""
-"Set the audio track name.\n"
+"Create a list of languages you would like to select subtitles for.\n"
+"  Tracks matching these languages will be selected using the chosen "
+"Selection Behavior.\n"
 "\n"
-"Players may use this in the audio selection list."
+"  The first language in this list is your \"preferred\" language and will be "
+"used\n"
+"  for determining subtitle selection settings when there is foreign audio."
 msgstr ""
-"Установить название звуковой дорожки.\n"
+"Создайте список языков, для которых вы хотели бы выбрать субтитры.\n"
+"Дорожки, соответствующие этим языкам, будут выбраны с помощью «Выбор "
+"поведения».\n"
 "\n"
-"Проигрыватели могут использовать это списке выбора звука. "
+"Первый язык в этом списке «Предпочтительных» языков и будет использоваться\n"
+"для определения настроек выбора субтитров при наличии иностранного звука."
 
-#: src/ui/ghb.ui:7004
-msgid "Mix"
-msgstr "Смешивание"
+#: src/ui/ghb.ui:7249 src/ui/ghb.ui:7525
+msgid "Available Languages"
+msgstr "Доступные языки"
 
-#: src/ui/ghb.ui:7013
-msgid "Sample Rate"
+#: src/ui/ghb.ui:7258 src/ui/ghb.ui:7534
+msgid "Selected Languages"
+msgstr "Выбранные языки"
+
+#: src/ui/ghb.ui:7268
+msgid "Preferred Language: None"
+msgstr "Предпочитаемый язык: нет"
+
+#: src/ui/ghb.ui:7285
+msgid "Add Foreign Audio Scan Pass"
+msgstr "Добавить в проход сканирование иностранного языка"
+
+#: src/ui/ghb.ui:7287
+msgid ""
+"Add \"Foreign Audio Scan\" when the default audio track is your preferred "
+"language.\n"
+"  This search pass finds short sequences of foreign audio and provides "
+"subtitles for them.\n"
+"\n"
+"  This option requires a language to be set in the Selected Languages list."
+msgstr ""
+"Добавить «Сканирование иностранного звука», если звуковая дорожка по "
+"умолчанию является вашим предпочтительным языком.\n"
+" Этот поисковый запрос позволяет находить короткие фрагменты иностранной "
+"аудиозаписи и добавлять к ним субтитры.\n"
+"\n"
+" Для этого параметра требуется указать язык в списке выбранных языков."
+
+#: src/ui/ghb.ui:7298
+msgid "Add subtitle track if default audio is foreign"
+msgstr "Добавить дорожку субтитров, если по умолчанию будет иностранный звук"
+
+#: src/ui/ghb.ui:7300
+msgid ""
+"When the default audio track is not your preferred language, add a subtitle "
+"track.\n"
+"\n"
+"  This option requires a language to be set in the Selected Languages list."
+msgstr ""
+"Когда для звуковой дорожки по умолчанию нет нужного языка, добавить дорожку "
+"субтитров.\n"
+"\n"
+" Эта опция требует установки  языка в списке выбранных языков."
+
+#: src/ui/ghb.ui:7310
+msgid "Add Closed Captions when available"
+msgstr "Добавлять скрытые субтитры, когда возможно"
+
+#: src/ui/ghb.ui:7312
+msgid ""
+"Closed captions are text subtitles that can be added to any container as a "
+"soft subtitle track"
+msgstr ""
+"Текстовые субтитры, которые могут быть добавлены в любой контейнер, как "
+"дорожка мягких субтитров"
+
+#: src/ui/ghb.ui:7319 src/ui/ghb.ui:7784
+msgid "Passthru track names"
+msgstr "Названия транзитных дорожек"
+
+#: src/ui/ghb.ui:7321
+msgid "Preserve the source track names"
+msgstr "Сохранять названия исходных дорожек"
+
+#: src/ui/ghb.ui:7332
+msgid "Burn-In Behavior*:"
+msgstr "Поведение вшитых субтитров*:"
+
+#: src/ui/ghb.ui:7339
+msgid ""
+"Set the behavior of subtitle \"Burn-In\".\n"
+"\n"
+"  Burned-In subtitles are part of the video and can not be disabled during "
+"playback.\n"
+"  Only one subtitle track can be burned! Since conflicts can occur, the "
+"first chosen wins."
+msgstr ""
+"Установить поведение «Вшитых» субтитров.\n"
+"\n"
+" Вшитые субтитры являются частью видео и не могут быть отключены во время "
+"воспроизведения.\n"
+" Может быть записана только одна дорожка субтитров! Могут возникать "
+"конфликты. Победит первый выбранный."
+
+#: src/ui/ghb.ui:7354
+msgid "Burn-In for deficient players*:"
+msgstr "Вшитые субтитры для слабых проигрывателей*:"
+
+#: src/ui/ghb.ui:7360
+msgid "DVD Subtitles"
+msgstr "Субтитры DVD"
+
+#: src/ui/ghb.ui:7362
+msgid ""
+"Burn the first selected DVD subtitle track. All other DVD subtitle tracks "
+"will be discarded.\n"
+"  Use this option if your player software or device does not support DVD "
+"subtitles.\n"
+"\n"
+"  Only one subtitle track can be burned! Since conflicts can occur, the "
+"first chosen wins."
+msgstr ""
+"Записать первую выбранную дорожку субтитров DVD. Все остальные дорожки "
+"субтитров DVD будут отброшены.\n"
+" Используйте эту опцию, если ваш проигрыватель или устройство не "
+"поддерживает субтитры DVD.\n"
+"\n"
+" Может быть записана только одна дорожка субтитров! Могут возникать "
+"конфликты. Победит первый выбранный."
+
+#: src/ui/ghb.ui:7372
+msgid "Blu-ray Subtitles"
+msgstr "Субтитры Blu-ray"
+
+#: src/ui/ghb.ui:7374
+msgid ""
+"Burn the first selected Blu-ray subtitle track. All other Blu-ray subtitle "
+"tracks will be discarded.\n"
+"  Use this option if your player software or device does not support Blu-ray "
+"subtitles.\n"
+"\n"
+"  Only one subtitle track can be burned! Since conflicts can occur, the "
+"first chosen wins."
+msgstr ""
+"Записать первую выбранную дорожку субтитров Blu-ray. Все остальные дорожки "
+"субтитров Blu-ray будут отброшены.\n"
+" Используйте эту опцию, если ваш проигрыватель или устройство не "
+"поддерживает субтитры Blu-ray.\n"
+"\n"
+" Может быть записана только одна дорожка субтитров! Могут возникать "
+"конфликты. Победит первый выбранный."
+
+#: src/ui/ghb.ui:7387
+msgid ""
+"<small>* Only one of the above subtitle burn options will be applied, "
+"starting with the top.</small>"
+msgstr ""
+"<small>* Будет применяться только один из указанных выше вариантов "
+"субтитров, начиная с верхнего.</small>"
+
+#: src/ui/ghb.ui:7388
+msgid ""
+"Only one subtitle track can be burned! Since conflicts can occur, the first "
+"chosen wins."
+msgstr ""
+"Может быть записана только одна дорожка субтитров! Могут возникать "
+"конфликты. Победит первый выбранный."
+
+#: src/ui/ghb.ui:7396
+msgid "Audio Selection Behavior"
+msgstr "Выбор поведения звука"
+
+#: src/ui/ghb.ui:7437
+msgid "Choose which audio tracks of the source media are used."
+msgstr "Выберите, какие звуковые дорожки исходного носителя используются."
+
+#: src/ui/ghb.ui:7485
+msgid ""
+"Create a list of languages you would like to select audio for.\n"
+"Tracks matching these languages will be selected using the chosen Selection "
+"Behavior."
+msgstr ""
+"Создать список языков, которые вы хотите выбрать для аудио.\n"
+"Дорожки, соответствующие этим языкам, будут выбраны с помощью «Выбор "
+"поведения»."
+
+#: src/ui/ghb.ui:7558
+msgid "Auto Passthru:"
+msgstr "Автопроходные без перекодирования:"
+
+#: src/ui/ghb.ui:7567
+msgid "MP2"
+msgstr "MP2"
+
+#: src/ui/ghb.ui:7569
+msgid ""
+"Enable this if your playback device supports MP2.\n"
+"This permits MP2 passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"Включите это, если ваше устройство воспроизведения поддерживает MP2.\n"
+"Это позволяет при необходимости вызвать MP2, если включен автоматический "
+"выбор."
+
+#: src/ui/ghb.ui:7582
+msgid "MP3"
+msgstr "MP3"
+
+#: src/ui/ghb.ui:7584
+msgid ""
+"Enable this if your playback device supports MP3.\n"
+"This permits MP3 passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"Включите это, если ваше устройство воспроизведения поддерживает MP3.\n"
+"Это позволяет при необходимости вызвать MP3, если включен автоматический "
+"выбор."
+
+#: src/ui/ghb.ui:7597
+msgid "AC-3"
+msgstr "AC-3"
+
+#: src/ui/ghb.ui:7599
+msgid ""
+"Enable this if your playback device supports AC-3.\n"
+"This permits AC-3 passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"Включите это, если ваше устройство воспроизведения поддерживает AC-3.\n"
+"Это позволяет при необходимости вызвать AC-3, если включен автоматический "
+"выбор."
+
+#: src/ui/ghb.ui:7612
+msgid "EAC-3"
+msgstr "EAC-3"
+
+#: src/ui/ghb.ui:7614
+msgid ""
+"Enable this if your playback device supports EAC-3.\n"
+"This permits EAC-3 passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"Включите это, если ваше устройство воспроизведения поддерживает EAC-3.\n"
+"Это позволяет при необходимости вызвать EAC-3, если включен автоматический "
+"выбор."
+
+#: src/ui/ghb.ui:7627
+msgid "DTS"
+msgstr "DTS"
+
+#: src/ui/ghb.ui:7629
+msgid ""
+"Enable this if your playback device supports DTS.\n"
+"This permits DTS passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"Включите это, если ваше устройство воспроизведения поддерживает DTS.\n"
+"Это позволяет при необходимости вызвать DTS, если включен автоматический "
+"выбор."
+
+#: src/ui/ghb.ui:7642
+msgid "DTS-HD"
+msgstr "DTS-HD"
+
+#: src/ui/ghb.ui:7644
+msgid ""
+"Enable this if your playback device supports DTS-HD.\n"
+"This permits DTS-HD passthru to be selected when automatic passthru "
+"selection is enabled."
+msgstr ""
+"Включите это, если ваше устройство воспроизведения поддерживает DTS-HD.\n"
+"Это позволяет при необходимости вызвать DTS-HD, если включен автоматический "
+"выбор."
+
+#: src/ui/ghb.ui:7657
+msgid "TrueHD"
+msgstr "TrueHD"
+
+#: src/ui/ghb.ui:7659
+msgid ""
+"Enable this if your playback device supports TrueHD.\n"
+"This permits TrueHD passthru to be selected when automatic passthru "
+"selection is enabled."
+msgstr ""
+"Включите это, если ваше устройство воспроизведения поддерживает TrueHD.\n"
+"Это позволяет при необходимости вызвать TrueHD, если включен автоматический "
+"выбор."
+
+#: src/ui/ghb.ui:7672
+msgid "ALAC"
+msgstr "ALAC"
+
+#: src/ui/ghb.ui:7674
+msgid ""
+"Enable this if your playback device supports ALAC.\n"
+"This permits ALAC passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"Включите это, если ваше устройство воспроизведения поддерживает ALAC.\n"
+"Это позволяет при необходимости вызвать ALAC, если включен автоматический "
+"выбор."
+
+#: src/ui/ghb.ui:7687
+msgid "FLAC"
+msgstr "FLAC"
+
+#: src/ui/ghb.ui:7689
+msgid ""
+"Enable this if your playback device supports FLAC.\n"
+"This permits FLAC passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"Включите это, если ваше устройство воспроизведения поддерживает FLAC.\n"
+"Это позволяет при необходимости вызвать FLAC, если включен автоматический "
+"выбор."
+
+#: src/ui/ghb.ui:7702
+msgid "AAC"
+msgstr "AAC"
+
+#: src/ui/ghb.ui:7704
+msgid ""
+"Enable this if your playback device supports AAC.\n"
+"This permits AAC passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"Включите это, если ваше устройство воспроизведения поддерживает AAC.\n"
+"Это позволяет при необходимости вызвать AAC, если включен автоматический "
+"выбор."
+
+#: src/ui/ghb.ui:7717
+msgid "Vorbis"
+msgstr "Vorbis"
+
+#: src/ui/ghb.ui:7719
+msgid ""
+"Enable this if your playback device supports Vorbis.\n"
+"This permits Vorbis passthru to be selected when automatic passthru "
+"selection is enabled."
+msgstr ""
+"Включите это, если ваше устройство воспроизведения поддерживает Vorbis.\n"
+"Это позволяет при необходимости вызвать  Vorbis, если включен автоматический "
+"выбор."
+
+#: src/ui/ghb.ui:7732
+msgid "Opus"
+msgstr "Opus"
+
+#: src/ui/ghb.ui:7734
+msgid ""
+"Enable this if your playback device supports Opus.\n"
+"This permits Opus passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"Включите это, если ваше устройство воспроизведения поддерживает Opus.\n"
+"Это позволяет при необходимости вызвать  Opus, если включен автоматический "
+"выбор."
+
+#: src/ui/ghb.ui:7747
+msgid "PCM"
+msgstr ""
+
+#: src/ui/ghb.ui:7749
+msgid ""
+"Enable this if your playback device supports PCM.\n"
+"This permits PCM passthru to be selected when automatic passthru selection "
+"is enabled."
+msgstr ""
+"Включите, если устройство воспроизведения поддерживает PCM.\n"
+"Тогда при автоматическом выборе сквозного вывода можно будет выбрать PCM."
+
+#: src/ui/ghb.ui:7770
+msgid "Passthru Fallback:"
+msgstr "Резервный без перекодирования:"
+
+#: src/ui/ghb.ui:7776
+msgid ""
+"Set the audio codec to encode with when a suitable track can not be found "
+"for audio passthru."
+msgstr ""
+"Установить кодировщика аудио для кодирования с тем, что бы использовать "
+"когда подходящий декодер не найден."
+
+#: src/ui/ghb.ui:7786
+msgid "Preserve the source track names."
+msgstr "Сохранять названия исходных дорожек."
+
+#: src/ui/ghb.ui:7800
+msgid "Autonaming:"
+msgstr "Автоматическое присвоение имени:"
+
+#: src/ui/ghb.ui:7806
+msgid "Set the automatic naming behaviour."
+msgstr "Установить режим автоматического присвоения имен."
+
+#: src/ui/ghb.ui:7822
+msgid "Audio encoder settings for each selected track:"
+msgstr "Настройки аудиокодера для каждой выбранной дорожки:"
+
+#: src/ui/ghb.ui:7823
+msgid "Each selected source track will be encoded with all selected encoders"
+msgstr ""
+"Каждая дорожка выбранного источника будет закодирована со всеми выбранными "
+"кодировщиками."
+
+#: src/ui/ghb.ui:7845
+msgid "Mixdown"
+msgstr "Микширование"
+
+#: src/ui/ghb.ui:7851
+msgid "Samplerate"
 msgstr "Частота дискретизации"
 
-#: src/ui/ghb.ui:7035 src/ui/ghb.ui:7183 src/audiohandler.c:1922
+#: src/ui/ghb.ui:7891
+msgid "Add Track"
+msgstr "Добавить дорожку"
+
+#: src/ui/ghb.ui:7892
 msgid ""
-"<b>Dynamic Range Compression:</b> Adjust the dynamic range of the output audio track.\n"
+"Add an audio encoder.\n"
+"Each selected source track will be encoded with all selected encoders."
+msgstr ""
+"Добавить аудио кодировщик.\n"
+"Каждая дорожка выбранного источника будет закодирована со всеми выбранными "
+"кодировщиками."
+
+#: src/ui/ghb.ui:7899
+msgid "Use only first encoder for secondary audio"
+msgstr "Использовать только первый кодировщик для вторичного аудиосигнала"
+
+#: src/ui/ghb.ui:7901
+msgid ""
+"Only the primary audio track will be encoded with the full encoder list.\n"
+"  All other secondary audio output tracks will be encoded with first encoder "
+"only."
+msgstr ""
+"Только основная звуковая дорожка будет закодирован полным списком "
+"кодировщиков.\n"
+"Все другие, вторичные звуковые дорожки, будут закодированы только первым "
+"кодировщиком."
+
+#: src/ui/ghb.ui:7914
+msgid "Add Multiple Titles"
+msgstr "Добавить несколько заголовков"
+
+#: src/ui/ghb.ui:7920 src/ui/ghb.ui:8680 src/ui/ghb.ui:8770 src/ui/ghb.ui:9110
+#: src/ui/ghb.ui:9160 src/hb-backend.c:4690 src/hb-backend.c:4740
+#: src/hb-backend.c:4757 src/hb-backend.c:4774 src/hb-backend.c:4831
+#: src/hb-backend.c:4884 src/presets.c:2210 src/presets.c:2592
+#: src/presets.c:2817 src/title-add.c:125 src/title-add.c:135
+msgid "Cancel"
+msgstr "Отмена"
+
+#: src/ui/ghb.ui:7944
+msgid "Select All"
+msgstr "Выбрать все"
+
+#: src/ui/ghb.ui:7946
+msgid "Mark all titles for adding to the queue"
+msgstr "Отметить все названия для добавления в очередь"
+
+#: src/ui/ghb.ui:7955
+msgid "Clear All"
+msgstr "Очистить все"
+
+#: src/ui/ghb.ui:7957
+msgid "Unmark all titles"
+msgstr "Снять все названия"
+
+#: src/ui/ghb.ui:7966
+msgid "Invert Selection"
+msgstr "Обратить выделение"
+
+#: src/ui/ghb.ui:7999 src/title-add.c:358
+msgid "Destination files OK.  No duplicates detected."
+msgstr "С файлами назначения все хорошо. Дубликаты не обнаружены."
+
+#: src/ui/ghb.ui:8011
+msgid "Preferences"
+msgstr "Параметры"
+
+#: src/ui/ghb.ui:8056 src/presets.c:622
+msgid "General"
+msgstr "Общие"
+
+#: src/ui/ghb.ui:8063
+msgid "Use automatic naming (uses modified source name)"
+msgstr ""
+"Использовать автоматический идентификатор (использует измененное исходное "
+"имя)"
+
+#: src/ui/ghb.ui:8065
+msgid "Create destination filename from source filename or volume label"
+msgstr "Создать имя файла назначения из имени исходного файла или метки тома"
+
+#: src/ui/ghb.ui:8080
+msgid "Auto-Name Template"
+msgstr "Шаблон автонаименования"
+
+#: src/ui/ghb.ui:8088
+msgid ""
+"Available Options: {source-path} {source} {title} {preset} {chapters} {date} "
+"{time} {creation-date} {creation-time} {modification-date} {modification-"
+"time} {codec} {bit-depth} {quality} {bitrate} {width} {height}"
+msgstr ""
+"Доступные параметры: {source-path} {source} {title} {preset} {chapters} "
+"{date} {time} {creation-date} {creation-time} {modification-date} "
+"{modification-time} {codec} {bit-depth} {quality} {bitrate} {width} {height}"
+
+#: src/ui/ghb.ui:8102
+msgid "Use iPod/iTunes friendly (.m4v) file extension for MP4"
+msgstr "Использовать дружественное iPod/iTunes расширение файла (.m4v) для MP4"
+
+#: src/ui/ghb.ui:8113
+msgid "Number of previews"
+msgstr "Количество миниатюр"
+
+#: src/ui/ghb.ui:8136
+msgid "Minimum DVD/Blu-ray title duration (seconds)"
+msgstr "Минимальная продолжительность заголовка DVD/Blu-ray (в секундах)"
+
+#: src/ui/ghb.ui:8159
+msgid "Maximum DVD/Blu-ray title duration (seconds)"
+msgstr "Максимальная продолжительность заголовка DVD/Blu-ray (в секундах)"
+
+#: src/ui/ghb.ui:8179
+msgid "Keep duplicate titles"
+msgstr "Сохранять повторяющиеся заголовки"
+
+#: src/ui/ghb.ui:8185
+msgid "Use the same settings for all titles in a batch"
+msgstr "Использовать те же настройки для всех заголовков в партии"
+
+#: src/ui/ghb.ui:8187
+msgid ""
+"When checked, every title will use the same settings when adding a\n"
+"batch of titles to the queue.\n"
 "\n"
-"For source audio that has a wide dynamic range (very loud and very soft sequences),\n"
-"DRC allows you to 'compress' the range by making loud sounds softer and soft sounds louder."
+"Uncheck this if you want to allow changing each title's settings "
+"independently."
 msgstr ""
-"<b>Динамическое сжатие диапазона:</b>\n"
-"Для источника звука, который имеет широкий динамический диапазон. Очень громкие и очень мягкие последовательности, DRC позволяет сжимать диапазон, делая громкие разделы мягче и мягкие разделы громче."
+"Если флажок установлен, каждый заголовок будет использовать те же настройки\n"
+"при добавлении в очередь партии.\n"
+"\n"
+"Снимите этот флажок, если вы хотите разрешить изменение настроек каждого "
+"заголовка независимо."
 
-#: src/ui/ghb.ui:7051 src/audiohandler.c:1773
-msgid "Set the audio codec to encode this track with."
-msgstr "Установить аудио кодек для кодирования этой дорожки."
+#: src/ui/ghb.ui:8197
+msgid "Show preview image in Summary tab"
+msgstr "Показывать изображение предварительного просмотра на вкладке «Сводка»"
 
-#: src/ui/ghb.ui:7066 src/audiohandler.c:1787
-msgid "Bitrate"
-msgstr "Битрейт"
-
-#: src/ui/ghb.ui:7067
-msgid "Enable bitrate setting"
-msgstr "Включить настройку битрейта"
-
-#: src/ui/ghb.ui:7074
-msgid "Enable quality setting"
-msgstr "Включить настройку качества"
-
-#: src/ui/ghb.ui:7085 src/audiohandler.c:1805
-msgid "Set the bitrate to encode this track with."
-msgstr "Установить битрейт для кодирования этой дорожки."
-
-#: src/ui/ghb.ui:7095
+#: src/ui/ghb.ui:8200
 msgid ""
-"<b>Quality:</b> For output codec's that support it, adjust the quality of "
-"the output."
+"Uncheck this if you want to hide the video preview image on the Summary tab "
+"for privacy reasons."
 msgstr ""
-"<b>Качество:</b> Для выходного кодека, который поддерживают это, установить "
-"качество вывода."
+"Снимите этот флажок, если хотите скрыть изображение предварительного "
+"просмотра видео на вкладке «Сводка» из соображений конфиденциальности."
 
-#: src/ui/ghb.ui:7112
-msgid "00.0"
-msgstr "00.0"
+#: src/ui/ghb.ui:8209
+msgid "Excluded File Extensions:"
+msgstr "Исключенные расширения файлов:"
 
-#: src/ui/ghb.ui:7128 src/audiohandler.c:1857
-msgid "Set the mixdown of the output audio track."
-msgstr "Установить микширование каналов выходной звуковой дорожки."
-
-#: src/ui/ghb.ui:7139 src/audiohandler.c:1870
-msgid "Set the sample rate of the output audio track."
-msgstr "Установить частоту дискретизации дорожки вывода звука."
-
-#: src/ui/ghb.ui:7153 src/audiohandler.c:1891
+#: src/ui/ghb.ui:8218
 msgid ""
-"<b>Audio Gain:</b> Adjust the amplification or attenuation of the output "
-"audio track."
+"The following file extensions will be ignored when scanning a folder. The "
+"list is case insensitive."
 msgstr ""
-"<b>Усиление звука:</b> Регулирует усиление или ослабление звуковой дорожки "
-"вывода."
+"Следующие расширения файлов будут игнорироваться при сканировании папки. "
+"Список нечувствителен к регистру."
 
-#. Audio Gain Label
-#: src/ui/ghb.ui:7166 src/audiohandler.c:1902
-msgid "0dB"
-msgstr "0дБ"
+#: src/ui/ghb.ui:8228
+msgctxt "Queue tab in Preferences window"
+msgid "Queue"
+msgstr "Очередь"
 
-#. Audio DRC Label
-#: src/ui/ghb.ui:7196 src/audiohandler.c:427 src/audiohandler.c:779
-#: src/audiohandler.c:1190 src/audiohandler.c:1936 src/callbacks.c:5687
-#: src/hb-backend.c:192 src/hb-backend.c:205 src/hb-backend.c:217
-#: src/hb-backend.c:242 src/hb-backend.c:325 src/hb-backend.c:337
-#: src/hb-backend.c:349 src/hb-backend.c:410
-#, c-format
-msgid "Off"
-msgstr "Выкл"
+#: src/ui/ghb.ui:8241
+msgid "Pause queue if disk space is lower than:"
+msgstr "Приостановить очередь, если на диске осталось меньше места, чем:"
+
+#: src/ui/ghb.ui:8257
+msgid "Disk Free Space Limit"
+msgstr "Ограничение на свободное дисковое пространство"
+
+#: src/ui/ghb.ui:8265 src/queuehandler.c:799 src/queuehandler.c:1289
+msgid "GB"
+msgstr "ГБ"
+
+#: src/ui/ghb.ui:8275
+msgid "Clear completed jobs after an encode completes"
+msgstr "Очистить завершенные задания после завершения кодирования"
+
+#: src/ui/ghb.ui:8277
+msgid ""
+"By default, completed jobs remain in the queue and are marked as complete.\n"
+"  Check this if you want the queue to clean itself up by deleting completed "
+"jobs."
+msgstr ""
+"По умолчанию, выполненные задания остаются в очереди и помечаются как "
+"завершенные.\n"
+"Отметьте это, если хотите очищать очередь до окончания выполнения задания."
+
+#: src/ui/ghb.ui:8285
+msgid "Power Saving"
+msgstr "Энергосбережение"
+
+#: src/ui/ghb.ui:8299
+msgid "Pause encoding when in Power Saver mode"
+msgstr "Приостанавливать кодирование в режиме энергосбережения"
+
+#: src/ui/ghb.ui:8303
+msgid ""
+"If checked, encoding will be paused when the device\n"
+"enters Power Saver mode. Encoding will resume when\n"
+"Power Saver mode is disabled."
+msgstr ""
+"Если этот флажок установлен, кодирование будет приостановлено, когда "
+"устройство перейдет\n"
+"в режим энергосбережения. Кодирование возобновится после отключения\n"
+"режима энергосбережения."
+
+#: src/ui/ghb.ui:8311
+msgid "Pause encoding when on battery power"
+msgstr "Приостанавливать кодирование при питании от батареи"
+
+#: src/ui/ghb.ui:8315
+msgid ""
+"If checked, encoding will be paused when charger is\n"
+"unplugged. Encoding will resume when reconnected to\n"
+"a mains power source."
+msgstr ""
+"Если этот флажок установлен, кодирование будет приостановлено при "
+"отключении\n"
+"зарядного устройства. Кодирование возобновится при повторном подключении\n"
+"к источнику питания."
+
+#: src/ui/ghb.ui:8323
+msgid "Pause encoding when battery is low"
+msgstr "Приостанавливать кодирование при низком заряде батареи"
+
+#: src/ui/ghb.ui:8327
+msgid ""
+"If checked, encoding will be paused when the battery\n"
+"level is low. Encoding will resume when the\n"
+"battery is charged."
+msgstr ""
+"Если этот флажок установлен, кодирование будет приостановлено при низком\n"
+"ровне заряда батареи. Кодирование возобновится, когда\n"
+"аккумулятор будет заряжен."
+
+#: src/ui/ghb.ui:8339
+msgid "When Done"
+msgstr "По завершении"
+
+#: src/ui/ghb.ui:8351
+msgid "Default action when queue is completed:"
+msgstr "Действие по умолчанию при заполнении очереди:"
+
+#: src/ui/ghb.ui:8364
+msgid "Show notification when queue is completed"
+msgstr "Показывать уведомление о заполнении очереди"
+
+#: src/ui/ghb.ui:8372
+msgid "Show notification when each item is completed"
+msgstr "Показывать уведомление о завершении каждого пункта"
+
+#: src/ui/ghb.ui:8383
+msgid "Send file to:"
+msgstr "Отправить файл по адресу:"
+
+#: src/ui/ghb.ui:8406
+msgid "Advanced"
+msgstr "Дополнительно"
+
+#: src/ui/ghb.ui:8420
+msgid "Select the language to use for the HandBrake user interface."
+msgstr "Выберите язык пользовательского интерфейса HandBrake."
+
+#: src/ui/ghb.ui:8423
+msgid "Display Language:"
+msgstr "Язык отображения:"
+
+#: src/ui/ghb.ui:8443
+msgid "Set a custom directory for Handbrake temporary files"
+msgstr "Установить собственный каталог для временных файлов"
+
+#: src/ui/ghb.ui:8445 src/ui/ghb.ui:8461
+msgid ""
+"Temporary files that HandBrake creates will be placed under this directory.\n"
+"\n"
+"  Changing this setting will require restarting HandBrake.\n"
+"\n"
+"  This setting overrides the TEMP environment variable that is normally used "
+"to define this directory.\n"
+"\n"
+"  Flatpak users may need to set this for certain workflows to work properly. "
+"The default size of the TEMP directory in a flatpak sandbox is 1/2 physical "
+"memory size and may be too small for things like the 2-pass stats file."
+msgstr ""
+"Временные файлы, создаваемые HandBrake, будут размещаться в этом каталоге.\n"
+"\n"
+"  Изменение этого параметра потребует перезапуска HandBrake.\n"
+"\n"
+"  Этот параметр переопределяет переменную среды TEMP, которая обычно   "
+"используется для определения этого каталога.\n"
+"\n"
+"  Пользователям Flatpak может потребоваться настроить это для правильной "
+"работы   определенных рабочих процессов. Размер каталога TEMP по умолчанию в "
+"песочнице   Flatpak равен 1/2 размера физической памяти и может быть слишком "
+"мал для таких   вещей, как файл статистики за 2 прохода."
+
+#: src/ui/ghb.ui:8470
+msgid "Temp Directory"
+msgstr "Временный каталог"
+
+#: src/ui/ghb.ui:8494
+msgid "Constant Quality fractional granularity"
+msgstr "Незначительная зернистость при постоянном качестве"
+
+#: src/ui/ghb.ui:8506
+msgid "Use dvdnav (instead of libdvdread)"
+msgstr "Использовать dvdnav (вместо libdvdread)"
+
+#: src/ui/ghb.ui:8524
+msgid "Put individual encode logs in same location as movie"
+msgstr ""
+"Помещать индивидуальные логи кодирования в то же расположение, что и фильм"
+
+#: src/ui/ghb.ui:8544
+msgid "Activity Log Verbosity Level"
+msgstr "Подробный журнал уровня деятельности"
+
+#: src/ui/ghb.ui:8563
+msgid "Activity Log Longevity"
+msgstr "Долговечный журнала операций"
+
+#: src/ui/ghb.ui:8576
+msgid "Scale down High Definition previews"
+msgstr "Уменьшать высокую четкость просмотра"
+
+#: src/ui/ghb.ui:8588
+msgid "Automatically Scan DVD when loaded"
+msgstr "Автоматически сканировать DVD при загрузке"
+
+#: src/ui/ghb.ui:8590
+msgid "Scans the DVD whenever a new disc is loaded"
+msgstr "Сканировать DVD после загрузки нового диска"
+
+#: src/ui/ghb.ui:8617
+msgid "Activity Window Font Size"
+msgstr "Размер шрифта окна активности"
+
+#: src/ui/ghb.ui:8635
+msgid "Allow Tweaks"
+msgstr "Разрешить тонкие настройки"
+
+#: src/ui/ghb.ui:8648
+msgid "Allow HandBrake For Dummies"
+msgstr "Сделать HandBrake для чайников"
+
+#: src/ui/ghb.ui:8672
+msgid "Rename Preset"
+msgstr "Переименовать предустановку"
+
+#: src/ui/ghb.ui:8716 src/ui/ghb.ui:8850
+msgid "Preset Name:"
+msgstr "Название предустановки:"
+
+#: src/ui/ghb.ui:8762
+msgid "New Preset"
+msgstr "Новая предустановка"
+
+#: src/ui/ghb.ui:8805
+msgid "Category:"
+msgstr "Категория:"
+
+#: src/ui/ghb.ui:8815
+msgid "Set the category that this preset will be shown under."
+msgstr "Установить категорию, в которой будет отображаться эта предустановка."
+
+#: src/ui/ghb.ui:8826
+msgid "Category Name:"
+msgstr "Название категории:"
+
+#: src/ui/ghb.ui:8875
+msgid "Default Preset"
+msgstr "Предустановка по умолчанию"
+
+#: src/ui/ghb.ui:8877
+msgid "Make this the default Preset when HandBrake starts"
+msgstr "Сделать эту предустановку по умолчанию при запуске HandBrake"
+
+#: src/ui/ghb.ui:8916
+msgid "HandBrake Preview"
+msgstr "Предпросмотр"
+
+#: src/ui/ghb.ui:8986
+msgid "Select preview frames."
+msgstr "Выбор кадра просмотра."
+
+#: src/ui/ghb.ui:9001 src/preview.c:170
+msgid ""
+"Encode and play a short sequence of video starting from the current preview "
+"position."
+msgstr ""
+"Кодировать и воспроизводить короткие последовательности видео, начиная с "
+"текущего положения просмотра."
+
+#: src/ui/ghb.ui:9014
+msgid "Preview Video Position"
+msgstr "Предварительный просмотр позиции видео"
+
+#: src/ui/ghb.ui:9027
+msgid "Preview Encode Progress"
+msgstr "Предпросмотр хода кодирования"
+
+#: src/ui/ghb.ui:9036
+msgid "Click to toggle full screen mode"
+msgstr "Нажмите, чтобы переключить полноэкранный режим"
+
+#: src/ui/ghb.ui:9059
+msgid "Set the duration of the live preview in seconds."
+msgstr "Установить продолжительность предварительного просмотра в секундах."
+
+#: src/ui/ghb.ui:9069
+msgid "Source Resolution"
+msgstr "Разрешение источника"
+
+#: src/ui/ghb.ui:9072
+msgid "Reset preview window to the source video's resolution"
+msgstr "Сбросить окно предварительного просмотра до разрешения исходного видео"
+
+#: src/ui/ghb.ui:9102
+msgid "Edit Subtitles"
+msgstr "Редактировать субтитры"
+
+#: src/ui/ghb.ui:9152
+msgid "Edit Audio Track"
+msgstr "Изменить звуковую дорожку"
 
 #: src/ui/ghb-chapter-row.ui:38
 msgid "Chapter Title"
@@ -2631,41 +2849,90 @@ msgstr "Удалить этот элемент"
 msgid "Encode Progress"
 msgstr "Прогресс кодирования"
 
-#: src/audiohandler.c:439 src/audiohandler.c:775 src/audiohandler.c:1260
+#: src/adw-preview.c:63
+msgid "Full video"
+msgstr "Всё видео"
+
+#: src/adw-preview.c:69
+#, c-format
+msgid "%s to %s (%s)"
+msgstr "с %s до %s (%s)"
+
+#: src/adw-preview.c:71
+msgid "Fragment"
+msgstr "Фрагмент"
+
+#: src/application.c:162 src/application.c:211
+msgid "Track Information"
+msgstr "Сведения о дорожке"
+
+#: src/application.c:1005
+msgid "Open Source…"
+msgstr "Открыть источник…"
+
+#: src/application.c:1020
+msgid "The device or file to encode"
+msgstr "Устройство или файл для кодирования"
+
+#: src/application.c:1021
+msgid "The preset values to use for encoding"
+msgstr "Пресет для кодирования"
+
+#: src/application.c:1022
+msgid "Spam a lot"
+msgstr "Подробный вывод"
+
+#: src/application.c:1023
+msgid "The path to override user config dir"
+msgstr "Путь, заменяющий папку настроек пользователя"
+
+#: src/application.c:1024
+msgid "Write debug output to console instead of capturing it"
+msgstr "Выводить отладку в консоль, а не перехватывать её"
+
+#: src/application.c:1025
+msgid "Automatically start the queue"
+msgstr "Автоматически запускать очередь"
+
+#: src/application.c:1026
+msgid "Clear previous items from the queue"
+msgstr "Удалить прежние элементы из очереди"
+
+#: src/audiohandler.c:443 src/audiohandler.c:781 src/audiohandler.c:1266
 #, c-format
 msgid "%ddB"
 msgstr "%dдБ"
 
-#: src/audiohandler.c:751
+#: src/audiohandler.c:757
 msgid "Quality: "
 msgstr "Качество: "
 
-#: src/audiohandler.c:758
+#: src/audiohandler.c:764
 #, c-format
 msgid "Bitrate: %dkbps\n"
 msgstr "Битрейт: %dкбит/с\n"
 
-#: src/audiohandler.c:770
+#: src/audiohandler.c:776
 #, c-format
 msgid "%.4gkHz"
 msgstr "%.4gкГц"
 
-#: src/audiohandler.c:785
+#: src/audiohandler.c:791
 #, c-format
 msgid "<small>%d - %s (%.4gkHz)</small>"
 msgstr "<small>%d - %s (%.4gкГц)</small>"
 
-#: src/audiohandler.c:790
+#: src/audiohandler.c:796
 #, c-format
 msgid "Bitrate: %.4gkbps"
 msgstr "Битрейт: %.4gкбит/с"
 
-#: src/audiohandler.c:796
+#: src/audiohandler.c:802
 #, c-format
 msgid "<small>Passthru</small>"
 msgstr "<small>Транзитная передача</small>"
 
-#: src/audiohandler.c:805
+#: src/audiohandler.c:811
 #, c-format
 msgid ""
 "%sGain: %s\n"
@@ -2676,7 +2943,7 @@ msgstr ""
 "DRC: %s\n"
 "Название дорожки: %s"
 
-#: src/audiohandler.c:810
+#: src/audiohandler.c:816
 #, c-format
 msgid ""
 "%sGain: %s\n"
@@ -2685,11 +2952,7 @@ msgstr ""
 "%sУсиление: %s\n"
 "DRC: %s"
 
-#: src/audiohandler.c:1416
-msgid "Add Audio Track"
-msgstr "Добавить звуковую дорожку"
-
-#: src/audiohandler.c:1830
+#: src/audiohandler.c:1826
 msgid ""
 "<b>Audio Quality:</b>\n"
 "For encoders that support it, adjust the quality of the output."
@@ -2697,88 +2960,104 @@ msgstr ""
 "<b>Качество звука:</b>\n"
 "Для выходного кодека, который поддерживают это, установить качество вывода."
 
-#: src/audiohandler.c:1953
+#: src/audiohandler.c:1949
 msgid "Remove this audio encoder"
 msgstr "Удалить этот кодировщик звука"
 
-#: src/callbacks.c:279
+#: src/callbacks.c:283
 msgid "An encode is in progress."
 msgstr "Выполняется кодирование."
 
-#: src/callbacks.c:1107 src/callbacks.c:1118 src/callbacks.c:1774
+#: src/callbacks.c:1109 src/callbacks.c:1120 src/callbacks.c:2054
 msgid "Not Selected"
 msgstr "Не выбрано"
 
-#: src/callbacks.c:1116
+#: src/callbacks.c:1118
 msgid "Detected DVD devices:"
 msgstr "Обнаружено устройство DVD:"
 
+#: src/callbacks.c:1562
+msgid "Remove from List"
+msgstr "Убрать из списка"
+
+#: src/callbacks.c:1679
+#, c-format
+msgid "%d clip"
+msgid_plural "%d clips"
+msgstr[0] "%d клип"
+msgstr[1] "%d клипа"
+msgstr[2] "%d клипов"
+
 #. This needs to be in scanning and working since scanning
 #. happens fast enough that it can be missed
-#: src/callbacks.c:1443 src/callbacks.c:4687
+#: src/callbacks.c:1721 src/callbacks.c:5194
 msgid "Scanning ..."
 msgstr "Сканирование…"
 
-#: src/callbacks.c:1475 src/callbacks.c:1476 src/callbacks.c:1498
-#: src/callbacks.c:1499
+#. HandBrake-Adw: icon only, keeps the header narrow
+#: src/callbacks.c:1756 src/callbacks.c:1779
 msgid "Stop Scan"
 msgstr "Остановить сканирование"
 
-#: src/callbacks.c:1855
+#: src/callbacks.c:2135
 msgid "Open Source Directory"
 msgstr "Открыть каталог источника"
 
-#: src/callbacks.c:1858 src/chapters.c:483 src/ghb-file-button.c:222
-#: src/presets.c:2254 src/queuehandler.c:1469
+#: src/callbacks.c:2135
+msgid "Open Source"
+msgstr "Открыть источник"
+
+#: src/callbacks.c:2138 src/chapters.c:483 src/ghb-file-button.c:222
+#: src/presets.c:2303 src/queuehandler.c:1470
 msgid "_Open"
 msgstr "_Открыть"
 
-#: src/callbacks.c:1859 src/callbacks.c:2124 src/chapters.c:456
-#: src/chapters.c:484 src/ghb-file-button.c:355 src/presets.c:2255
-#: src/presets.c:2370 src/queuehandler.c:1387 src/queuehandler.c:1470
+#: src/callbacks.c:2139 src/callbacks.c:2404 src/chapters.c:456
+#: src/chapters.c:484 src/ghb-file-button.c:355 src/presets.c:2304
+#: src/presets.c:2419 src/queuehandler.c:1388 src/queuehandler.c:1471
 msgid "_Cancel"
 msgstr "_Отмена"
 
-#: src/callbacks.c:1866
+#: src/callbacks.c:2146
 msgid "Recursively scan directories"
 msgstr "Рекурсивное сканирование каталогов"
 
-#: src/callbacks.c:1878
+#: src/callbacks.c:2158
 msgid "Single Title"
 msgstr "Одно название"
 
-#: src/callbacks.c:2235 src/callbacks.c:2379
+#: src/callbacks.c:2515 src/callbacks.c:2688
 msgid "FPS"
 msgstr "FPS"
 
-#: src/callbacks.c:2239
+#: src/callbacks.c:2519
 #, c-format
 msgid "Dolby Vision %d.%d"
 msgstr "Dolby Vision %d.%d"
 
-#: src/callbacks.c:2243 src/callbacks.c:2246
+#: src/callbacks.c:2523 src/callbacks.c:2526
 msgid "HDR10+"
 msgstr "HDR10+"
 
-#: src/callbacks.c:2248
+#: src/callbacks.c:2528
 msgid "HDR10"
 msgstr "HDR10"
 
-#: src/callbacks.c:2250
+#: src/callbacks.c:2530
 msgid "HDR"
 msgstr "HDR"
 
-#: src/callbacks.c:2252
+#: src/callbacks.c:2532
 msgid "SDR"
 msgstr "SDR"
 
 #. TRANSLATORS: This is the bit depth of the video
-#: src/callbacks.c:2260
+#: src/callbacks.c:2540
 #, c-format
 msgid "%d-bit"
 msgstr "%d-bit"
 
-#: src/callbacks.c:2282
+#: src/callbacks.c:2562
 msgid "Audio Track"
 msgid_plural "Audio Tracks"
 msgstr[0] "Аудиодорожка"
@@ -2786,7 +3065,7 @@ msgstr[1] "Аудиодорожки"
 msgstr[2] "Аудиодорожек"
 msgstr[3] "Аудиодорожка"
 
-#: src/callbacks.c:2285
+#: src/callbacks.c:2565
 msgid "Subtitle Track"
 msgid_plural "Subtitle Tracks"
 msgstr[0] "Дорожка субтитров"
@@ -2794,19 +3073,19 @@ msgstr[1] "Дорожки субтитров"
 msgstr[2] "Дорожек субтитров"
 msgstr[3] "Дорожка субтитров"
 
-#: src/callbacks.c:2383
+#: src/callbacks.c:2692
 msgid "CFR"
 msgstr "CFR"
 
-#: src/callbacks.c:2387
+#: src/callbacks.c:2696
 msgid "PFR"
 msgstr "PFR"
 
-#: src/callbacks.c:2391
+#: src/callbacks.c:2700
 msgid "VFR"
 msgstr "VFR"
 
-#: src/callbacks.c:2433
+#: src/callbacks.c:2753
 #, c-format
 msgid "+ %d more audio track"
 msgid_plural "+ %d more audio tracks"
@@ -2815,30 +3094,34 @@ msgstr[1] "+ ещё %d аудиодорожки"
 msgstr[2] "+ ещё %d аудиодорожек"
 msgstr[3] "+ ещё %d аудиодорожка"
 
-#: src/callbacks.c:2464 src/queuehandler.c:587 src/queuehandler.c:1022
-#: src/subtitlehandler.c:415 src/subtitlehandler.c:1297
+#: src/callbacks.c:2760
+msgid "No audio"
+msgstr "Без звука"
+
+#: src/callbacks.c:2791 src/callbacks.c:2858 src/queuehandler.c:588
+#: src/queuehandler.c:1023 src/subtitlehandler.c:415
 msgid "Foreign Audio Scan"
 msgstr "Сканирование иностранного языка"
 
-#: src/callbacks.c:2467 src/callbacks.c:2499 src/queuehandler.c:590
-#: src/queuehandler.c:627
+#: src/callbacks.c:2794 src/callbacks.c:2828 src/queuehandler.c:591
+#: src/queuehandler.c:628
 #, c-format
 msgid ", Forced Only"
 msgstr ", только форсированные"
 
-#: src/callbacks.c:2471 src/callbacks.c:2503 src/queuehandler.c:594
-#: src/queuehandler.c:631
+#: src/callbacks.c:2798 src/callbacks.c:2832 src/queuehandler.c:595
+#: src/queuehandler.c:632
 #, c-format
 msgid ", Burned"
 msgstr ", встроенные"
 
-#: src/callbacks.c:2475 src/callbacks.c:2507 src/queuehandler.c:598
-#: src/queuehandler.c:635
+#: src/callbacks.c:2802 src/callbacks.c:2836 src/queuehandler.c:599
+#: src/queuehandler.c:636
 #, c-format
 msgid ", Default"
 msgstr ", по умолчанию"
 
-#: src/callbacks.c:2513
+#: src/callbacks.c:2842
 #, c-format
 msgid "+ %d more subtitle track"
 msgid_plural "+ %d more subtitle tracks"
@@ -2847,78 +3130,90 @@ msgstr[1] "+ ещё %d дорожки с субтитрами"
 msgstr[2] "+ ещё %d дорожек с субтитрами"
 msgstr[3] "+ ещё %d дорожка с субтитрами"
 
-#: src/callbacks.c:2668
+#: src/callbacks.c:2864
+#, c-format
+msgid "%d chapter"
+msgid_plural "%d chapters"
+msgstr[0] "%d глава"
+msgstr[1] "%d главы"
+msgstr[2] "%d глав"
+
+#: src/callbacks.c:2867
+msgid "no markers"
+msgstr "без меток"
+
+#: src/callbacks.c:3023
 msgid "storage"
 msgstr "хранилище"
 
-#: src/callbacks.c:2669
+#: src/callbacks.c:3024
 msgid "display"
 msgstr "дисплей"
 
-#: src/callbacks.c:2670
+#: src/callbacks.c:3025
 msgid "Pixel Aspect Ratio"
 msgstr "Соотношение сторон пикселей"
 
-#: src/callbacks.c:2671
+#: src/callbacks.c:3026
 msgid "Display Aspect Ratio"
 msgstr "Соотношение сторон экрана"
 
-#: src/callbacks.c:2806 src/hb-backend.c:2315 src/hb-backend.c:2436
-#: src/hb-backend.c:2448
+#: src/callbacks.c:3166 src/hb-backend.c:2349 src/hb-backend.c:2470
+#: src/hb-backend.c:2482
 msgid "No Title Found"
 msgstr "Название не найдено"
 
-#: src/callbacks.c:2807
+#: src/callbacks.c:3167
 msgid "New Video"
 msgstr "Новое видео"
 
-#: src/callbacks.c:3803
+#: src/callbacks.c:4304
 msgid "Settings Changed"
 msgstr "Параметры изменены"
 
-#: src/callbacks.c:3804
+#: src/callbacks.c:4305
 msgid "You must restart HandBrake now."
 msgstr "Вы должны перезапустить HandBrake сейчас."
 
-#: src/callbacks.c:3831 src/callbacks.c:3841 src/callbacks.c:3859
-#: src/callbacks.c:3908
+#: src/callbacks.c:4332 src/callbacks.c:4342 src/callbacks.c:4360
+#: src/callbacks.c:4409
 #, c-format
 msgid "%s in %d seconds…"
 msgstr "%s в %d секунд…"
 
-#: src/callbacks.c:4114
+#: src/callbacks.c:4615
 msgid "Stop Encoding?"
 msgstr "Остановить кодирование?"
 
-#: src/callbacks.c:4115 src/callbacks.c:4140 src/queuehandler.c:1701
+#: src/callbacks.c:4616 src/callbacks.c:4641 src/queuehandler.c:1702
 msgid "Your movie will be lost if you don't continue encoding."
 msgstr "Ваш фильм будет потерян, если вы не продолжать кодирование."
 
-#: src/callbacks.c:4116 src/queuehandler.c:1626
+#: src/callbacks.c:4617 src/queuehandler.c:1627
 msgid "Cancel Current and Stop"
 msgstr "Отменить текущий и остановить"
 
-#: src/callbacks.c:4116
+#: src/callbacks.c:4617
 msgid "Cancel Current, Start Next"
 msgstr "Отменить текущий, начать следующий"
 
-#: src/callbacks.c:4117
+#: src/callbacks.c:4618
 msgid "Finish Current and Stop"
 msgstr "Завершить текущий и остановить"
 
-#: src/callbacks.c:4117 src/callbacks.c:4141 src/queuehandler.c:1702
+#: src/callbacks.c:4618 src/callbacks.c:4642 src/queuehandler.c:1703
 msgid "Continue Encoding"
 msgstr "Продолжить кодирование"
 
-#: src/callbacks.c:4139
+#: src/callbacks.c:4640
 msgid "Quit HandBrake?"
 msgstr "Выйти из Handbrake?"
 
-#: src/callbacks.c:4141
+#: src/callbacks.c:4642
 msgid "Cancel All and Quit"
 msgstr "Отменить все и выйти"
 
-#: src/callbacks.c:4307
+#: src/callbacks.c:4808
 #, c-format
 msgid "%d encode pending"
 msgid_plural "%d encodes pending"
@@ -2927,93 +3222,133 @@ msgstr[1] "В ожидании кодирования %d"
 msgstr[2] "В ожидании кодирования %d"
 msgstr[3] "В ожидании кодирования %d"
 
-#: src/callbacks.c:4366 src/callbacks.c:4434
+#: src/callbacks.c:4867 src/callbacks.c:4935
 #, c-format
 msgid "job %d of %d, "
 msgstr "задание %d из %d, "
 
-#: src/callbacks.c:4376
+#: src/callbacks.c:4877
 #, c-format
 msgid "pass %d (subtitle scan) of %d, "
 msgstr "проход %d (сканирование субтитров) из %d, "
 
-#: src/callbacks.c:4381
+#: src/callbacks.c:4882
 #, c-format
 msgid "pass %d of %d, "
 msgstr "проход %d из %d, "
 
-#: src/callbacks.c:4394
+#: src/callbacks.c:4895
 #, c-format
 msgid "Encoding: %s%s%.2f %% (%.2f fps, avg %.2f fps, ETA %02dh%02dm%02ds)"
 msgstr ""
 "Кодирование: %s%s%.2f %% (%.2f fps, средний %.2f fps, время до окончания "
 "%02d час %02d мин %02d сек)."
 
-#: src/callbacks.c:4404 src/callbacks.c:4444
+#: src/callbacks.c:4905 src/callbacks.c:4945
 #, c-format
 msgid "Encoding: %s%s%.2f %% (ETA %02dh%02dm%02ds)"
 msgstr ""
 "Кодирование: %s%s%.2f %% (время до окончания %02d час %02d мин %02d сек)."
 
-#: src/callbacks.c:4414 src/callbacks.c:4453
+#: src/callbacks.c:4915 src/callbacks.c:4954
 #, c-format
 msgid "Encoding: %s%s%.2f %%"
 msgstr "Кодирование: %s%s%.2f %%."
 
-#: src/callbacks.c:4440
+#: src/callbacks.c:4941
 #, c-format
 msgid "Searching for start time, "
 msgstr "Поиск времени начала, "
 
-#: src/callbacks.c:4607
+#: src/callbacks.c:5108
 #, c-format
 msgid "Scanning title %d of %d..."
 msgstr "Сканирование фильма %d из  %d..."
 
-#: src/callbacks.c:4611
+#: src/callbacks.c:5112
 #, c-format
 msgid "Scanning title %d of %d preview %d..."
 msgstr "Сканирование фильма %d из %d просмотр %d..."
 
-#: src/callbacks.c:4698
+#: src/callbacks.c:5153
+msgid "No valid video was found in the selected source"
+msgstr "В выбранном источнике не найдено подходящего видео"
+
+#: src/callbacks.c:5205
 msgid "Paused"
 msgstr "Приостановлено"
 
-#: src/callbacks.c:4725
+#: src/callbacks.c:5232
 msgid "Encode Done!"
 msgstr "Кодирование завершено!"
 
-#: src/callbacks.c:4731
+#: src/callbacks.c:5238
 msgid "Encode Canceled."
 msgstr "Кодирование отменено."
 
-#: src/callbacks.c:4736
+#: src/callbacks.c:5243
 msgid "Encode Failed."
 msgstr "Ошибка кодирования."
 
-#: src/callbacks.c:4778
+#: src/callbacks.c:5290
 msgid "Muxing: This may take a while..."
 msgstr "Мультиплексирование: Это может занять некоторое время..."
 
-#: src/callbacks.c:5700 src/callbacks.c:5707 src/callbacks.c:5715
+#: src/callbacks.c:5825
+#, c-format
+msgid ""
+"“%s” is not a valid directory.\n"
+"\n"
+"Open Preferences to select another directory, or choose Reset and Quit to "
+"use the default temporary directory on the next launch."
+msgstr ""
+"«%s» — недопустимая папка.\n"
+"\n"
+"Откройте параметры, чтобы выбрать другую папку, или выберите «Сбросить и выйти», чтобы при следующем запуске использовать временную папку по умолчанию."
+
+#: src/callbacks.c:5831
+#, c-format
+msgid ""
+"“%s” is not a writable directory.\n"
+"\n"
+"Open Preferences to select another directory, or choose Reset and Quit to "
+"use the default temporary directory on the next launch."
+msgstr ""
+"В папку «%s» нельзя записывать.\n"
+"\n"
+"Откройте параметры, чтобы выбрать другую папку, или выберите «Сбросить и выйти», чтобы при следующем запуске использовать временную папку по умолчанию."
+
+#: src/callbacks.c:5841
+msgid "_Open Preferences"
+msgstr "_Открыть параметры"
+
+#: src/callbacks.c:5841
+msgid "_Reset and Quit"
+msgstr "_Сбросить и выйти"
+
+#: src/callbacks.c:5842
+msgid "Custom Temporary Directory Unavailable"
+msgstr "Пользовательская временная папка недоступна"
+
+#: src/callbacks.c:6256 src/callbacks.c:6263 src/callbacks.c:6271
 msgid "Your encode is complete."
 msgstr "Кодирование завершено."
 
-#: src/callbacks.c:5701
+#: src/callbacks.c:6257
 msgid "Quitting HandBrake"
 msgstr "Очередь"
 
-#: src/callbacks.c:5708
+#: src/callbacks.c:6264
 msgid "Putting computer to sleep"
 msgstr "Переход в спящий режим"
 
-#: src/callbacks.c:5716
+#: src/callbacks.c:6272
 msgid "Shutting down the computer"
 msgstr "Выключение компьютера"
 
 #. Add filters
-#: src/callbacks.c:5830 src/chapters.c:458 src/chapters.c:486
-#: src/presets.c:2257 src/queuehandler.c:1473
+#: src/callbacks.c:6386 src/chapters.c:458 src/chapters.c:486
+#: src/presets.c:2306 src/queuehandler.c:1474
 msgid "All Files"
 msgstr "Все файлы"
 
@@ -3045,394 +3380,625 @@ msgstr "Отмененный элемент очереди"
 msgid "Completed Queue Item"
 msgstr "Завершенный элемент очереди"
 
-#: src/hb-backend.c:55
-msgid "Unnamed"
-msgstr "Безымянный"
+#. Filter presets and tunes (libhb/param.c)
+#: src/hb-backend.c:54 src/hb-backend.c:2661
+msgid "Animation"
+msgstr "Анимация"
 
-#: src/hb-backend.c:56 src/hb-backend.c:399
-msgid "All"
-msgstr "Все"
+#: src/hb-backend.c:54
+msgid "Bob"
+msgstr ""
 
-#: src/hb-backend.c:67 src/hb-backend.c:92
-msgid "First Matching Selected Languages"
-msgstr "Первое соответствие выбранным языкам"
+#: src/hb-backend.c:54
+msgid "Coarse"
+msgstr "Грубый"
 
-#: src/hb-backend.c:68 src/hb-backend.c:93
-msgid "All Matching Selected Languages"
-msgstr "Все соответствующие выбранным языкам"
-
-#: src/hb-backend.c:79
-msgid "Foreign Audio Subtitle Track"
-msgstr "Дорожка субтитров иностранного языка"
-
-#: src/hb-backend.c:80
-msgid "First Selected Track"
-msgstr "Первая выбранная дорожка"
-
-#: src/hb-backend.c:81
-msgid "Foreign Audio, then First Selected Track"
-msgstr "Иностранный язык, затем первая выбранная дорожка"
-
-#: src/hb-backend.c:103 src/queuehandler.c:162
-msgid "Chapters:"
-msgstr "Главы:"
-
-#: src/hb-backend.c:104
-msgid "Seconds:"
-msgstr "Секунды:"
-
-#: src/hb-backend.c:105 src/queuehandler.c:183
-msgid "Frames:"
-msgstr "Кадры:"
-
-#: src/hb-backend.c:115
-msgid "Do Nothing"
-msgstr "Ничего не делать"
-
-#: src/hb-backend.c:116
-msgid "Quit Handbrake"
-msgstr "Выйти из Handbrake"
-
-#: src/hb-backend.c:117
-msgid "Put Computer To Sleep"
-msgstr "Перейти в спящий режим"
-
-#: src/hb-backend.c:118
-msgid "Shutdown Computer"
-msgstr "Выключить компьютер"
-
-#: src/hb-backend.c:130 src/hb-backend.c:232 src/hb-backend.c:275
-#: src/hb-backend.c:289 src/hb-backend.c:400
+#: src/hb-backend.c:54 src/hb-backend.c:159 src/hb-backend.c:261
+#: src/hb-backend.c:304 src/hb-backend.c:318 src/hb-backend.c:429
+#: src/presets.c:663 src/presets.c:1465
 msgid "Custom"
 msgstr "Другое"
 
-#: src/hb-backend.c:166
-msgid "Week"
-msgstr "Неделя"
+#: src/hb-backend.c:54 src/subtitlehandler.c:120
+msgid "Default"
+msgstr "По умолчанию"
 
-#: src/hb-backend.c:167
-msgid "Month"
-msgstr "Месяц"
+#: src/hb-backend.c:55
+msgid "EEDI2"
+msgstr ""
 
-#: src/hb-backend.c:168
-msgid "Year"
-msgstr "Год"
+#: src/hb-backend.c:55
+msgid "EEDI2 Bob"
+msgstr ""
 
-#: src/hb-backend.c:169
-msgid "Immortal"
-msgstr "Вечно"
-
-#: src/hb-backend.c:193 src/hb-backend.c:4975
-msgid "Decomb"
-msgstr "Устранение гребенки"
-
-#: src/hb-backend.c:194
-msgid "Yadif"
-msgstr "Yadif"
-
-#: src/hb-backend.c:195
-msgid "Bwdif"
-msgstr "Bwdif"
-
-#: src/hb-backend.c:206
-msgid "NLMeans"
-msgstr "NLMeans"
-
-#: src/hb-backend.c:207
-msgid "HQDN3D"
-msgstr "HQDN3D"
-
-#: src/hb-backend.c:218
-msgid "Unsharp"
-msgstr "Нерезкое"
-
-#: src/hb-backend.c:219
-msgid "Lapsharp"
-msgstr "Нерезкое"
-
-#: src/hb-backend.c:230
-msgid "Conservative"
-msgstr "Консервативный"
-
-#: src/hb-backend.c:243
-msgid "90°"
-msgstr "90°"
-
-#: src/hb-backend.c:244
-msgid "180°"
-msgstr "180°"
-
-#: src/hb-backend.c:245
-msgid "270°"
-msgstr "270°"
-
-#: src/hb-backend.c:255 src/hb-backend.c:1575 src/hb-backend.c:1635
-#: src/hb-backend.c:1714
-msgid "Same as source"
-msgstr "Как в источнике"
-
-#: src/hb-backend.c:256
-msgid "Limited"
-msgstr "Ограниченный"
-
-#: src/hb-backend.c:257
-msgid "Full"
-msgstr "Полный"
-
-#: src/hb-backend.c:267
-msgid "4320p 8K Ultra HD"
-msgstr "4320p 8K Ultra HD"
-
-#: src/hb-backend.c:268
-msgid "2160p 4K Ultra HD"
-msgstr "2160p 4K Ultra HD"
-
-#: src/hb-backend.c:269
-msgid "1440p 2.5K Quad HD"
-msgstr "1440p 2.5K Quad HD"
-
-#: src/hb-backend.c:270
-msgid "1080p Full HD"
-msgstr "1080p Full HD"
-
-#: src/hb-backend.c:271
-msgid "720p HD"
-msgstr "720p HD"
-
-#: src/hb-backend.c:272
-msgid "576p PAL"
-msgstr "576p PAL"
-
-#: src/hb-backend.c:273
-msgid "480p NTSC"
-msgstr "480p NTSC"
-
-#: src/hb-backend.c:286
-msgid "Height (Letterbox)"
-msgstr "Высота (Letterbox)"
-
-#: src/hb-backend.c:287
-msgid "Width (Pillarbox)"
-msgstr "Ширина (Pillarbox)"
-
-#: src/hb-backend.c:288
-msgid "Width &amp; Height"
-msgstr "Ширина &amp; высота"
-
-#: src/hb-backend.c:299
-msgid "Black"
-msgstr "Чёрный"
-
-#: src/hb-backend.c:300
-msgid "Dark Gray"
-msgstr "Темно-серый"
-
-#: src/hb-backend.c:301
-msgid "Gray"
-msgstr "Серый"
-
-#: src/hb-backend.c:302
-msgid "White"
-msgstr "Белый"
-
-#: src/hb-backend.c:313
-msgid "Spatial"
-msgstr "Пространственный"
-
-#: src/hb-backend.c:314
-msgid "Temporal"
-msgstr "Временной"
-
-#: src/hb-backend.c:326
+#: src/hb-backend.c:55 src/hb-backend.c:355
 msgid "Fast"
 msgstr "Быстро"
 
-#: src/hb-backend.c:327
+#: src/hb-backend.c:55 src/hb-backend.c:2660
+msgid "Film"
+msgstr "Фильм"
+
+#: src/hb-backend.c:55
+msgid "Fine"
+msgstr "Мелкий"
+
+#: src/hb-backend.c:56 src/hb-backend.c:2662
+msgid "Grain"
+msgstr "Зерно"
+
+#: src/hb-backend.c:56
+msgid "High Motion"
+msgstr "Быстрое движение"
+
+#: src/hb-backend.c:56
+msgid "Large (16x16)"
+msgstr "Большой (16x16)"
+
+#: src/hb-backend.c:56
+msgid "Less Sensitive"
+msgstr "Менее чувствительно"
+
+#: src/hb-backend.c:57
+msgid "Light"
+msgstr "Лёгкий"
+
+#: src/hb-backend.c:57
+msgid "Medium"
+msgstr "Средний"
+
+#: src/hb-backend.c:57
+msgid "Medium (8x8)"
+msgstr "Средний (8x8)"
+
+#: src/hb-backend.c:57
+msgid "Moderate"
+msgstr "Умеренный"
+
+#: src/hb-backend.c:57
+msgid "Music"
+msgstr "Музыка"
+
+#: src/hb-backend.c:58
+msgid "Night Mode"
+msgstr "Ночной режим"
+
+#: src/hb-backend.c:58
+msgid "Skip Spatial Check"
+msgstr "Пропустить пространственную проверку"
+
+#: src/hb-backend.c:59
+msgid "Slow"
+msgstr "Медленный"
+
+#: src/hb-backend.c:59
+msgid "Slower"
+msgstr "Медленнее"
+
+#: src/hb-backend.c:59
+msgid "Small"
+msgstr "Малый"
+
+#: src/hb-backend.c:59
+msgid "Small (4x4)"
+msgstr "Малый (4x4)"
+
+#: src/hb-backend.c:59
+msgid "Sprite"
+msgstr "Спрайт"
+
+#: src/hb-backend.c:60
+msgid "Strong"
+msgstr "Сильный"
+
+#: src/hb-backend.c:60
+msgid "Stronger"
+msgstr "Сильнее"
+
+#: src/hb-backend.c:60
+msgid "Tape"
+msgstr "Плёнка"
+
+#: src/hb-backend.c:60
+msgid "Tiny"
+msgstr "Крошечный"
+
+#: src/hb-backend.c:60
+msgid "Ultrafine"
+msgstr "Сверхмелкий"
+
+#: src/hb-backend.c:61
+msgid "Ultralight"
+msgstr "Сверхлёгкий"
+
+#: src/hb-backend.c:61
+msgid "Very Coarse"
+msgstr "Очень грубый"
+
+#: src/hb-backend.c:61
+msgid "Very Strong"
+msgstr "Очень сильный"
+
+#: src/hb-backend.c:61
+msgid "Very Wide"
+msgstr "Очень широкий"
+
+#: src/hb-backend.c:62
+msgid "Voice"
+msgstr "Голос"
+
+#: src/hb-backend.c:62
+msgid "Weak"
+msgstr "Слабый"
+
+#: src/hb-backend.c:62
+msgid "Wide"
+msgstr "Широкий"
+
+#. Audio mixdowns (libhb/common.c)
+#: src/hb-backend.c:64
+msgid "Mono"
+msgstr "Моно"
+
+#: src/hb-backend.c:64
+msgid "Mono (Left Only)"
+msgstr "Моно (только левый)"
+
+#: src/hb-backend.c:64
+msgid "Mono (Right Only)"
+msgstr "Моно (только правый)"
+
+#: src/hb-backend.c:64
+msgid "Stereo"
+msgstr "Стерео"
+
+#: src/hb-backend.c:65
+msgid "Dolby Surround"
+msgstr ""
+
+#: src/hb-backend.c:65
+msgid "Dolby Pro Logic II"
+msgstr ""
+
+#: src/hb-backend.c:65
+msgid "3.0 Channels"
+msgstr "3.0 канала"
+
+#: src/hb-backend.c:66
+msgid "4.0 Channels"
+msgstr "4.0 канала"
+
+#: src/hb-backend.c:66
+msgid "Quadrophonic"
+msgstr "Квадрофония"
+
+#: src/hb-backend.c:66
+msgid "5.1 Channels"
+msgstr "5.1 каналов"
+
+#: src/hb-backend.c:67
+msgid "6.1 Channels"
+msgstr "6.1 каналов"
+
+#: src/hb-backend.c:67
+msgid "7.1 Channels"
+msgstr "7.1 каналов"
+
+#: src/hb-backend.c:67
+msgid "7.1 (SDDS)"
+msgstr ""
+
+#: src/hb-backend.c:68
+msgid "7.1 (5F/2R/LFE)"
+msgstr ""
+
+#: src/hb-backend.c:68
+msgid "6-channel discrete"
+msgstr "6 дискретных каналов"
+
+#. Audio encoders with descriptive names (libhb/common.c)
+#: src/hb-backend.c:70
+msgid "Auto Passthru"
+msgstr "Автоматический сквозной вывод"
+
+#. TRANSLATORS: %s is an audio codec name, e.g. "AAC Passthru"
+#: src/hb-backend.c:72 src/hb-backend.c:2707
+#, c-format
+msgid "%s Passthru"
+msgstr "Сквозной вывод %s"
+
+#: src/hb-backend.c:84
+msgid "Unnamed"
+msgstr "Безымянный"
+
+#: src/hb-backend.c:85 src/hb-backend.c:428
+msgid "All"
+msgstr "Все"
+
+#: src/hb-backend.c:96 src/hb-backend.c:121
+msgid "First Matching Selected Languages"
+msgstr "Первое соответствие выбранным языкам"
+
+#: src/hb-backend.c:97 src/hb-backend.c:122
+msgid "All Matching Selected Languages"
+msgstr "Все соответствующие выбранным языкам"
+
+#: src/hb-backend.c:108
+msgid "Foreign Audio Subtitle Track"
+msgstr "Дорожка субтитров иностранного языка"
+
+#: src/hb-backend.c:109
+msgid "First Selected Track"
+msgstr "Первая выбранная дорожка"
+
+#: src/hb-backend.c:110
+msgid "Foreign Audio, then First Selected Track"
+msgstr "Иностранный язык, затем первая выбранная дорожка"
+
+#: src/hb-backend.c:132 src/queuehandler.c:163
+msgid "Chapters:"
+msgstr "Главы:"
+
+#: src/hb-backend.c:133
+msgid "Seconds:"
+msgstr "Секунды:"
+
+#: src/hb-backend.c:134 src/queuehandler.c:184
+msgid "Frames:"
+msgstr "Кадры:"
+
+#: src/hb-backend.c:144
+msgid "Do Nothing"
+msgstr "Ничего не делать"
+
+#: src/hb-backend.c:145
+msgid "Quit Handbrake"
+msgstr "Выйти из Handbrake"
+
+#: src/hb-backend.c:146
+msgid "Put Computer To Sleep"
+msgstr "Перейти в спящий режим"
+
+#: src/hb-backend.c:147
+msgid "Shutdown Computer"
+msgstr "Выключить компьютер"
+
+#: src/hb-backend.c:195
+msgid "Week"
+msgstr "Неделя"
+
+#: src/hb-backend.c:196
+msgid "Month"
+msgstr "Месяц"
+
+#: src/hb-backend.c:197
+msgid "Year"
+msgstr "Год"
+
+#: src/hb-backend.c:198
+msgid "Immortal"
+msgstr "Вечно"
+
+#: src/hb-backend.c:222 src/hb-backend.c:5075
+msgid "Decomb"
+msgstr "Устранение гребенки"
+
+#: src/hb-backend.c:223
+msgid "Yadif"
+msgstr "Yadif"
+
+#: src/hb-backend.c:224
+msgid "Bwdif"
+msgstr "Bwdif"
+
+#: src/hb-backend.c:235
+msgid "NLMeans"
+msgstr "NLMeans"
+
+#: src/hb-backend.c:236
+msgid "HQDN3D"
+msgstr "HQDN3D"
+
+#: src/hb-backend.c:247
+msgid "Unsharp"
+msgstr "Нерезкое"
+
+#: src/hb-backend.c:248
+msgid "Lapsharp"
+msgstr "Нерезкое"
+
+#: src/hb-backend.c:259
+msgid "Conservative"
+msgstr "Консервативный"
+
+#: src/hb-backend.c:272
+msgid "90°"
+msgstr "90°"
+
+#: src/hb-backend.c:273
+msgid "180°"
+msgstr "180°"
+
+#: src/hb-backend.c:274
+msgid "270°"
+msgstr "270°"
+
+#: src/hb-backend.c:284 src/hb-backend.c:1604 src/hb-backend.c:1664
+#: src/hb-backend.c:1743
+msgid "Same as source"
+msgstr "Как в источнике"
+
+#: src/hb-backend.c:285
+msgid "Limited"
+msgstr "Ограниченный"
+
+#: src/hb-backend.c:286
+msgid "Full"
+msgstr "Полный"
+
+#: src/hb-backend.c:296
+msgid "4320p 8K Ultra HD"
+msgstr "4320p 8K Ultra HD"
+
+#: src/hb-backend.c:297
+msgid "2160p 4K Ultra HD"
+msgstr "2160p 4K Ultra HD"
+
+#: src/hb-backend.c:298
+msgid "1440p 2.5K Quad HD"
+msgstr "1440p 2.5K Quad HD"
+
+#: src/hb-backend.c:299
+msgid "1080p Full HD"
+msgstr "1080p Full HD"
+
+#: src/hb-backend.c:300
+msgid "720p HD"
+msgstr "720p HD"
+
+#: src/hb-backend.c:301
+msgid "576p PAL"
+msgstr "576p PAL"
+
+#: src/hb-backend.c:302
+msgid "480p NTSC"
+msgstr "480p NTSC"
+
+#: src/hb-backend.c:315
+msgid "Height (Letterbox)"
+msgstr "Высота (Letterbox)"
+
+#: src/hb-backend.c:316
+msgid "Width (Pillarbox)"
+msgstr "Ширина (Pillarbox)"
+
+#: src/hb-backend.c:317
+msgid "Width &amp; Height"
+msgstr "Ширина &amp; высота"
+
+#: src/hb-backend.c:328
+msgid "Black"
+msgstr "Чёрный"
+
+#: src/hb-backend.c:329
+msgid "Dark Gray"
+msgstr "Темно-серый"
+
+#: src/hb-backend.c:330
+msgid "Gray"
+msgstr "Серый"
+
+#: src/hb-backend.c:331
+msgid "White"
+msgstr "Белый"
+
+#: src/hb-backend.c:342
+msgid "Spatial"
+msgstr "Пространственный"
+
+#: src/hb-backend.c:343
+msgid "Temporal"
+msgstr "Временной"
+
+#: src/hb-backend.c:356
 msgid "Optimal"
 msgstr "Оптимально"
 
-#: src/hb-backend.c:338
+#: src/hb-backend.c:367
 msgid "Strict"
 msgstr "Строгое"
 
-#: src/hb-backend.c:339
+#: src/hb-backend.c:368
 msgid "Normal"
 msgstr "Обычные"
 
-#: src/hb-backend.c:350
+#: src/hb-backend.c:379
 msgid "Simple"
 msgstr "Простые"
 
-#: src/hb-backend.c:351
+#: src/hb-backend.c:380
 msgid "Smart"
 msgstr "Интеллектуальные"
 
-#: src/hb-backend.c:361
+#: src/hb-backend.c:390
 msgid "Diamond"
 msgstr "Ромб"
 
-#: src/hb-backend.c:362
+#: src/hb-backend.c:391
 msgid "Hexagon"
 msgstr "Шестиугольник"
 
-#: src/hb-backend.c:363
+#: src/hb-backend.c:392
 msgid "Uneven Multi-Hexagon"
 msgstr "Неравномерный мульти-шестиугольник"
 
-#: src/hb-backend.c:364
+#: src/hb-backend.c:393
 msgid "Exhaustive"
 msgstr "Полный"
 
-#: src/hb-backend.c:365
+#: src/hb-backend.c:394
 msgid "Hadamard Exhaustive"
 msgstr "Исчерпывающая Адамара"
 
-#: src/hb-backend.c:375
+#: src/hb-backend.c:404
 msgid "0: SAD, no subpel"
 msgstr "0: SAD, без субпиксельной"
 
-#: src/hb-backend.c:376
+#: src/hb-backend.c:405
 msgid "1: SAD, qpel"
 msgstr "1: SAD, qpel"
 
-#: src/hb-backend.c:377
+#: src/hb-backend.c:406
 msgid "2: SATD, qpel"
 msgstr "2: SATD, qpel"
 
-#: src/hb-backend.c:378
+#: src/hb-backend.c:407
 msgid "3: SATD: multi-qpel"
 msgstr "3: SATD: multi-qpel"
 
-#: src/hb-backend.c:379
+#: src/hb-backend.c:408
 msgid "4: SATD, qpel on all"
 msgstr "4: SATD, qpel во всех"
 
-#: src/hb-backend.c:380
+#: src/hb-backend.c:409
 msgid "5: SATD, multi-qpel on all"
 msgstr "5: SATD, multi-qpel во всех"
 
-#: src/hb-backend.c:381
+#: src/hb-backend.c:410
 msgid "6: RD in I/P-frames"
 msgstr "6: RD в I/P-кадрах"
 
-#: src/hb-backend.c:382
+#: src/hb-backend.c:411
 msgid "7: RD in all frames"
 msgstr "7: RD во всех кадрах"
 
-#: src/hb-backend.c:383
+#: src/hb-backend.c:412
 msgid "8: RD refine in I/P-frames"
 msgstr "8: RD улучшать в I/P-кадрах"
 
-#: src/hb-backend.c:384
+#: src/hb-backend.c:413
 msgid "9: RD refine in all frames"
 msgstr "9: RD улучшать во всех кадрах"
 
-#: src/hb-backend.c:385
+#: src/hb-backend.c:414
 msgid "10: QPRD in all frames"
 msgstr "10: QPRD во всех кадрах"
 
-#: src/hb-backend.c:386
+#: src/hb-backend.c:415
 msgid "11: No early terminations in analysis"
 msgstr "11: Без ранние сделанных анализов"
 
-#: src/hb-backend.c:396
+#: src/hb-backend.c:425
 msgid "Most"
 msgstr "Большинство"
 
-#: src/hb-backend.c:398
+#: src/hb-backend.c:427
 msgid "Some"
 msgstr "Некоторые"
 
-#: src/hb-backend.c:411
+#: src/hb-backend.c:440
 msgid "Encode only"
 msgstr "Только кодирование"
 
-#: src/hb-backend.c:412
+#: src/hb-backend.c:441
 msgid "Always"
 msgstr "Всегда"
 
-#: src/hb-backend.c:425
+#: src/hb-backend.c:454
 msgid "Use System Language"
 msgstr "Использовать системный язык"
 
-#: src/hb-backend.c:1728
+#: src/hb-backend.c:1757
 msgid "(NTSC Film)"
 msgstr "(Фильм NTSC)"
 
-#: src/hb-backend.c:1732
+#: src/hb-backend.c:1761
 msgid "(PAL Film/Video)"
 msgstr "(Фильм/видео PAL)"
 
-#: src/hb-backend.c:1736
+#: src/hb-backend.c:1765
 msgid "(NTSC Video)"
 msgstr "(Видео NTSC)"
 
-#: src/hb-backend.c:2304
+#: src/hb-backend.c:2198
+msgid "Add New Category"
+msgstr "Добавить категорию"
+
+#: src/hb-backend.c:2338
 #, c-format
 msgid "%s - (%05d.MPLS)"
 msgstr "%s - (%05d.MPLS)"
 
-#: src/hb-backend.c:2455
+#: src/hb-backend.c:2489
 #, c-format
 msgid "%3d - %02dh%02dm%02ds - %s"
 msgstr "%3d - %02d час %02d мин %02d сек - %s"
 
-#: src/hb-backend.c:2474
+#: src/hb-backend.c:2508
 #, c-format
 msgid "%3d - %02dh%02dm%02ds - (%05d.MPLS)"
 msgstr "%3d - %02d час %02d мин %02d сек - (%05d.MPLS)"
 
-#: src/hb-backend.c:2480
+#: src/hb-backend.c:2514
 #, c-format
 msgid "%3d - (%05d.MPLS)"
 msgstr "%3d - (%05d.MPLS)"
 
-#: src/hb-backend.c:2486
+#: src/hb-backend.c:2520
 #, c-format
 msgid "%3d - %02dh%02dm%02ds"
 msgstr "%3d - %02d час %02d мин %02d сек"
 
-#: src/hb-backend.c:2519
+#: src/hb-backend.c:2553
 msgid "No Titles"
 msgstr "Без названия"
 
+#: src/hb-backend.c:2663
+msgid "Still Image"
+msgstr "Неподвижное изображение"
+
+#. Should never happen
+#: src/hb-backend.c:2687 src/queuehandler.c:1196
+msgid "Unknown"
+msgstr "Неизвестно"
+
 #. No audio. set some default
-#: src/hb-backend.c:2791
+#: src/hb-backend.c:2890
 msgid "No Audio"
 msgstr "Нет звука"
 
-#: src/hb-backend.c:4416 src/hb-backend.c:4424
+#: src/hb-backend.c:4516 src/hb-backend.c:4524
 msgid "Invalid Detelecine Settings"
 msgstr "Неверны настройки  детелесина"
 
-#: src/hb-backend.c:4419 src/hb-backend.c:4450 src/hb-backend.c:4486
-#: src/hb-backend.c:4523 src/hb-backend.c:4548
+#: src/hb-backend.c:4519 src/hb-backend.c:4550 src/hb-backend.c:4586
+#: src/hb-backend.c:4623 src/hb-backend.c:4648
 msgid "Custom:"
 msgstr "Другое:"
 
-#: src/hb-backend.c:4447 src/hb-backend.c:4455
+#: src/hb-backend.c:4547 src/hb-backend.c:4555
 msgid "Invalid Comb Detect Settings"
 msgstr "Недопустимые настройки обнаружения гребёнки"
 
-#: src/hb-backend.c:4482 src/hb-backend.c:4491
+#: src/hb-backend.c:4582 src/hb-backend.c:4591
 msgid "Invalid Deinterlace Settings"
 msgstr "Неверны настройки  детелесина"
 
-#: src/hb-backend.c:4484 src/hb-backend.c:4493 src/hb-backend.c:4520
-#: src/hb-backend.c:4545
+#: src/hb-backend.c:4584 src/hb-backend.c:4593 src/hb-backend.c:4620
+#: src/hb-backend.c:4645
 msgid "Filter:"
 msgstr "Фильтр:"
 
-#: src/hb-backend.c:4518
+#: src/hb-backend.c:4618
 msgid "Invalid Denoise Settings"
 msgstr "Неверные настройки шумоподавления"
 
-#: src/hb-backend.c:4543
+#: src/hb-backend.c:4643
 msgid "Invalid Sharpen Settings"
 msgstr "Неверные настройки резкости"
 
 #. mp4/theora combination is not supported.
-#: src/hb-backend.c:4572
+#: src/hb-backend.c:4672
 msgid ""
 "Theora is not supported in the MP4 container.\n"
 "\n"
@@ -3445,7 +4011,7 @@ msgstr ""
 "Если продолжите, для вас будет выбран ffmpeg."
 
 #. webm only supports vp8, vp9 and av1.
-#: src/hb-backend.c:4581
+#: src/hb-backend.c:4681
 msgid ""
 "Only VP8, VP9 and AV1 is supported in the WebM container.\n"
 "\n"
@@ -3457,25 +4023,25 @@ msgstr ""
 "Вам следует выбрать другой видеокодек или контейнер.\n"
 "Если вы продолжите, для вас будет выбран один из них."
 
-#: src/hb-backend.c:4589 src/hb-backend.c:4640 src/hb-backend.c:4657
-#: src/hb-backend.c:4674 src/hb-backend.c:4731 src/hb-backend.c:4784
+#: src/hb-backend.c:4689 src/hb-backend.c:4740 src/hb-backend.c:4757
+#: src/hb-backend.c:4774 src/hb-backend.c:4831 src/hb-backend.c:4884
 msgid "Continue"
 msgstr "Продолжить"
 
-#: src/hb-backend.c:4590
+#: src/hb-backend.c:4690
 msgid "Invalid Video Codec"
 msgstr "Неверный видеокодек"
 
 #. No valid title, stop right there
-#: src/hb-backend.c:4613 src/hb-backend.c:4699
+#: src/hb-backend.c:4713 src/hb-backend.c:4799
 msgid "No title found.\n"
 msgstr "Название не найдено.\n"
 
-#: src/hb-backend.c:4640 src/hb-backend.c:4657
+#: src/hb-backend.c:4740 src/hb-backend.c:4757
 msgid "Invalid Subtitle Selection"
 msgstr "Неверный выбор субтитров"
 
-#: src/hb-backend.c:4641
+#: src/hb-backend.c:4741
 msgid ""
 "Only one subtitle may be burned into the video.\n"
 "\n"
@@ -3487,7 +4053,7 @@ msgstr ""
 "Вы должны изменить настройки субтитров.\n"
 "Если продолжите, некоторые субтитры будут потеряны."
 
-#: src/hb-backend.c:4658
+#: src/hb-backend.c:4758
 msgid ""
 "WebM in HandBrake only supports burned subtitles.\n"
 "\n"
@@ -3499,11 +4065,11 @@ msgstr ""
 "Вам следует изменить выбор субтитров.\n"
 "Если вы продолжите, некоторые субтитры будут потеряны."
 
-#: src/hb-backend.c:4674
+#: src/hb-backend.c:4774
 msgid "Subtitle File Not Found"
 msgstr "Файл с субтитрами не найден"
 
-#: src/hb-backend.c:4675
+#: src/hb-backend.c:4775
 msgid ""
 "SRT file does not exist or not a regular file.\n"
 "\n"
@@ -3515,11 +4081,11 @@ msgstr ""
 "Вам следует выбрать правильный файл.\n"
 "Если продолжите, эти субтитры будут игнорироваться."
 
-#: src/hb-backend.c:4731 src/hb-backend.c:4784
+#: src/hb-backend.c:4831 src/hb-backend.c:4884
 msgid "Invalid Audio Selection"
 msgstr "Неверный выбор звука"
 
-#: src/hb-backend.c:4732
+#: src/hb-backend.c:4832
 msgid ""
 "The source does not support Pass-Thru.\n"
 "\n"
@@ -3531,7 +4097,7 @@ msgstr ""
 "Вы должны выбрать другой звуковой кодек.\n"
 "Если вы продолжите, один из них будет выбран для вас."
 
-#: src/hb-backend.c:4785
+#: src/hb-backend.c:4885
 #, c-format
 msgid ""
 "%s is not supported in the %s container.\n"
@@ -3544,51 +4110,51 @@ msgstr ""
 "Вам следует выбрать другой кодировщик звука.\n"
 "Если продолжите, один будет выбран для вас."
 
-#: src/hb-backend.c:4967
+#: src/hb-backend.c:5067
 msgid "Comb Detect"
 msgstr "Обнаружение гребенки"
 
-#: src/hb-backend.c:4969
+#: src/hb-backend.c:5069
 msgid "Detelecine"
 msgstr "Детелесин"
 
-#: src/hb-backend.c:4971
+#: src/hb-backend.c:5071
 msgid "Deinterlace (Yadif)"
 msgstr "Деинтерлейсинг(Yadif)"
 
-#: src/hb-backend.c:4973
+#: src/hb-backend.c:5073
 msgid "Deinterlace (Bwdif)"
 msgstr "Деинтерлейсинг (Bwdif)"
 
-#: src/hb-backend.c:4977
+#: src/hb-backend.c:5077
 msgid "Deblock"
 msgstr "Подавление блоков"
 
-#: src/hb-backend.c:4979
+#: src/hb-backend.c:5079
 msgid "Denoise (NLMeans)"
 msgstr "Шумоподавление (NLMeans)"
 
-#: src/hb-backend.c:4981
+#: src/hb-backend.c:5081
 msgid "Denoise (HQDN3D)"
 msgstr "Шумоподавление (HQDN3D)"
 
-#: src/hb-backend.c:4983
+#: src/hb-backend.c:5083
 msgid "Chroma Smooth"
 msgstr "Сглаживания цветности"
 
-#: src/hb-backend.c:4985
+#: src/hb-backend.c:5085
 msgid "Sharpen (Unsharp)"
 msgstr "Резкость (Нерезкость)"
 
-#: src/hb-backend.c:4987
+#: src/hb-backend.c:5087
 msgid "Rotate"
 msgstr "Вращение"
 
-#: src/hb-backend.c:4989
+#: src/hb-backend.c:5089
 msgid "Sharpen (lapsharp)"
 msgstr "Резкость (lapsharp)"
 
-#: src/hb-backend.c:4993
+#: src/hb-backend.c:5093
 msgid "Colorspace"
 msgstr "Цветовое пространство"
 
@@ -3639,7 +4205,7 @@ msgstr "Активирован режим энергосбережения."
 msgid "%s free space remaining."
 msgstr "Осталось %s свободного места."
 
-#: src/notifications.c:158 src/queuehandler.c:1171
+#: src/notifications.c:158 src/queuehandler.c:1172
 msgid "Encoding Paused"
 msgstr "Кодирование приостановлено"
 
@@ -3651,71 +4217,101 @@ msgstr "Мои предустановки"
 msgid "Preset Name"
 msgstr "Название предустановки"
 
-#: src/presets.c:1318
+#: src/presets.c:622
+msgid "Web"
+msgstr "Веб"
+
+#: src/presets.c:622
+msgid "Devices"
+msgstr "Устройства"
+
+#: src/presets.c:622
+msgid "Matroska"
+msgstr ""
+
+#: src/presets.c:623
+msgid "Hardware"
+msgstr "Оборудование"
+
+#: src/presets.c:623
+msgid "Professional"
+msgstr "Профессиональные"
+
+#: src/presets.c:661
+msgid "Preset"
+msgstr "Пресет"
+
+#: src/presets.c:663 src/presets.c:1465
+msgid "Official"
+msgstr "Официальные"
+
+#: src/presets.c:1348
 msgid "ghb_presets_menu_init: Failed to find presets folder."
 msgstr "ghb_presets_menu_init: Не удалось найти папку предустановок."
 
-#: src/presets.c:1493
+#: src/presets.c:1524
 msgid "Failed to find parent folder when adding child."
 msgstr "Не удалось найти родительскую папку."
 
-#: src/presets.c:1980
+#: src/presets.c:2029
 msgid "Load backup presets"
 msgstr "Загрузить резервную копию предустановки"
 
-#: src/presets.c:1980
+#: src/presets.c:2029
 msgid "Get me out of here!"
 msgstr "Забери меня отсюда!"
 
-#: src/presets.c:1981
+#: src/presets.c:2030
 msgid ""
-"Presets found are newer than what is supported by this version of HandBrake!\n"
+"Presets found are newer than what is supported by this version of "
+"HandBrake!\n"
 "\n"
 "Would you like to continue?"
 msgstr ""
-"Найденные предустановки новее, чем то, что поддерживается этой версией HandBrake!\n"
+"Найденные предустановки новее, чем то, что поддерживается этой версией "
+"HandBrake!\n"
 "\n"
 "Продолжить?"
 
-#: src/presets.c:2161 src/presets.c:2543 src/title-add.c:124
-#: src/title-add.c:134
+#: src/presets.c:2210 src/presets.c:2592 src/title-add.c:125
+#: src/title-add.c:135
 msgid "Overwrite"
 msgstr "Перезаписать"
 
-#: src/presets.c:2162 src/presets.c:2544
+#: src/presets.c:2211 src/presets.c:2593
 msgid "Overwrite Preset?"
 msgstr "Перезаписать предустановку?"
 
-#: src/presets.c:2163 src/presets.c:2545
+#: src/presets.c:2212 src/presets.c:2594
 #, c-format
 msgid "The preset “%s” already exists. Do you want to overwrite it?"
 msgstr "Предустановка «%s» уже существует. Перезаписать ее?"
 
-#: src/presets.c:2252
+#: src/presets.c:2301
 msgid "Import Preset"
 msgstr "Импорт предустановки"
 
-#: src/presets.c:2258
+#: src/presets.c:2307
 msgid "Presets (*.json)"
 msgstr "Предустановки (*.json)"
 
-#: src/presets.c:2367
+#: src/presets.c:2416
 msgid "Export Preset"
 msgstr "Экспорт предустановки"
 
-#: src/presets.c:2768
+#: src/presets.c:2817
 msgid "_Delete"
 msgstr "_Удалить"
 
-#: src/presets.c:2769
+#: src/presets.c:2818
 msgid "Delete Folder?"
 msgstr "Удалить папку?"
 
-#: src/presets.c:2769
+#: src/presets.c:2818
 msgid "Delete Preset?"
 msgstr "Удалить предустановку?"
 
-#: src/presets.c:2770
+#: src/presets.c:2819
 #, c-format
 msgid ""
 "Are you sure you want to delete “%s”?\n"
@@ -3724,46 +4320,50 @@ msgstr ""
 "Удалить “%s”?\n"
 "Удаленные элементы восстановить невозможно."
 
-#: src/preview.c:154
+#: src/preview.c:157
 msgid "Pause Preview"
 msgstr "Приостановить предпросмотр"
 
-#: src/preview.c:158
+#: src/preview.c:161
 msgid "Stop Encoding Preview"
 msgstr "Остановить предпросмотр кодирования"
 
-#: src/preview.c:162
+#: src/preview.c:165
 msgid "Play Preview"
 msgstr "Проигрывать предпросмотр"
 
-#: src/preview.c:288
+#: src/preview.c:291
 msgid "Playback Error"
 msgstr "Ошибка воспроизведения"
 
-#: src/preview.c:291
+#: src/preview.c:294
 msgid "The video could not be played. For more details, see the Activity Log."
 msgstr ""
 "Не удалось воспроизвести видео. Более подробную информацию смотрите в "
 "журнале действий."
 
-#: src/queuehandler.c:128
+#: src/preview.c:470
+msgid "Done"
+msgstr "Готово"
+
+#: src/queuehandler.c:129
 #, c-format
 msgid "%s (Modified)"
 msgstr "%s (изменён)"
 
-#: src/queuehandler.c:176
+#: src/queuehandler.c:177
 msgid "Time:"
 msgstr "Время:"
 
-#: src/queuehandler.c:220
+#: src/queuehandler.c:221
 msgid "Align A/V"
 msgstr "Выровнять А/В"
 
-#: src/queuehandler.c:230
+#: src/queuehandler.c:231
 msgid "iPod 5G"
 msgstr "iPod 5G"
 
-#: src/queuehandler.c:262
+#: src/queuehandler.c:263
 #, c-format
 msgid ""
 "%d:%d:%d:%d Crop\n"
@@ -3776,42 +4376,42 @@ msgstr ""
 "Соотношение сторон пикселей %d:%d\n"
 "Соотношение сторон дисплея %s"
 
-#: src/queuehandler.c:291
+#: src/queuehandler.c:292
 #, c-format
 msgid "%s, Bitrate %dkbps"
 msgstr "%s, Битрейт: %dкбит/с"
 
-#: src/queuehandler.c:297
+#: src/queuehandler.c:298
 #, c-format
 msgid "%s, Constant Quality %.4g(%s)"
 msgstr "%s, Постоянное качество %.4g(%s)"
 
-#: src/queuehandler.c:304
+#: src/queuehandler.c:305
 #, c-format
 msgid " (Multi Pass)"
 msgstr "(Многопроходной)"
 
-#: src/queuehandler.c:336
+#: src/queuehandler.c:337
 #, c-format
 msgid "%sPreset %s"
 msgstr "%sПредустановка %s"
 
-#: src/queuehandler.c:341
+#: src/queuehandler.c:342
 #, c-format
 msgid "%sTune %s"
 msgstr "%sНастройка %s"
 
-#: src/queuehandler.c:346
+#: src/queuehandler.c:347
 #, c-format
 msgid "%sProfile %s"
 msgstr "%sПрофиль %s"
 
-#: src/queuehandler.c:351
+#: src/queuehandler.c:352
 #, c-format
 msgid "%sLevel %s"
 msgstr "%sУровень %s"
 
-#: src/queuehandler.c:368
+#: src/queuehandler.c:369
 #, c-format
 msgid ""
 "\n"
@@ -3820,7 +4420,7 @@ msgstr ""
 "\n"
 "Постоянная частота кадров %s кадров в секунду"
 
-#: src/queuehandler.c:372
+#: src/queuehandler.c:373
 #, c-format
 msgid ""
 "\n"
@@ -3829,7 +4429,7 @@ msgstr ""
 "\n"
 "Пиковая частота кадров %s кадров в секунду (может быть ниже)"
 
-#: src/queuehandler.c:377
+#: src/queuehandler.c:378
 #, c-format
 msgid ""
 "\n"
@@ -3838,76 +4438,76 @@ msgstr ""
 "\n"
 "Переменная частота кадров %s кадров в секунду"
 
-#: src/queuehandler.c:545
+#: src/queuehandler.c:546
 msgid "kbps"
 msgstr "кбит/с"
 
-#: src/queuehandler.c:679 src/queuehandler.c:704
+#: src/queuehandler.c:680 src/queuehandler.c:705
 msgid "Pending"
 msgstr "Ожидание"
 
-#: src/queuehandler.c:691 src/queuehandler.c:1182
+#: src/queuehandler.c:692 src/queuehandler.c:1183
 msgid "Completed"
 msgstr "Завершено"
 
-#: src/queuehandler.c:695 src/queuehandler.c:1186
+#: src/queuehandler.c:696 src/queuehandler.c:1187
 msgid "Canceled"
 msgstr "Отменено"
 
-#: src/queuehandler.c:699 src/queuehandler.c:1190
+#: src/queuehandler.c:700 src/queuehandler.c:1191
 msgid "Failed"
 msgstr "Сбой"
 
-#: src/queuehandler.c:740 src/queuehandler.c:768 src/queuehandler.c:1230
-#: src/queuehandler.c:1258
+#: src/queuehandler.c:741 src/queuehandler.c:769 src/queuehandler.c:1231
+#: src/queuehandler.c:1259
 #, c-format
 msgid "%d Day %02d:%02d:%02d"
 msgstr "%d день %02d:%02d:%02d"
 
-#: src/queuehandler.c:743 src/queuehandler.c:771 src/queuehandler.c:1233
-#: src/queuehandler.c:1261
+#: src/queuehandler.c:744 src/queuehandler.c:772 src/queuehandler.c:1234
+#: src/queuehandler.c:1262
 #, c-format
 msgid "%d Days %02d:%02d:%02d"
 msgstr "%d дня %02d:%02d:%02d"
 
-#: src/queuehandler.c:784 src/queuehandler.c:1274
+#: src/queuehandler.c:785 src/queuehandler.c:1275
 msgid "B"
 msgstr "B"
 
-#: src/queuehandler.c:788 src/queuehandler.c:1278
+#: src/queuehandler.c:789 src/queuehandler.c:1279
 msgid "KB"
 msgstr "КБ"
 
-#: src/queuehandler.c:793 src/queuehandler.c:1283
+#: src/queuehandler.c:794 src/queuehandler.c:1284
 msgid "MB"
 msgstr "МБ"
 
-#: src/queuehandler.c:809 src/queuehandler.c:1299
+#: src/queuehandler.c:810 src/queuehandler.c:1300
 msgid "Not Available"
 msgstr "Недоступно"
 
-#: src/queuehandler.c:1134
+#: src/queuehandler.c:1135
 msgid "Foreign Audio Search"
 msgstr "Поиск иностранного аудио"
 
-#: src/queuehandler.c:1138
+#: src/queuehandler.c:1139
 msgid "Encode"
 msgstr "Кодирование"
 
-#: src/queuehandler.c:1142
+#: src/queuehandler.c:1143
 msgid "Encode Analysis Pass"
 msgstr "Проход анализа кодирования"
 
-#: src/queuehandler.c:1146
+#: src/queuehandler.c:1147
 msgid "Encode Final Pass"
 msgstr "Последний проход кодирования"
 
 #. Should never happen
-#: src/queuehandler.c:1151
+#: src/queuehandler.c:1152
 msgid "Error"
 msgstr "Ошибка"
 
-#: src/queuehandler.c:1155
+#: src/queuehandler.c:1156
 #, c-format
 msgid ""
 "pass %d of %d\n"
@@ -3916,32 +4516,27 @@ msgstr ""
 "проход %d из %d\n"
 "%s"
 
-#: src/queuehandler.c:1167
+#: src/queuehandler.c:1168
 msgid "Scanning Title"
 msgstr "Сканирование заголовка"
 
-#: src/queuehandler.c:1175
+#: src/queuehandler.c:1176
 msgid "Encoding In Progress"
 msgstr "Кодирование в процессе"
 
-#. Should never happen
-#: src/queuehandler.c:1195
-msgid "Unknown"
-msgstr "Неизвестно"
-
-#: src/queuehandler.c:1383
+#: src/queuehandler.c:1384
 msgid "Export Queue"
 msgstr "Экспорт очереди"
 
-#: src/queuehandler.c:1466
+#: src/queuehandler.c:1467
 msgid "Import Queue"
 msgstr "Импорт очереди"
 
-#: src/queuehandler.c:1616
+#: src/queuehandler.c:1617
 msgid "Low Disk Space: Encoding Paused"
 msgstr "Недостаточно места на диске: кодирование приостановлено"
 
-#: src/queuehandler.c:1619
+#: src/queuehandler.c:1620
 #, c-format
 msgid ""
 "The destination filesystem is almost full: %s free.\n"
@@ -3953,43 +4548,43 @@ msgstr ""
 "Назначение: %s\n"
 "Кодирование может быть неполным, если продолжите."
 
-#: src/queuehandler.c:1624
+#: src/queuehandler.c:1625
 msgid "Resume, I've fixed the problem"
 msgstr "Возобновить, я исправил проблему"
 
-#: src/queuehandler.c:1625
+#: src/queuehandler.c:1626
 msgid "Resume, Don't tell me again"
 msgstr "Возобновить, не говорить мне снова"
 
-#: src/queuehandler.c:1700
+#: src/queuehandler.c:1701
 msgid "Remove Item in Progress?"
 msgstr "Удалить элемент в процессе?"
 
-#: src/queuehandler.c:1702
+#: src/queuehandler.c:1703
 msgid "Cancel and Remove"
 msgstr "Отменить и удалить"
 
-#: src/queuehandler.c:1842 src/queuehandler.c:1855
+#: src/queuehandler.c:1848 src/queuehandler.c:1867
 msgid "Stop"
 msgstr "Остановить"
 
-#: src/queuehandler.c:1843 src/queuehandler.c:1856
+#: src/queuehandler.c:1849 src/queuehandler.c:1868
 msgid "Stop Encoding"
 msgstr "Остановить кодирование"
 
-#: src/queuehandler.c:1868
+#: src/queuehandler.c:1880
 msgid "S_top Encoding"
 msgstr "О_становить кодирование"
 
-#: src/queuehandler.c:1886 src/queuehandler.c:1899
-msgid "Resume"
-msgstr "Возобновить"
-
-#: src/queuehandler.c:1887 src/queuehandler.c:1900
+#: src/queuehandler.c:1899 src/queuehandler.c:1912
 msgid "Resume Encoding"
 msgstr "Продолжить кодирование"
 
 #: src/queuehandler.c:1911
+msgid "Resume"
+msgstr "Возобновить"
+
+#: src/queuehandler.c:1923
 msgid "_Resume Encoding"
 msgstr "_Продолжить кодирование"
 
@@ -4006,49 +4601,41 @@ msgstr "Записать в видео"
 msgid "Passthru"
 msgstr "Транзитная передача"
 
-#: src/subtitlehandler.c:120
-msgid "Default"
-msgstr "По умолчанию"
-
-#: src/subtitlehandler.c:1235
-msgid "Add Subtitles"
-msgstr "Добавить субтитры"
-
-#: src/subtitlehandler.c:1453
+#: src/subtitlehandler.c:1451
 #, c-format
 msgid "Preferred Language: %s"
 msgstr "Предпочитаемый язык: %s"
 
-#: src/subtitlehandler.c:1466
+#: src/subtitlehandler.c:1464
 #, c-format
 msgid "Add %s subtitle track if default audio is not %s"
 msgstr "Добавить %s дорожку субтитров, если не звука по умолчанию %s"
 
-#: src/subtitlehandler.c:1471
+#: src/subtitlehandler.c:1469
 #, c-format
 msgid "Add subtitle track if default audio is not your preferred language"
 msgstr ""
 "Добавить дорожку субтитров, если для звука по умолчанию нет нужного языка"
 
-#: src/title-add.c:103 src/title-add.c:112
+#: src/title-add.c:104 src/title-add.c:113
 msgid "Invalid Destination"
 msgstr "Недопустимое место назначения"
 
-#: src/title-add.c:104
+#: src/title-add.c:105
 #, c-format
-msgid "“%s” is is not a valid directory."
-msgstr "«%s» не является допустимым каталогом."
+msgid "“%s” is not a valid directory."
+msgstr "«%s» — недопустимая папка."
 
-#: src/title-add.c:113
+#: src/title-add.c:114
 #, c-format
 msgid "“%s” is not a writable directory."
 msgstr "«%s» не является каталогом, доступным для записи."
 
-#: src/title-add.c:124 src/title-add.c:134
+#: src/title-add.c:125 src/title-add.c:135
 msgid "Overwrite File?"
 msgstr "Перезаписать файл?"
 
-#: src/title-add.c:125
+#: src/title-add.c:126
 #, c-format
 msgid ""
 "The file “%s” already exists.\n"
@@ -4057,7 +4644,7 @@ msgstr ""
 "Файл «%s» уже существует.\n"
 "Перезаписать его?"
 
-#: src/title-add.c:135
+#: src/title-add.c:136
 #, c-format
 msgid ""
 "Destination: %s\n"
@@ -4070,7 +4657,7 @@ msgstr ""
 "Другое задание в очереди имеет это же назначение.\n"
 "Хотите его перезаписать?"
 
-#: src/title-add.c:352
+#: src/title-add.c:353
 msgid ""
 "Duplicate destination files detected. Duplicates will not be added to the "
 "queue."
@@ -4078,16 +4665,16 @@ msgstr ""
 "Обнаружены повторяющиеся файлы назначения. Дубликаты не будут добавлены в "
 "очередь."
 
-#: src/title-add.c:445
+#: src/title-add.c:446
 msgid "Select this title for adding to the queue.\n"
 msgstr "Отметить все названия для добавления в очередь.\n"
 
 #. Title label
-#: src/title-add.c:453
+#: src/title-add.c:454
 msgid "No Title"
 msgstr "Без названия"
 
-#: src/title-add.c:463
+#: src/title-add.c:464
 msgid ""
 "There is another title with the same destination file name.\n"
 "This title will not be added to the queue unless you change\n"
@@ -4097,21 +4684,41 @@ msgstr ""
 "Это название не будет добавлено в очередь, если не изменить\n"
 "имя выходного файла.\n"
 
-#: src/title-add.c:832
+#: src/title-add.c:833 src/title-add.c:971
 msgid "OK"
 msgstr "OK"
 
-#: src/title-add.c:832
+#: src/title-add.c:833 src/title-add.c:971
 msgid "Cannot Add Titles"
 msgstr "Не удалось добавить название"
 
-#: src/title-add.c:833
+#: src/title-add.c:834 src/title-add.c:972
 msgid ""
 "The filenames are not unique. Please choose\n"
 "a unique destination filename for each title."
 msgstr ""
 "Имена файлов не уникальны. Выберите уникальное\n"
 "имя файла назначения для каждого названия."
+
+#: src/title-add.c:891
+#, c-format
+msgid "Convert %d clip"
+msgid_plural "Convert %d clips"
+msgstr[0] "Конвертировать %d клип"
+msgstr[1] "Конвертировать %d клипа"
+msgstr[2] "Конвертировать %d клипов"
+
+#: src/title-add.c:910
+msgid "Settings changes apply to every clip."
+msgstr "Изменения применяются ко всем клипам."
+
+#: src/title-add.c:911
+msgid "Settings changes only affect the selected clip."
+msgstr "Изменения касаются только выбранного клипа."
+
+#: src/title-add.c:921
+msgid "Add all clips to the queue"
+msgstr "Добавить все клипы в очередь"
 
 #: src/videohandler.c:154
 msgid "Additional advanced arguments that can be passed to the video encoder."
@@ -4126,14 +4733,104 @@ msgstr "Полный список параметров кодировщика:"
 msgid "Warning: lossless"
 msgstr "Предупреждение: без потерь"
 
-#: data/fr.handbrake.ghb.desktop.in:3
+#: data/fr.handbrake.HandBrakeAdw.desktop.in:2
+msgid "HandBrake-Adw"
+msgstr ""
+
+#: data/fr.handbrake.HandBrakeAdw.desktop.in:3
 msgid "Media Transcoder"
 msgstr "Медиа-транскодер"
 
-#: data/fr.handbrake.ghb.desktop.in:4
+#: data/fr.handbrake.HandBrakeAdw.desktop.in:4
 msgid "Transcodes DVD, Blu-ray, and other media"
 msgstr "Перекодирует DVD, Blu-ray и другие носители"
 
-#: data/fr.handbrake.ghb.desktop.in:10
+#: data/fr.handbrake.HandBrakeAdw.desktop.in:10
 msgid "Format Converter;Video Encoder;"
 msgstr "Конвертер форматов; видеокодер;"
+
+#~ msgid ""
+#~ "Copyright © 2008-2024 John Stebbins\n"
+#~ "Copyright © 2004-2024, HandBrake Devs"
+#~ msgstr ""
+#~ "Авторские права © 2008-2024 John Stebbins\n"
+#~ "Авторские права © 2004-2024, HandBrake Devs"
+
+#~ msgid "Add To Queue"
+#~ msgstr "Добавить в очередь"
+
+#~ msgid "Preview"
+#~ msgstr "Предварительный просмотр"
+
+#~ msgid "Activity"
+#~ msgstr "Активность"
+
+#~ msgid "<b>Source:</b>"
+#~ msgstr "<b>Источник:</b>"
+
+#~ msgid "<b>Title:</b>"
+#~ msgstr "<b>Название:</b>"
+
+#~ msgid "<b>Preset:</b>"
+#~ msgstr "<b>Предустановка:</b>"
+
+#~ msgid "<u><i>Modified</i></u>"
+#~ msgstr "<u><i>Изменён</i></u>"
+
+#~ msgid "Format:"
+#~ msgstr "Формат:"
+
+#~ msgid "Duration:"
+#~ msgstr "Продолжительность:"
+
+#~ msgid "Tracks:"
+#~ msgstr "Дорожки:"
+
+#~ msgid "Filters:"
+#~ msgstr "Фильтры:"
+
+#~ msgid "Size:"
+#~ msgstr "Размер:"
+
+#~ msgid "<b>Source Dimensions</b>"
+#~ msgstr "<b>Размеры источника</b>"
+
+#~ msgid "Storage Size:"
+#~ msgstr "Размер источника:"
+
+#~ msgid "Aspect Ratio:"
+#~ msgstr "Соотношение сторон:"
+
+#~ msgid "<b>Orientation &amp; Cropping</b>"
+#~ msgstr "<b>Ориентация и обрезка</b>"
+
+#~ msgid "<b>Resolution &amp; Scaling</b>"
+#~ msgstr "<b>Разрешение и масштабирование</b>"
+
+#~ msgid "<b>Borders</b>"
+#~ msgstr "<b>Рамки</b>"
+
+#~ msgid "<b>Final Dimensions</b>"
+#~ msgstr "<b>Окончательные размеры</b>"
+
+#~ msgid "Constant Quality:"
+#~ msgstr "Постоянное качество:"
+
+#~ msgid "Bitrate (kbps):    "
+#~ msgstr "Битрейт (кбит/с):   "
+
+#~ msgid "<b>Save As:</b>"
+#~ msgstr "<b>Сохранить как:</b>"
+
+#~ msgid "<b>To:</b>"
+#~ msgstr "<b>В:</b>"
+
+#~ msgid "Add Audio Track"
+#~ msgstr "Добавить звуковую дорожку"
+
+#~ msgid "Add Subtitles"
+#~ msgstr "Добавить субтитры"
+
+#, c-format
+#~ msgid "“%s” is is not a valid directory."
+#~ msgstr "«%s» не является допустимым каталогом."
