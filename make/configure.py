@@ -1636,7 +1636,8 @@ try:
     # twice, so extract the info we need here from sys.argv
     arch_gcc = None
     cross    = None
-    xcode_opts = { 'disabled': False, 'config': None }
+    # HandBrake-Adw: there is no Xcode (Cocoa) app, macOS builds the GTK interface
+    xcode_opts = { 'disabled': not os.path.isdir( os.path.join( os.path.dirname( os.path.abspath( sys.argv[0] ) ), '..', 'macosx' ) ), 'config': None }
     i = 0
     while i < len(sys.argv):
         if re.match( r'^--arch=(.+)$', sys.argv[i] ):
@@ -2128,8 +2129,9 @@ int main()
     doc.add( 'FEATURE.libdovi',       int( options.enable_libdovi ))
 
     if build_tuple.match( '*-*-darwin*' ) and options.cross is None:
-        doc.add( 'FEATURE.xcode',      int( not (Tools.xcodebuild.fail or options.disable_xcode) ))
-        if not Tools.xcodebuild.fail and not options.disable_xcode:
+        use_xcode = not (Tools.xcodebuild.fail or options.disable_xcode or xcode_opts['disabled'])
+        doc.add( 'FEATURE.xcode',      int( use_xcode ))
+        if use_xcode:
             doc.addBlank()
             doc.add( 'XCODE.prefix',  cfg.xcode_prefix_final )
             doc.add( 'XCODE.prefix/', cfg.xcode_prefix_final + os.sep )
