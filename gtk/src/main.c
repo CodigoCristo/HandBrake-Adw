@@ -66,13 +66,24 @@ get_app_dir (const char *app_cmd)
 int
 main (int argc, char *argv[])
 {
-#if defined(_WIN32)
-    // Tell gdk pixbuf where it's loader config file is.
-    _putenv_s("GDK_PIXBUF_MODULE_FILE", "ghb.exe.local/loaders.cache");
-#endif
     setlocale(LC_ALL, "");
 
     g_autofree char *app_dir = get_app_dir(argv ? argv[0] : NULL);
+#if defined(_WIN32)
+    // Tell gdk-pixbuf where its loader cache is: next to the executable
+    // (upstream layout) or in <prefix>/lib (HandBrake-Adw bundle layout).
+    {
+        g_autofree char *prefix = g_path_get_dirname(app_dir);
+        g_autofree char *local = g_build_filename(app_dir, "ghb.exe.local",
+                                                  "loaders.cache", NULL);
+        g_autofree char *bundled = g_build_filename(prefix, "lib", "gdk-pixbuf-2.0",
+                                                    "2.10.0", "loaders.cache", NULL);
+        if (g_file_test(local, G_FILE_TEST_EXISTS))
+            g_setenv("GDK_PIXBUF_MODULE_FILE", local, TRUE);
+        else if (g_file_test(bundled, G_FILE_TEST_EXISTS))
+            g_setenv("GDK_PIXBUF_MODULE_FILE", bundled, TRUE);
+    }
+#endif
     const char *textdomaindir = getenv("TEXTDOMAINDIR");
     g_autofree char *locale_dir;
     if (textdomaindir)
