@@ -1711,10 +1711,10 @@ try:
             xname = os.path.splitext( bname )
             if xname and xname[0]:
                 xcconfigMode[xname[0]] = bname
-        if not 'native' in xcconfigMode:
-            raise Exception( 'native xcconfig not found' )
-        xcconfigMode.default = 'native'
-        xcconfigMode.mode = xcconfigMode.default
+        # HandBrake-Adw: no macosx/ (Xcode app) directory, nothing to select
+        if 'native' in xcconfigMode:
+            xcconfigMode.default = 'native'
+            xcconfigMode.mode = xcconfigMode.default
 
     ## re-run tools with cross-compilation needs
     if cross:

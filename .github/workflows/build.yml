@@ -255,7 +255,7 @@ jobs:
       - name: Install dependencies
         run: |
           brew install autoconf automake libtool nasm meson ninja cmake pkgconf gettext \
-            gtk4 libadwaita gstreamer librsvg adwaita-icon-theme dylibbundler libxml2 rsync
+            gtk4 libadwaita gstreamer librsvg adwaita-icon-theme dylibbundler libxml2 rsync cargo-c
 
       - name: Build HandBrake-Adw
         run: |
