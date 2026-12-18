@@ -219,6 +219,9 @@ jobs:
                    fontconfig expat libiconv; do
             rm -f "build/contrib/lib/pkgconfig/$n.pc"
           done
+          # Link the C++ runtime from the toolchain only (libhb is built with it);
+          # MSYS2's import libraries would pull a second copy.
+          rm -f "$RUNNER_TEMP"/msys2/$MSYS2_ENV/lib/lib{c++,unwind,stdc++,gcc_s}*.a
           export PKG_CONFIG_LIBDIR="$PWD/build/contrib/lib/pkgconfig:$RUNNER_TEMP/msys2/$MSYS2_ENV/lib/pkgconfig"
           export PKG_CONFIG_PATH=
           .github/scripts/logged.sh "Windows GTK" make -C build gtk.build
