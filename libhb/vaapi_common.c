@@ -53,7 +53,14 @@ int hb_vaapi_available()
     }
     if (NULL == vaapi_device_ctx0)
     {
-        hb_log("hb_vaapi_available: device ctx null");
+        // Logged once: this is queried for every encoder, every time the
+        // encoder list is built, on machines without a VAAPI driver.
+        static int logged = 0;
+        if (!logged)
+        {
+            hb_log("hb_vaapi_available: no VAAPI device, VAAPI encoders disabled");
+            logged = 1;
+        }
         return 0;
     }
     return 1;

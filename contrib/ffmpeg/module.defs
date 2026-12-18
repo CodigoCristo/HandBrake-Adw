@@ -222,6 +222,7 @@ ifeq (1,$(FEATURE.vaapi))
 FFMPEG.CONFIGURE.extra += \
      --enable-hwaccels \
      --enable-vaapi \
+     --disable-xlib \
      --enable-encoder=h264_vaapi \
      --enable-encoder=hevc_vaapi \
      --enable-encoder=av1_vaapi \
