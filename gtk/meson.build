@@ -97,7 +97,7 @@ if host_machine.system() == 'windows'
   endforeach
   # POSIX regex (used by libhb): libgnurx from contrib, or the toolchain's own
   # libregex (llvm-mingw), which meson may not find in its search paths.
-  regex = cc.find_library('regex', required: false)
+  regex = cc.find_library('regex', dirs: hb_dir / 'contrib' / 'lib', required: false)
   if regex.found()
     ghb_deps += regex
   elif cc.links('int main(void) { return 0; }', args: '-lregex', name: '-lregex')
@@ -113,7 +113,13 @@ elif not cc.has_function('dlopen')
 endif
 
 if not cc.has_function('iconv')
-  ghb_deps += cc.find_library('iconv')
+  # libiconv from HandBrake's contrib when the C library has no iconv (mingw)
+  iconv = cc.find_library('iconv', dirs: hb_dir / 'contrib' / 'lib', required: false)
+  if iconv.found()
+    ghb_deps += iconv
+  else
+    add_project_link_arguments('-liconv', language: ['c', 'cpp'])
+  endif
   add_project_arguments('-DLIBICONV_PLUG', language: ['c', 'cpp'])
 endif
 
