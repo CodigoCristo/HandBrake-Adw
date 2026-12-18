@@ -95,6 +95,11 @@ if host_machine.system() == 'windows'
   foreach dll: win_dlls
     ghb_deps += cc.find_library(dll)
   endforeach
+elif host_machine.system() == 'darwin'
+  ghb_deps += dependency('appleframeworks', modules: ['IOKit', 'CoreServices',
+    'CoreText', 'CoreGraphics', 'AudioToolbox', 'VideoToolbox', 'CoreMedia',
+    'CoreVideo', 'IOSurface', 'Foundation', 'DiskArbitration', 'Metal'])
+  ghb_deps += cc.find_library('iconv')
 elif not cc.has_function('dlopen')
   ghb_deps += cc.find_library('dl')
 endif
