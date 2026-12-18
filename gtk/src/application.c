@@ -373,37 +373,14 @@ io_redirect (GhbApplication *self, signal_user_data_t *ud)
 
 G_MODULE_EXPORT void drive_changed_cb(GVolumeMonitor *gvm, GDrive *gd, gpointer data);
 
-#if defined(_WIN32)
-G_MODULE_EXPORT GdkFilterReturn
-win_message_cb(GdkXEvent *wmevent, GdkEvent *event, gpointer data)
-{
-    signal_user_data_t *ud = ghb_ud();
-    MSG *msg = (MSG*)wmevent;
-
-    if (msg->message == WM_DEVICECHANGE)
-    {
-        wm_drive_changed(wmevent, ud);
-    }
-    return GDK_FILTER_CONTINUE;
-}
-#endif
-
 static void
 watch_volumes(signal_user_data_t *ud)
 {
-#if !defined(_WIN32)
+    // GIO's volume monitor also works on Windows (GTK4 has no GDK event filters)
     GVolumeMonitor *gvm;
     gvm = g_volume_monitor_get();
 
     g_signal_connect(gvm, "drive-changed", G_CALLBACK(drive_changed_cb), ud);
-#else
-    GdkWindow *window;
-    GtkWidget *widget;
-
-    widget = ghb_builder_widget("hb_window");
-    window = gtk_widget_get_parent_window(widget);
-    gdk_window_add_filter(window, win_message_cb, ud);
-#endif
 }
 
 G_MODULE_EXPORT void video_option_changed_cb(GtkWidget *widget, gpointer data);
