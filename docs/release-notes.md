@@ -13,11 +13,18 @@
 - Full Spanish translation of the new interface
 
 ### Downloads
-| File | How to install |
+| File | Platform |
 |---|---|
-| `HandBrake-Adw-x86_64.AppImage` | Any recent Linux distro (glibc ≥ 2.41): `chmod +x HandBrake-Adw-x86_64.AppImage` and run it |
-| `fr.handbrake.HandBrakeAdw-*.flatpak` | `flatpak install --user fr.handbrake.HandBrakeAdw-*.flatpak` (needs the Flathub GNOME 51 runtime) |
-| `handbrake-adw-*.pkg.tar.zst` | Arch Linux: `sudo pacman -U handbrake-adw-*.pkg.tar.zst` |
+| `HandBrake-Adw-<ver>-x86_64-Win_GUI.exe` / `-arm64-Win_GUI.exe` | Windows installer (Start menu and desktop shortcuts) |
+| `HandBrake-Adw-<ver>-x86_64-Win_GUI.zip` / `-arm64-Win_GUI.zip` | Windows portable: unzip and run `bin\ghb-adw.exe` |
+| `HandBrakeCLI-Adw-<ver>-win-*.zip`, `LibHB-Adw-<ver>-win-*.zip` | Windows command line and library |
+| `HandBrake-Adw-<ver>-arm64.dmg` / `-x86_64.dmg` | macOS (Apple Silicon / Intel). Not notarized: right click > Open the first time |
+| `HandBrake-Adw-<ver>-*-mac-portable.zip`, `HandBrakeCLI-Adw-<ver>-*.dmg` | macOS portable app and command line |
+| `HandBrake-Adw-<ver>-x86_64.AppImage` | Any recent Linux distro (glibc ≥ 2.41): `chmod +x` and run |
+| `HandBrake-Adw-<ver>-x86_64.flatpak` | `flatpak install --user <file>` (Flathub GNOME 51 runtime) |
+| `HandBrake-Adw.Plugin.IntelMediaSDK-<ver>-x86_64.flatpak` | Optional Intel QSV plugin for the Flatpak |
+| `handbrake-adw-<ver>-1-x86_64.pkg.tar.zst` | Arch Linux: `sudo pacman -U <file>` |
+| `HandBrake-Adw-<ver>-source.tar.bz2` | Source code |
 
 HandBrake-Adw installs alongside the official HandBrake and shares its presets.
-Checksums are in `SHA256SUMS.txt`.
+Checksums are in `SHA256SUMS.txt`; every file has a GitHub build provenance attestation (`gh attestation verify <file> -R CodigoCristo/HandBrake-Adw`).

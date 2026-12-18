@@ -10,6 +10,11 @@ dlltool = 'aarch64-w64-mingw32-dlltool'
 pkgconfig = 'pkg-config'
 pkg-config = 'pkg-config'
 cmake = 'cmake'
+# GLib build tools run on the build machine
+glib-compile-resources = 'glib-compile-resources'
+glib-compile-schemas = 'glib-compile-schemas'
+glib-mkenums = 'glib-mkenums'
+glib-genmarshal = 'glib-genmarshal'
 
 [properties]
 needs_exe_wrapper = true

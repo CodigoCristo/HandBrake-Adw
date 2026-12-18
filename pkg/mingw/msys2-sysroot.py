@@ -7,7 +7,7 @@ libadwaita and GStreamer come prebuilt from MSYS2 (same UCRT/libstdc++ ABI).
 
     msys2-sysroot.py SYSROOT PACKAGE...
 
-The packages end up in SYSROOT/ucrt64. pkg-config files are rewritten so
+The packages end up in SYSROOT/$MSYS2_ENV (default ucrt64). pkg-config files are rewritten so
 their prefix points inside the sysroot.
 """
 
@@ -18,8 +18,11 @@ import sys
 import tarfile
 import urllib.request
 
-REPO = "https://repo.msys2.org/mingw/ucrt64/"
-PREFIX = "mingw-w64-ucrt-x86_64-"
+# MSYS2 environment: ucrt64 (x86_64, GCC/UCRT) or clangarm64 (ARM64, LLVM/UCRT)
+ENV = os.environ.get("MSYS2_ENV", "ucrt64")
+REPO = f"https://repo.msys2.org/mingw/{ENV}/"
+PREFIX = {"ucrt64": "mingw-w64-ucrt-x86_64-",
+          "clangarm64": "mingw-w64-clang-aarch64-"}[ENV]
 
 
 def fetch(url):
@@ -36,7 +39,7 @@ def decompress_zst(data):
 
 def load_db():
     """Return {name: {"filename", "depends", "provides"}} from ucrt64.db."""
-    raw = fetch(REPO + "ucrt64.db")
+    raw = fetch(REPO + f"{ENV}.db")
     if raw[:4] == b"\x28\xb5\x2f\xfd":  # zstd magic
         raw = decompress_zst(raw)
     pkgs, provides = {}, {}
@@ -96,18 +99,18 @@ def main():
         if fn.endswith(".zst"):
             data = decompress_zst(data)
         with tarfile.open(fileobj=io.BytesIO(data)) as tar:
-            members = [m for m in tar.getmembers() if m.name.startswith("ucrt64/")]
+            members = [m for m in tar.getmembers() if m.name.startswith(f"{ENV}/")]
             tar.extractall(sysroot, members=members, filter="tar")
 
     # Point pkg-config files at the sysroot.
-    pcdir = os.path.join(sysroot, "ucrt64", "lib", "pkgconfig")
-    root = os.path.join(sysroot, "ucrt64")
+    pcdir = os.path.join(sysroot, ENV, "lib", "pkgconfig")
+    root = os.path.join(sysroot, ENV)
     for pc in os.listdir(pcdir) if os.path.isdir(pcdir) else []:
         path = os.path.join(pcdir, pc)
         with open(path) as f:
             text = f.read()
         text = re.sub(r"^prefix=.*$", f"prefix={root}", text, flags=re.M)
-        text = text.replace("=/ucrt64", "=" + root)
+        text = text.replace("=/" + ENV, "=" + root)
         with open(path, "w") as f:
             f.write(text)
 

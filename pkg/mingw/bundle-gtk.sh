@@ -4,21 +4,27 @@
 #
 #   pkg/mingw/bundle-gtk.sh SYSROOT TOOLCHAIN_BIN [VERSION]
 #
-# SYSROOT is the MSYS2 tree made by msys2-sysroot.py (with ucrt64/ inside),
-# TOOLCHAIN_BIN the bin/ of the mingw-w64 toolchain used for the build.
-# Output in dist/: HandBrake-Adw-<ver>-win-x64-portable.zip and
-# HandBrake-Adw-<ver>-win-x64-setup.exe.
+# SYSROOT is the MSYS2 tree made by msys2-sysroot.py, TOOLCHAIN_BIN the bin/
+# of the mingw-w64 toolchain used for the build. MSYS2_ENV (ucrt64 or
+# clangarm64) selects the architecture.
+# Output in dist/: HandBrake-Adw-<ver>-<arch>-Win_GUI.zip (portable) and
+# HandBrake-Adw-<ver>-<arch>-Win_GUI.exe (installer).
 
 set -euo pipefail
 
-SYSROOT="$(cd "$1" && pwd)/ucrt64"
+MSYS2_ENV="${MSYS2_ENV:-ucrt64}"
+case "$MSYS2_ENV" in
+    ucrt64)     TRIPLET=x86_64-w64-mingw32;  ARCHNAME=x86_64 ;;
+    clangarm64) TRIPLET=aarch64-w64-mingw32; ARCHNAME=arm64 ;;
+esac
+SYSROOT="$(cd "$1" && pwd)/$MSYS2_ENV"
 TOOLBIN="$2"
 VERSION="${3:-1.0.0}"
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 BUILD="$REPO/build"
 DIST="$REPO/dist"
 APP="$DIST/HandBrake-Adw"
-OBJDUMP=x86_64-w64-mingw32-objdump
+OBJDUMP=$TRIPLET-objdump
 
 log() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 
@@ -38,8 +44,8 @@ cp -r "$PREFIX_DIR/share/." "$APP/share/"
 declare -A DONE=()
 find_dll() {
     local name="$1" d
-    for d in "$SYSROOT/bin" "$TOOLBIN" "$TOOLBIN/../x86_64-w64-mingw32/bin" \
-             "$TOOLBIN/../x86_64-w64-mingw32/lib"; do
+    for d in "$SYSROOT/bin" "$TOOLBIN" "$TOOLBIN/../$TRIPLET/bin" \
+             "$TOOLBIN/../$TRIPLET/lib"; do
         [[ -f "$d/$name" ]] && { echo "$d/$name"; return; }
     done
     # case-insensitive fallback
@@ -130,14 +136,14 @@ https://github.com/CodigoCristo/HandBrake-Adw
 EOF
 
 log "ZIP portable"
-ZIP="$DIST/HandBrake-Adw-$VERSION-win-x64-portable.zip"
+ZIP="$DIST/HandBrake-Adw-$VERSION-$ARCHNAME-Win_GUI.zip"
 rm -f "$ZIP"
 (cd "$DIST" && zip -qr9 "$ZIP" HandBrake-Adw)
 
 log "Instalador NSIS"
 makensis -V2 -DVERSION="$VERSION" -DSRCDIR="$APP" \
     -DICON="$REPO/gtk/icons/fr.handbrake.HandBrakeAdw.ico" \
-    -DOUTFILE="$DIST/HandBrake-Adw-$VERSION-win-x64-setup.exe" \
+    -DOUTFILE="$DIST/HandBrake-Adw-$VERSION-$ARCHNAME-Win_GUI.exe" -DARCH="$ARCHNAME" \
     "$REPO/pkg/mingw/handbrake-adw.nsi"
 
 ls -la "$DIST"
