@@ -1,7 +1,7 @@
 # Copyright (C) 2026-2026 HandBrake Team
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-project('handbrake-gtk', 'c', 'cpp',
+project('handbrake-adw', 'c', 'cpp',
   version: run_command('data/version.py', check: true).stdout().strip(),
   license: 'GPL-2.0-only',
   meson_version: '>= 0.51.0',
@@ -9,7 +9,8 @@ project('handbrake-gtk', 'c', 'cpp',
 
 # Minimum versions for dependencies
 glib_min = '>= 2.68'
-gtk_min  = '>= 4.6'
+gtk_min  = '>= 4.14'
+adw_min  = '>= 1.7'
 
 cc = meson.get_compiler('c')
 i18n = import('i18n')
@@ -33,6 +34,7 @@ ghb_deps = [
   dependency('gthread-2.0', version: glib_min),
   dependency('gmodule-2.0', version: glib_min),
   dependency('gtk4', version: gtk_min),
+  dependency('libadwaita-1', version: adw_min),
   dependency('jansson'),
   dependency('libass'),
   dependency('libavcodec'),
@@ -64,6 +66,10 @@ endif
 
 if get_option('qsv').enabled()
   ghb_deps += dependency('vpl')
+endif
+
+if get_option('vaapi').enabled()
+  ghb_deps += [dependency('libva'), dependency('libva-drm')]
 endif
 
 if get_option('x265').enabled()
@@ -107,7 +113,7 @@ if (cc.has_function('strerror_r'))
 endif
 
 add_project_arguments('-DGDK_VERSION_MIN_REQUIRED=GDK_VERSION_4_6',
-'-DGDK_VERSION_MAX_ALLOWED=GDK_VERSION_4_6', language: 'c')
+'-DGDK_VERSION_MAX_ALLOWED=GDK_VERSION_4_14', language: 'c')
 
 compile_args = cc.get_supported_arguments(
   '-Wno-missing-field-initializers',

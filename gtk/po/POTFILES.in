@@ -9,6 +9,8 @@ src/ui/ghb-file-button.ui
 src/ui/ghb-queue-row.ui
 
 # Source code
+src/adw-preview.c
+src/application.c
 src/audiohandler.c
 src/callbacks.c
 src/chapters.c
@@ -26,4 +28,4 @@ src/title-add.c
 src/videohandler.c
 
 # Other files
-data/fr.handbrake.ghb.desktop.in
+data/fr.handbrake.HandBrakeAdw.desktop.in

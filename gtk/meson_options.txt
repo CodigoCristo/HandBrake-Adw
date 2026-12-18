@@ -33,6 +33,11 @@ option('qsv',
        value: 'disabled',
        description: 'Enable QSV encoder')
 
+option('vaapi',
+       type: 'feature',
+       value: 'disabled',
+       description: 'Enable VAAPI encoders (AMD/Intel via libva)')
+
 option('x265',
        type: 'feature',
        value: 'disabled',

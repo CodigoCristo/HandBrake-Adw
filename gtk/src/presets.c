@@ -616,6 +616,13 @@ preset_get_fullname(hb_preset_index_t *path, const char * sep, gboolean escape)
     return str;
 }
 
+// Official preset categories (preset/preset_builtin.json)
+G_GNUC_UNUSED static const char *preset_category_names[] =
+{
+    N_("General"), N_("Web"), N_("Devices"), N_("Matroska"),
+    N_("Hardware"), N_("Professional"),
+};
+
 static void
 set_preset_menu_button_label(signal_user_data_t *ud, hb_preset_index_t *path)
 {
@@ -627,13 +634,39 @@ set_preset_menu_button_label(signal_user_data_t *ud, hb_preset_index_t *path)
 
     dict = hb_preset_get(path);
     type = ghb_dict_get_int(dict, "Type");
-    fullname = preset_get_fullname(path, "  >  ", FALSE);
     widget = ghb_builder_widget("presets_menu_button");
-    text = g_strdup_printf("%s%s", type == HB_PRESET_TYPE_CUSTOM ?
-                                   "Custom" : "Official", fullname);
-    gtk_menu_button_set_label(GTK_MENU_BUTTON(widget), text);
+
+    // HandBrake-Adw: "Official, General" on top, preset name below
+    hb_preset_index_t *parent_path = hb_preset_index_dup(path);
+    if (parent_path->depth > 0)
+        parent_path->depth--;
+    fullname = preset_get_fullname(parent_path, ", ", FALSE);
+    free(parent_path);
+    if (type == HB_PRESET_TYPE_OFFICIAL)
+    {
+        g_auto(GStrv) parts = g_strsplit(fullname, ", ", -1);
+        for (int i = 0; parts[i] != NULL; i++)
+        {
+            if (parts[i][0] != 0)
+            {
+                char *tr = g_strdup(_(parts[i]));
+                g_free(parts[i]);
+                parts[i] = tr;
+            }
+        }
+        char *joined = g_strjoinv(", ", parts);
+        free(fullname);
+        fullname = joined;
+    }
+    text = g_strdup_printf("%s: %s%s", _("Preset"),
+                           type == HB_PRESET_TYPE_CUSTOM ?
+                           _("Custom") : _("Official"), fullname);
+    gtk_label_set_text(GTK_LABEL(ghb_builder_widget("preset_category_label")),
+                       text);
+    gtk_label_set_text(GTK_LABEL(ghb_builder_widget("preset_name_label")),
+                       ghb_dict_get_string(dict, "PresetName"));
     free(fullname);
-    free(text);
+    g_free(text);
 
     description = ghb_dict_get_string(dict, "PresetDescription");
     gtk_widget_set_tooltip_text(widget, description);
@@ -1289,6 +1322,7 @@ video_encoder_is_hw_encoder (const char *encoder_name)
         "nvenc_",
         "mf_",
         "vt_",
+        "vaapi_",
     };
 
     for (int i = 0; i < G_N_ELEMENTS(hw_prefixes); i++)
@@ -1415,7 +1449,7 @@ ghb_presets_menu_init(signal_user_data_t *ud)
                 // keyboard access as a bonus.
                 if (type == HB_PRESET_TYPE_OFFICIAL)
                 {
-                    menu_item_name = g_strdup_printf("_%s", folder_name);
+                    menu_item_name = g_strdup_printf("_%s", _(folder_name));
                 }
                 else
                 {
@@ -1429,7 +1463,7 @@ ghb_presets_menu_init(signal_user_data_t *ud)
         }
         g_menu_append_section(menu,
                               type == HB_PRESET_TYPE_CUSTOM ?
-                              "Custom" : "Official",
+                              _("Custom") : _("Official"),
                               G_MENU_MODEL(section));
     }
     g_free(path);
@@ -1530,7 +1564,9 @@ ghb_presets_list_init(signal_user_data_t *ud, const hb_preset_index_t *path)
 
         gtk_tree_store_append(store, &iter, piter);
         gtk_tree_store_set(store, &iter,
-                            0, name,
+                            // HandBrake-Adw: official category names are translated
+                            0, (is_folder && type == HB_PRESET_TYPE_OFFICIAL) ?
+                               _(name) : name,
                             1, is_default ? 700 : 400,
                             2, is_folder && type == HB_PRESET_TYPE_CUSTOM ? 2 : 0,
                             3, description,

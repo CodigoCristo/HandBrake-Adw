@@ -467,7 +467,7 @@ ghb_live_encode_done(signal_user_data_t *ud, gboolean success)
     if (success &&
         ud->preview->encode_frame == ud->preview->frame)
     {
-        gtk_progress_bar_set_text(GTK_PROGRESS_BAR(prog), "Done");
+        gtk_progress_bar_set_text(GTK_PROGRESS_BAR(prog), _("Done"));
         gtk_progress_bar_set_fraction (GTK_PROGRESS_BAR(prog), 1);
         ud->preview->encoded[ud->preview->encode_frame] = TRUE;
         live_preview_start_new(ud);

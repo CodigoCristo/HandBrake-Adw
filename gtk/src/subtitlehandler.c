@@ -39,9 +39,9 @@ static void add_subtitle_to_ui(signal_user_data_t *ud, GhbValue *subsettings);
 static void add_to_subtitle_list_ui(signal_user_data_t *ud, GhbValue *settings);
 static void clear_subtitle_list_settings(GhbValue *settings);
 static void clear_subtitle_list_ui(void);
-static void subtitle_add_response(GtkWidget *dialog, int response, GhbValue *backup);
-static void subtitle_add_fas_response(GtkWidget *dialog, int response, GhbValue *backup);
-static void subtitle_edit_response(GtkWidget *dialog, int response, GhbValue *backup);
+G_GNUC_UNUSED static void subtitle_add_response(GtkWidget *dialog, int response, GhbValue *backup);
+G_GNUC_UNUSED static void subtitle_add_fas_response(GtkWidget *dialog, int response, GhbValue *backup);
+G_GNUC_UNUSED static void subtitle_edit_response(GtkWidget *dialog, int response, GhbValue *backup);
 
 static int get_sub_source(GhbValue *settings, GhbValue *subsettings)
 {
@@ -1110,6 +1110,8 @@ subtitle_list_selection_changed_cb (GtkTreeSelection *ts, gpointer data)
     }
     subsettings = subtitle_get_selected_settings(ud, NULL);
     subtitle_update_dialog_widgets(ud, subsettings);
+    gtk_widget_set_visible(ghb_builder_widget("subtitle_track_editor"),
+                           subsettings != NULL);
 }
 
 static gboolean subtitle_is_one_burned(GhbValue *settings)
@@ -1229,13 +1231,10 @@ subtitle_add_cb (GSimpleAction *action, GVariant *param, gpointer data)
     if (subsettings != NULL)
     {
         add_subtitle_to_ui(ud, subsettings);
-
-        // Pop up the edit dialog
-        GtkWidget *dialog = ghb_builder_widget("subtitle_dialog");
-        gtk_window_set_title(GTK_WINDOW(dialog), _("Add Subtitles"));
-        g_signal_connect(dialog, "response", G_CALLBACK(subtitle_add_response), backup);
-        gtk_widget_set_visible(dialog, TRUE);
+        ghb_update_summary_info(ud);
     }
+    // HandBrake-Adw: new tracks are edited inline in the subtitles page
+    ghb_value_free(&backup);
 }
 
 static void
@@ -1293,10 +1292,9 @@ subtitle_add_fas_cb (GSimpleAction *action, GVariant *param, gpointer data)
     gtk_tree_selection_select_iter(ts, &ti);
     ghb_live_reset(ud);
 
-    GtkWidget *dialog = ghb_builder_widget("subtitle_dialog");
-    gtk_window_set_title(GTK_WINDOW(dialog), _("Foreign Audio Scan"));
-    g_signal_connect(dialog, "response", G_CALLBACK(subtitle_add_fas_response), backup);
-    gtk_widget_set_visible(dialog, TRUE);
+    // HandBrake-Adw: edited inline in the subtitles page
+    ghb_value_free(&backup);
+    ghb_update_summary_info(ud);
 }
 
 static void
@@ -1799,18 +1797,8 @@ subtitle_edit(GtkTreeView *tv, GtkTreePath *tp, signal_user_data_t *ud)
     if (gtk_tree_path_get_depth(tp) > 1) return;
     if (gtk_tree_model_get_iter(tm, &ti, tp))
     {
-        GhbValue *backup;
-
+        // HandBrake-Adw: the selected track is edited inline below the list
         gtk_tree_selection_select_iter(ts, &ti);
-
-        // Back up settings in case we need to revert.
-        backup = ghb_value_dup(ghb_get_job_subtitle_settings(ud->settings));
-
-        // Pop up the edit dialog
-        GtkWidget *dialog = ghb_builder_widget("subtitle_dialog");
-        gtk_window_set_title(GTK_WINDOW(dialog), _("Edit Subtitles"));
-        g_signal_connect(dialog, "response", G_CALLBACK(subtitle_edit_response), backup);
-        gtk_widget_set_visible(dialog, TRUE);
     }
 }
 

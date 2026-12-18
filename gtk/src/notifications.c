@@ -69,7 +69,7 @@ static void
 send_notification (const char *title, const char *body, const char *category)
 {
     g_autoptr(GNotification) notification = g_notification_new(title);
-    g_autoptr(GIcon) icon = g_themed_icon_new("fr.handbrake.ghb");
+    g_autoptr(GIcon) icon = g_themed_icon_new("fr.handbrake.HandBrakeAdw");
     if (body != NULL)
     {
         g_notification_set_body(notification, body);

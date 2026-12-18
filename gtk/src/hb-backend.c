@@ -43,6 +43,35 @@ typedef struct
     double ivalue;
 } options_map_t;
 
+/*
+ * HandBrake-Adw: names that come from libhb (filter presets and tunes,
+ * audio mixdowns) and are passed through gettext() when shown. Listing
+ * them here lets xgettext extract them into the translation template.
+ */
+G_GNUC_UNUSED static const char *engine_strings_for_translation[] =
+{
+    // Filter presets and tunes (libhb/param.c)
+    N_("Animation"), N_("Bob"), N_("Coarse"), N_("Custom"), N_("Default"),
+    N_("EEDI2"), N_("EEDI2 Bob"), N_("Fast"), N_("Film"), N_("Fine"),
+    N_("Grain"), N_("High Motion"), N_("Large (16x16)"), N_("Less Sensitive"),
+    N_("Light"), N_("Medium"), N_("Medium (8x8)"), N_("Moderate"), N_("Music"),
+    N_("Night Mode"), N_("None"), N_("Off"), N_("Skip Spatial Check"),
+    N_("Slow"), N_("Slower"), N_("Small"), N_("Small (4x4)"), N_("Sprite"),
+    N_("Strong"), N_("Stronger"), N_("Tape"), N_("Tiny"), N_("Ultrafine"),
+    N_("Ultralight"), N_("Very Coarse"), N_("Very Strong"), N_("Very Wide"),
+    N_("Voice"), N_("Weak"), N_("Wide"),
+    // Audio mixdowns (libhb/common.c)
+    N_("Mono"), N_("Mono (Left Only)"), N_("Mono (Right Only)"), N_("Stereo"),
+    N_("Dolby Surround"), N_("Dolby Pro Logic II"), N_("3.0 Channels"),
+    N_("4.0 Channels"), N_("Quadrophonic"), N_("5.1 Channels"),
+    N_("6.1 Channels"), N_("7.1 Channels"), N_("7.1 (SDDS)"),
+    N_("7.1 (5F/2R/LFE)"), N_("6-channel discrete"),
+    // Audio encoders with descriptive names (libhb/common.c)
+    N_("Auto Passthru"),
+    // TRANSLATORS: %s is an audio codec name, e.g. "AAC Passthru"
+    N_("%s Passthru"),
+};
+
 typedef struct
 {
     int count;
@@ -1816,7 +1845,7 @@ video_encoder_opts_set(signal_user_data_t *ud, const gchar *name,
          enc = hb_video_encoder_get_next(enc))
     {
         gtk_list_store_append(store, &iter);
-        str = g_strdup_printf("<small>%s</small>", enc->name);
+        str = g_strdup_printf("<small>%s</small>", ghb_audio_encoder_display_name(enc));
         gtk_list_store_set(store, &iter,
                            0, str,
                            1, TRUE,
@@ -1891,7 +1920,7 @@ ghb_audio_encoder_opts_set_with_mask(
             enc->codec != HB_ACODEC_AUTO_PASS)
         {
             gtk_list_store_append(store, &iter);
-            str = g_strdup_printf("<small>%s</small>", enc->name);
+            str = g_strdup_printf("<small>%s</small>", ghb_audio_encoder_display_name(enc));
             gtk_list_store_set(store, &iter,
                                0, str,
                                1, TRUE,
@@ -1916,7 +1945,7 @@ ghb_audio_encoder_opts_add_autopass(GtkComboBox *combo)
     {
         store = GTK_LIST_STORE(gtk_combo_box_get_model (combo));
         gtk_list_store_append(store, &iter);
-        str = g_strdup_printf("<small>%s</small>", enc->name);
+        str = g_strdup_printf("<small>%s</small>", ghb_audio_encoder_display_name(enc));
         gtk_list_store_set(store, &iter,
                            0, str,
                            1, TRUE,
@@ -2011,7 +2040,7 @@ ghb_mix_opts_set(GtkComboBox *combo)
          mix = hb_mixdown_get_next(mix))
     {
         gtk_list_store_append(store, &iter);
-        str = g_strdup_printf("<small>%s</small>", mix->name);
+        str = g_strdup_printf("<small>%s</small>", _(mix->name));
         gtk_list_store_set(store, &iter,
                            0, str,
                            1, TRUE,
@@ -2092,7 +2121,12 @@ container_opts_set(signal_user_data_t *ud, const gchar *name,
          mux = hb_container_get_next(mux))
     {
         gtk_list_store_append(store, &iter);
-        str = g_strdup_printf("<small>%s</small>", mux->name);
+        // HandBrake-Adw: show the file extension the output will get
+        const char *ext = mux->default_extension;
+        if ((mux->format & HB_MUX_MASK_MP4) &&
+            ghb_dict_get_bool(ud->prefs, "UseM4v"))
+            ext = "m4v";
+        str = g_strdup_printf(".%s", ext);
         gtk_list_store_set(store, &iter,
                            0, str,
                            1, TRUE,
@@ -2161,7 +2195,7 @@ preset_category_opts_set(signal_user_data_t *ud, const char *opt_name,
 
     gtk_list_store_append(store, &iter);
     gtk_list_store_set(store, &iter,
-                       0, "Add New Category",
+                       0, _("Add New Category"),
                        1, TRUE,
                        2, "new",
                        3, -1.0,
@@ -2248,7 +2282,7 @@ language_opts_set(signal_user_data_t *ud, const gchar *name,
         if (iso639->native_name[0] != 0)
             lang = g_strdup_printf("%s", iso639->native_name);
         else
-            lang = g_strdup_printf("%s", iso639->eng_name);
+            lang = g_strdup_printf("%s", _(iso639->eng_name));
 
         gtk_list_store_append(store, &iter);
         gtk_list_store_set(store, &iter,
@@ -2611,6 +2645,71 @@ ghb_lookup_queue_title(int title_id, int *index)
     return lookup_title(h_queue, title_id, index);
 }
 
+
+/*
+ * HandBrake-Adw: user-facing names for encoder option keywords. The value
+ * stored in the settings (column 2) is still the original keyword.
+ */
+static const char *
+encoder_option_display_name (const char *opt)
+{
+    static const struct { const char *key; const char *name; } map[] =
+    {
+        {"auto",        N_("Automatic")},
+        {"none",        N_("None")},
+        {"film",        N_("Film")},
+        {"animation",   N_("Animation")},
+        {"grain",       N_("Grain")},
+        {"stillimage",  N_("Still Image")},
+        {"fastdecode",  N_("Fast Decode")},
+        {"zerolatency", N_("Zero Latency")},
+    };
+    for (size_t i = 0; opt != NULL && i < G_N_ELEMENTS(map); i++)
+    {
+        if (!strcmp(opt, map[i].key))
+            return _(map[i].name);
+    }
+    return opt;
+}
+
+
+/*
+ * HandBrake-Adw: libhb builds track descriptions as "<Language> (<codec>...)"
+ * with the language name in English when it is undetermined ("Unknown").
+ * Returns a newly allocated, translated copy.
+ */
+char *
+ghb_translate_track_description (const char *desc)
+{
+    if (desc == NULL)
+        return g_strdup("");
+    if (g_str_has_prefix(desc, "Unknown"))
+        return g_strconcat(_("Unknown"), desc + strlen("Unknown"), NULL);
+    return g_strdup(desc);
+}
+
+
+/*
+ * HandBrake-Adw: translated display name of an audio encoder, e.g.
+ * "AAC Passthru" -> "Copia directa de AAC". Returns an interned string.
+ */
+const char *
+ghb_audio_encoder_display_name (const hb_encoder_t *enc)
+{
+    if (enc == NULL || enc->name == NULL)
+        return "";
+    const char *suffix = " Passthru";
+    if (g_str_has_suffix(enc->name, suffix) &&
+        strcmp(enc->name, "Auto Passthru"))
+    {
+        g_autofree char *codec = g_strndup(enc->name,
+                                           strlen(enc->name) - strlen(suffix));
+        g_autofree char *name = g_strdup_printf(_("%s Passthru"), codec);
+        return g_intern_string(name);
+    }
+    return _(enc->name);
+}
+
 static void
 video_tune_opts_set(signal_user_data_t *ud, const gchar *name,
                     void *opts, const void* data)
@@ -2652,7 +2751,7 @@ video_tune_opts_set(signal_user_data_t *ud, const gchar *name,
         }
         gtk_list_store_append(store, &iter);
         gtk_list_store_set(store, &iter,
-                           0, tunes[ii],
+                           0, encoder_option_display_name(tunes[ii]),
                            1, TRUE,
                            2, tunes[ii],
                            3, (gdouble)ii + 1,
@@ -2694,7 +2793,7 @@ video_profile_opts_set(signal_user_data_t *ud, const gchar *name,
     {
         gtk_list_store_append(store, &iter);
         gtk_list_store_set(store, &iter,
-                           0, profiles[ii],
+                           0, encoder_option_display_name(profiles[ii]),
                            1, TRUE,
                            2, profiles[ii],
                            3, (gdouble)ii,
@@ -2736,7 +2835,7 @@ video_level_opts_set(signal_user_data_t *ud, const gchar *name,
     {
         gtk_list_store_append(store, &iter);
         gtk_list_store_set(store, &iter,
-                           0, levels[ii],
+                           0, encoder_option_display_name(levels[ii]),
                            1, TRUE,
                            2, levels[ii],
                            3, (gdouble)ii,
@@ -2804,8 +2903,9 @@ audio_track_opts_set(signal_user_data_t *ud, const gchar *name,
     {
         char *idx = g_strdup_printf("%d", ii);
         audio = hb_list_audio_config_item(title->list_audio, ii);
-        opt = g_strdup_printf("<small>%d - %s</small>",
-                              ii + 1, audio->lang.description);
+        g_autofree char *desc =
+            ghb_translate_track_description(audio->lang.description);
+        opt = g_strdup_printf("<small>%d - %s</small>", ii + 1, desc);
 
         gtk_list_store_append(store, &iter);
         gtk_list_store_set(store, &iter,
@@ -3272,7 +3372,7 @@ void ghb_init_lang_list(GtkTreeView *tv, signal_user_data_t *ud)
         }
         else
         {
-            lang = iso639->eng_name;
+            lang = _(iso639->eng_name);
         }
         gtk_tree_store_append(ts, &iter, NULL);
         gtk_tree_store_set(ts, &iter, 0, lang, 1, index, -1);
@@ -4223,7 +4323,7 @@ ghb_set_scale_settings(signal_user_data_t * ud, GhbValue *settings, gint mode)
     ghb_dict_set_int(settings, "DisplayHeight", resultGeo.height);
 
     char * storage_size;
-    storage_size = hb_strdup_printf("%d x %d",
+    storage_size = hb_strdup_printf("%d × %d",
                                     resultGeo.width, resultGeo.height);
     ghb_ui_update("final_storage_size", ghb_string_value(storage_size));
     g_free(storage_size);
@@ -4238,33 +4338,32 @@ ghb_set_scale_settings(signal_user_data_t * ud, GhbValue *settings, gint mode)
     g_free(aspect);
 }
 
+/*
+ * HandBrake-Adw: one way to write aspect ratios everywhere. Common ratios
+ * get their usual name (16:9, 9:16, 4:3...), others "x.xx:1" when
+ * landscape and "1:x.xx" when portrait.
+ */
 char *
 ghb_get_display_aspect_string(double disp_width, double disp_height)
 {
-    gchar *str;
+    static const struct { int w, h; } common[] =
+    {
+        {16, 9}, {9, 16}, {4, 3}, {3, 4}, {1, 1}, {21, 9}, {9, 21},
+        {3, 2}, {2, 3}, {5, 4}, {4, 5}, {16, 10}, {10, 16},
+    };
+    if (disp_width <= 0 || disp_height <= 0)
+        return g_strdup("");
 
-    gint iaspect = disp_width * 9 / disp_height;
-    if (disp_width / disp_height > 1.9)
+    double ratio = disp_width / disp_height;
+    for (size_t ii = 0; ii < G_N_ELEMENTS(common); ii++)
     {
-        // x.x:1
-        str = g_strdup_printf("%.2f:1", disp_width / disp_height);
+        double r = (double) common[ii].w / common[ii].h;
+        if (fabs(ratio - r) / r < 0.01)
+            return g_strdup_printf("%d:%d", common[ii].w, common[ii].h);
     }
-    else if (iaspect >= 15)
-    {
-        // x.x:9
-        str = g_strdup_printf("%.4g:9", disp_width * 9 / disp_height);
-    }
-    else if (iaspect >= 9)
-    {
-        // x.x:3
-        str = g_strdup_printf("%.4g:3", disp_width * 3 / disp_height);
-    }
-    else
-    {
-        // 1:x.x
-        str = g_strdup_printf("1:%.2f", disp_height / disp_width);
-    }
-    return str;
+    if (ratio >= 1)
+        return g_strdup_printf("%.2f:1", ratio);
+    return g_strdup_printf("1:%.2f", 1 / ratio);
 }
 
 static gboolean scale_busy = FALSE;

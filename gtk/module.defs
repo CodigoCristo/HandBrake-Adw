@@ -80,6 +80,12 @@ else
     GTK.CONFIGURE.extra += -Dqsv=disabled
 endif
 
+ifeq (1,$(FEATURE.vaapi))
+    GTK.CONFIGURE.extra += -Dvaapi=enabled
+else
+    GTK.CONFIGURE.extra += -Dvaapi=disabled
+endif
+
 ifeq (1,$(FEATURE.libdovi))
     GTK.CONFIGURE.extra += -Dlibdovi=enabled
 else

@@ -33,8 +33,8 @@ static void audio_add_to_ui(signal_user_data_t *ud, const GhbValue *settings);
 static GhbValue* audio_get_selected_settings(signal_user_data_t *ud, int *index);
 static void clear_audio_list_settings(GhbValue *settings);
 static void clear_audio_list_ui(void);
-static void audio_add_response(GtkWidget *dialog, int response, GhbValue *backup);
-static void audio_edit_response(GtkWidget *dialog, int response, GhbValue *backup);
+G_GNUC_UNUSED static void audio_add_response(GtkWidget *dialog, int response, GhbValue *backup);
+G_GNUC_UNUSED static void audio_edit_response(GtkWidget *dialog, int response, GhbValue *backup);
 
 
 static gboolean block_updates = FALSE;
@@ -744,7 +744,9 @@ audio_refresh_list_row_ui(
     }
 
 
-    s_track = aconfig->lang.description;
+    g_autofree char *s_track_tr =
+        ghb_translate_track_description(aconfig->lang.description);
+    s_track = s_track_tr;
     encoder = ghb_settings_audio_encoder(settings, "Encoder");
 
     gboolean qe      = ghb_audio_quality_enabled(settings);
@@ -802,7 +804,7 @@ audio_refresh_list_row_ui(
     else
     {
         info_dst = g_strdup_printf("<small>%s (%s) (%s)</small>",
-                                   encoder->name, mix->name, s_sr);
+                                   ghb_audio_encoder_display_name(encoder), _(mix->name), s_sr);
         if (s_track_name && s_track_name[0])
         {
             info_dst_2 = g_strdup_printf(
@@ -1383,6 +1385,8 @@ audio_list_selection_changed_cb (GtkTreeSelection *ts, gpointer data)
             asettings = ghb_array_get(audio_list, row);
     }
     audio_update_dialog_widgets(ud, asettings);
+    gtk_widget_set_visible(ghb_builder_widget("audio_track_editor"),
+                           asettings != NULL);
 }
 
 static void
@@ -1413,14 +1417,10 @@ audio_add_cb (GSimpleAction *action, GVariant *param, gpointer data)
                                            "und", 0, 0);
     audio_add_to_ui(ud, asettings);
 
-    if (asettings != NULL)
-    {
-        // Pop up the edit dialog
-        GtkWidget *dialog = ghb_builder_widget("audio_dialog");
-        gtk_window_set_title(GTK_WINDOW(dialog), _("Add Audio Track"));
-        g_signal_connect(dialog, "response", G_CALLBACK(audio_add_response), backup);
-        gtk_widget_set_visible(dialog, TRUE);
-    }
+    // HandBrake-Adw: the new track is selected and edited inline in the
+    // audio page, so there is no dialog to confirm or cancel.
+    ghb_value_free(&backup);
+    ghb_update_summary_info(ud);
 }
 
 static void
@@ -1493,25 +1493,17 @@ audio_row_activated_cb (GtkTreeView *tv, GtkTreePath *tp,
     GtkTreeModel *tm;
     GtkTreeSelection *ts;
     GtkTreeIter ti;
-    signal_user_data_t *ud = ghb_ud();
 
     ts = gtk_tree_view_get_selection(tv);
     tm = gtk_tree_view_get_model(tv);
     if (gtk_tree_path_get_depth(tp) > 1) return;
     if (gtk_tree_model_get_iter(tm, &ti, tp))
     {
-        GhbValue *backup;
-
+        // HandBrake-Adw: the selected track is edited inline below the list
         gtk_tree_selection_select_iter(ts, &ti);
-
-        // Back up settings in case we need to revert.
-        backup = ghb_value_dup(ghb_get_job_audio_list(ud->settings));
-
-        // Pop up the edit dialog
-        GtkWidget *dialog = ghb_builder_widget("audio_dialog");
-        gtk_window_set_title(GTK_WINDOW(dialog), _("Edit Audio Track"));
-        g_signal_connect(dialog, "response", G_CALLBACK(audio_edit_response), backup);
-        gtk_widget_set_visible(dialog, TRUE);
+        GtkWidget *editor = ghb_builder_widget("audio_track_editor");
+        if (editor != NULL)
+            gtk_widget_grab_focus(editor);
     }
 }
 

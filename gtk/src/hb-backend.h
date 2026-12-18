@@ -250,3 +250,6 @@ int ghb_lookup_resolution_limit_dimensions(const gchar * opt,
 const gchar * ghb_get_filter_name(hb_filter_object_t *filter);
 
 G_END_DECLS
+
+char * ghb_translate_track_description(const char *desc);
+const char * ghb_audio_encoder_display_name(const hb_encoder_t *enc);

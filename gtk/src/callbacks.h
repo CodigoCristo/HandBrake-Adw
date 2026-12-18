@@ -93,4 +93,11 @@ GtkFileFilter *ghb_add_file_filter(GtkFileChooser *chooser,
                                    const char *name, const char *id);
 void ghb_check_send_to_available (void);
 
+void ghb_update_clip_list(void);
+gboolean ghb_get_range_seconds(double *start, double *end, double *duration);
+void ghb_set_range_seconds(double start, double end);
+void ghb_adw_preview_init(void);
+void ghb_adw_preview_update(void);
+void ghb_adw_dimensions_reapply(void);
+
 G_END_DECLS

@@ -18,6 +18,7 @@
  */
 
 #include "callbacks.h"
+#include "title-add.h"
 
 #include "application.h"
 #include "audiohandler.h"
@@ -1190,6 +1191,7 @@ update_title_duration(signal_user_data_t *ud)
     text = g_strdup_printf("%02d:%02d:%02d", hh, mm, ss);
     gtk_label_set_text(GTK_LABEL(ghb_builder_widget("title_duration_inline")), text);
     g_free(text);
+    ghb_adw_preview_update();
 }
 
 void ghb_show_container_options(signal_user_data_t *ud)
@@ -1420,6 +1422,288 @@ ghb_load_post_settings(signal_user_data_t * ud)
     busy = FALSE;
 
     ghb_picture_settings_deps(ud);
+    // HandBrake-Adw: "Change Dimensions" off keeps the original picture
+    ghb_adw_dimensions_reapply();
+}
+
+/*
+ * HandBrake-Adw: list of clips (titles of the current source) shown on the
+ * left of the preview when there is more than one. It mirrors the "title"
+ * combo box, which stays the single source of truth.
+ */
+static gboolean clip_list_updating = FALSE;
+
+static void
+clip_list_sync_selection (void)
+{
+    GtkListBox *lb = GTK_LIST_BOX(ghb_builder_widget("clip_list"));
+    GtkComboBox *combo = GTK_COMBO_BOX(ghb_builder_widget("title"));
+    const char *active = gtk_combo_box_get_active_id(combo);
+
+    clip_list_updating = TRUE;
+    gtk_list_box_unselect_all(lb);
+    for (GtkWidget *row = gtk_widget_get_first_child(GTK_WIDGET(lb));
+         row != NULL; row = gtk_widget_get_next_sibling(row))
+    {
+        const char *id = g_object_get_data(G_OBJECT(row), "title-id");
+        if (GTK_IS_LIST_BOX_ROW(row) && active != NULL && !g_strcmp0(id, active))
+        {
+            gtk_list_box_select_row(lb, GTK_LIST_BOX_ROW(row));
+            break;
+        }
+    }
+    clip_list_updating = FALSE;
+}
+
+static void
+clip_row_selected_cb (GtkListBox *lb, GtkListBoxRow *row, gpointer data)
+{
+    if (clip_list_updating || row == NULL)
+        return;
+    const char *id = g_object_get_data(G_OBJECT(row), "title-id");
+    if (id != NULL)
+        gtk_combo_box_set_active_id(
+            GTK_COMBO_BOX(ghb_builder_widget("title")), id);
+}
+
+static void
+clip_title_changed_cb (GtkComboBox *combo, gpointer data)
+{
+    clip_list_sync_selection();
+}
+
+static GhbValue *
+clip_settings_for_id (const char *id)
+{
+    signal_user_data_t *ud = ghb_ud();
+    int title_id = (int) g_ascii_strtoll(id, NULL, 10);
+    for (int ii = 0; ii < ghb_array_len(ud->settings_array); ii++)
+    {
+        GhbValue *settings = ghb_array_get(ud->settings_array, ii);
+        if (ghb_dict_get_int(settings, "title") == title_id)
+            return settings;
+    }
+    return NULL;
+}
+
+static void
+clip_remove_clicked_cb (GtkButton *button, gpointer data)
+{
+    const char *id = g_object_get_data(G_OBJECT(button), "title-id");
+    GhbValue *settings = id ? clip_settings_for_id(id) : NULL;
+    if (settings == NULL)
+        return;
+
+    // The clip stays in the scan result; it is only left out of the list
+    // and of "Convert N clips" / "To Queue".
+    ghb_dict_set_bool(settings, "clip_removed", TRUE);
+
+    GtkComboBox *combo = GTK_COMBO_BOX(ghb_builder_widget("title"));
+    if (!g_strcmp0(gtk_combo_box_get_active_id(combo), id))
+    {
+        // Select the first clip still in the list
+        signal_user_data_t *ud = ghb_ud();
+        for (int ii = 0; ii < ghb_array_len(ud->settings_array); ii++)
+        {
+            GhbValue *other = ghb_array_get(ud->settings_array, ii);
+            if (!ghb_clip_is_removed(other))
+            {
+                g_autofree char *other_id = g_strdup_printf("%d",
+                                        (int) ghb_dict_get_int(other, "title"));
+                gtk_combo_box_set_active_id(combo, other_id);
+                break;
+            }
+        }
+    }
+    // Rebuild the list once this button's click has finished
+    g_idle_add_once((GSourceOnceFunc) ghb_update_clip_list, NULL);
+}
+
+static GtkWidget *
+clip_row_new (const char *text, const char *id)
+{
+    // Title combo entries look like "1 - 00h01m00s - Name"
+    g_auto(GStrv) parts = g_strsplit(text, " - ", 3);
+    const char *name = text, *duration = NULL;
+    if (g_strv_length(parts) == 3)
+    {
+        duration = parts[1];
+        name = parts[2];
+    }
+
+    GtkWidget *row = gtk_list_box_row_new();
+    GtkWidget *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+    gtk_widget_set_margin_top(box, 6);
+    gtk_widget_set_margin_bottom(box, 6);
+    GtkWidget *icon = gtk_image_new_from_icon_name("video-x-generic-symbolic");
+    gtk_image_set_pixel_size(GTK_IMAGE(icon), 24);
+    gtk_box_append(GTK_BOX(box), icon);
+
+    GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 2);
+    GtkWidget *title = gtk_label_new(name);
+    gtk_label_set_xalign(GTK_LABEL(title), 0);
+    gtk_label_set_ellipsize(GTK_LABEL(title), PANGO_ELLIPSIZE_MIDDLE);
+    gtk_box_append(GTK_BOX(vbox), title);
+    if (duration != NULL)
+    {
+        GtkWidget *sub = gtk_label_new(duration);
+        gtk_label_set_xalign(GTK_LABEL(sub), 0);
+        gtk_widget_add_css_class(sub, "ghb-row-subtitle");
+        gtk_widget_add_css_class(sub, "numeric");
+        gtk_box_append(GTK_BOX(vbox), sub);
+    }
+    gtk_widget_set_hexpand(vbox, TRUE);
+    gtk_box_append(GTK_BOX(box), vbox);
+
+    GtkWidget *remove = gtk_button_new_from_icon_name("edit-delete-symbolic");
+    gtk_widget_add_css_class(remove, "flat");
+    gtk_widget_add_css_class(remove, "circular");
+    gtk_widget_set_valign(remove, GTK_ALIGN_CENTER);
+    gtk_widget_set_tooltip_text(remove, _("Remove from List"));
+    g_object_set_data_full(G_OBJECT(remove), "title-id", g_strdup(id), g_free);
+    g_signal_connect(remove, "clicked", G_CALLBACK(clip_remove_clicked_cb), NULL);
+    gtk_box_append(GTK_BOX(box), remove);
+
+    gtk_list_box_row_set_child(GTK_LIST_BOX_ROW(row), box);
+    gtk_widget_set_tooltip_text(row, text);
+    g_object_set_data_full(G_OBJECT(row), "title-id", g_strdup(id), g_free);
+    return row;
+}
+
+static int clip_list_count = 0;
+
+/*
+ * The clip list is the sidebar of an AdwOverlaySplitView: docked next to
+ * the preview on wide windows, an overlay opened from the header bar on
+ * narrow ones. The Add button matches the docked list's width.
+ */
+static void
+clip_layout_update (void)
+{
+    AdwOverlaySplitView *split =
+        ADW_OVERLAY_SPLIT_VIEW(ghb_builder_widget("clip_split"));
+    GtkWidget *toggle = ghb_builder_widget("clip_list_toggle");
+    GtkWidget *add = ghb_builder_widget("open_source_split_button");
+    gboolean multi = clip_list_count > 1;
+    gboolean collapsed = adw_overlay_split_view_get_collapsed(split);
+
+    gtk_widget_set_visible(toggle, multi && collapsed);
+    if (!collapsed)
+        adw_overlay_split_view_set_show_sidebar(split, multi);
+    else if (!multi)
+        adw_overlay_split_view_set_show_sidebar(split, FALSE);
+
+    // Docked clip list: "Add" lives in the list's own header and spans it.
+    // Otherwise it goes back to the video header (after the clip toggle).
+    gboolean docked = multi && !collapsed;
+    AdwHeaderBar *target = ADW_HEADER_BAR(ghb_builder_widget(
+                               docked ? "clip_header" : "content_header"));
+    GtkWidget *current = gtk_widget_get_ancestor(add, ADW_TYPE_HEADER_BAR);
+    if (current != GTK_WIDGET(target))
+    {
+        g_object_ref(add);
+        if (current != NULL)
+            adw_header_bar_remove(ADW_HEADER_BAR(current), add);
+        adw_header_bar_pack_start(target, add);
+        g_object_unref(add);
+    }
+    gtk_widget_set_hexpand(add, docked);
+    // In the video header, line "Add" up with the preview card below it
+    // (card margin 18px minus the header bar padding), unless the clip toggle
+    // is in front of it.
+    gtk_widget_set_margin_start(add,
+        (!docked && !gtk_widget_get_visible(toggle)) ? 14 : 0);
+    gtk_widget_set_size_request(add,
+        docked ? (int) adw_overlay_split_view_get_max_sidebar_width(split) - 12 : -1,
+        -1);
+}
+
+static void
+clip_split_collapsed_cb (GObject *split, GParamSpec *pspec, gpointer data)
+{
+    // Start with the overlay closed when switching to the narrow layout
+    if (adw_overlay_split_view_get_collapsed(ADW_OVERLAY_SPLIT_VIEW(split)))
+        adw_overlay_split_view_set_show_sidebar(ADW_OVERLAY_SPLIT_VIEW(split), FALSE);
+    clip_layout_update();
+}
+
+static void
+clip_row_activated_close_cb (GtkListBox *lb, GtkListBoxRow *row, gpointer data)
+{
+    AdwOverlaySplitView *split =
+        ADW_OVERLAY_SPLIT_VIEW(ghb_builder_widget("clip_split"));
+    if (adw_overlay_split_view_get_collapsed(split))
+        adw_overlay_split_view_set_show_sidebar(split, FALSE);
+}
+
+void
+ghb_update_clip_list (void)
+{
+    static gboolean connected = FALSE;
+    GtkListBox *lb = GTK_LIST_BOX(ghb_builder_widget("clip_list"));
+    GtkComboBox *combo = GTK_COMBO_BOX(ghb_builder_widget("title"));
+    if (lb == NULL || combo == NULL)
+        return;
+
+    if (!connected)
+    {
+        g_signal_connect(lb, "row-selected",
+                         G_CALLBACK(clip_row_selected_cb), NULL);
+        g_signal_connect_after(combo, "changed",
+                               G_CALLBACK(clip_title_changed_cb), NULL);
+        g_signal_connect(lb, "row-activated",
+                         G_CALLBACK(clip_row_activated_close_cb), NULL);
+        g_signal_connect(ghb_builder_widget("clip_split"), "notify::collapsed",
+                         G_CALLBACK(clip_split_collapsed_cb), NULL);
+        connected = TRUE;
+    }
+
+    clip_list_updating = TRUE;
+    gtk_list_box_remove_all(lb);
+
+    GtkTreeModel *model = gtk_combo_box_get_model(combo);
+    GtkTreeIter iter;
+    int count = 0;
+    gboolean valid = model && gtk_tree_model_get_iter_first(model, &iter);
+    while (valid)
+    {
+        g_autofree char *text = NULL, *id = NULL;
+        gtk_tree_model_get(model, &iter, 0, &text, 2, &id, -1);
+        GhbValue *clip_settings = id ? clip_settings_for_id(id) : NULL;
+        if (id != NULL && strcmp(id, "none") &&
+            !(clip_settings && ghb_clip_is_removed(clip_settings)))
+        {
+            gtk_list_box_append(lb, clip_row_new(text ? text : "", id));
+            count++;
+        }
+        valid = gtk_tree_model_iter_next(model, &iter);
+    }
+    clip_list_updating = FALSE;
+
+    g_autofree char *label = g_strdup_printf(
+        ngettext("%d clip", "%d clips", count), count);
+    gtk_label_set_text(GTK_LABEL(ghb_builder_widget("clip_count_label")), label);
+    clip_list_count = count;
+    clip_layout_update();
+    clip_list_sync_selection();
+    ghb_clip_scope_refresh();
+}
+
+static void
+show_main_page (const char *page)
+{
+    GtkStack *stack = GTK_STACK(ghb_builder_widget("main_stack"));
+    if (stack != NULL)
+        gtk_stack_set_visible_child_name(stack, page);
+}
+
+static void
+show_toast (const char *message)
+{
+    AdwToastOverlay *overlay =
+        ADW_TOAST_OVERLAY(ghb_builder_widget("toast_overlay"));
+    if (overlay != NULL)
+        adw_toast_overlay_add_toast(overlay, adw_toast_new(message));
 }
 
 static void
@@ -1440,6 +1724,8 @@ show_scan_progress(signal_user_data_t *ud)
 
     label = GTK_LABEL(ghb_builder_widget("source_scan_label"));
     gtk_label_set_text( label, _("Scanning ...") );
+
+    show_main_page("editor");
 
 }
 
@@ -1471,7 +1757,7 @@ start_scan (signal_user_data_t *ud, const char *path, int title_id, int preview_
 
     widget = ghb_builder_widget("sourcetoolbutton");
     ghb_button_set_icon_name(GHB_BUTTON(widget), "hb-stop-small-symbolic");
-    ghb_button_set_label(GHB_BUTTON(widget), _("Stop Scan"));
+    ghb_button_set_label(GHB_BUTTON(widget), ""); // HandBrake-Adw: icon only, keeps the header narrow
     gtk_widget_set_tooltip_text(widget, _("Stop Scan"));
     widget = ghb_builder_widget("sourcetoolmenubutton");
     gtk_widget_set_sensitive(widget, false);
@@ -1494,7 +1780,7 @@ start_scan_list (signal_user_data_t *ud, GListModel *files, int title_id, int pr
 
     widget = ghb_builder_widget("sourcetoolbutton");
     ghb_button_set_icon_name(GHB_BUTTON(widget), "hb-stop-small-symbolic");
-    ghb_button_set_label(GHB_BUTTON(widget), _("Stop Scan"));
+    ghb_button_set_label(GHB_BUTTON(widget), ""); // HandBrake-Adw: icon only, keeps the header narrow
     gtk_widget_set_tooltip_text(widget, _("Stop Scan"));
     widget = ghb_builder_widget("sourcetoolmenubutton");
     gtk_widget_set_sensitive(widget, false);
@@ -2183,15 +2469,8 @@ get_aspect_string(gint aspect_n, gint aspect_d)
 {
     gchar *aspect;
 
-    if (aspect_d < 10)
-    {
-        aspect = g_strdup_printf("%d:%d", aspect_n, aspect_d);
-    }
-    else
-    {
-        gdouble aspect_nf = (gdouble)aspect_n / aspect_d;
-        aspect = g_strdup_printf("%.2f:1", aspect_nf);
-    }
+    // HandBrake-Adw: same notation as the output aspect
+    aspect = ghb_get_display_aspect_string(aspect_n, aspect_d);
     return aspect;
 }
 
@@ -2224,7 +2503,7 @@ ghb_update_title_info(signal_user_data_t *ud)
 
     info = g_string_sized_new(256);
 
-    g_string_append_printf(info, ", %dx%d", geo->width, geo->height);
+    g_string_append_printf(info, "%dx%d", geo->width, geo->height);
     int screen_width =  geo->width * geo->par.num / geo->par.den;
     if (geo->width != screen_width)
         g_string_append_printf(info, " (%dx%d)", screen_width, geo->height);
@@ -2287,7 +2566,7 @@ ghb_update_title_info(signal_user_data_t *ud)
     gtk_label_set_text(GTK_LABEL(widget), info->str);
     g_string_free(info, TRUE);
 
-    text = g_strdup_printf("%d x %d", geo->width, geo->height);
+    text = g_strdup_printf("%d × %d", geo->width, geo->height);
     ghb_ui_update("source_storage_size", ghb_string_value(text));
     g_free(text);
 
@@ -2331,6 +2610,28 @@ mini_preview_update (gboolean has_preview, signal_user_data_t *ud)
     }
 }
 
+static void
+set_nav_subtitle (const char *tag, const char *text, const char *tooltip)
+{
+    char *name = g_strdup_printf("nav_sub_%s", tag);
+    GtkWidget *widget = ghb_builder_widget(name);
+    g_free(name);
+    if (widget == NULL)
+        return;
+    gtk_label_set_text(GTK_LABEL(widget), text ? text : "");
+    gtk_widget_set_visible(widget, text != NULL && text[0] != 0);
+    // Filters are reached from the Video page, not from the Contents list
+    if (!strcmp(tag, "filters"))
+        name = g_strdup("video_filters_row");
+    else
+        name = g_strdup_printf("nav_row_%s", tag);
+    GtkWidget *row = ghb_builder_widget(name);
+    g_free(name);
+    if (row != NULL)
+        gtk_widget_set_tooltip_text(row,
+                (tooltip && tooltip[0]) ? tooltip : NULL);
+}
+
 void
 ghb_update_summary_info(signal_user_data_t *ud)
 {
@@ -2351,6 +2652,13 @@ ghb_update_summary_info(signal_user_data_t *ud)
         gtk_label_set_text(GTK_LABEL(widget), "");
         widget = ghb_builder_widget("dimensions_summary");
         gtk_label_set_text(GTK_LABEL(widget), "--");
+        set_nav_subtitle("dimensions", NULL, NULL);
+        set_nav_subtitle("filters", NULL, NULL);
+        set_nav_subtitle("video", NULL, NULL);
+        set_nav_subtitle("audio", NULL, NULL);
+        set_nav_subtitle("subtitles", NULL, NULL);
+        set_nav_subtitle("chapters", NULL, NULL);
+        set_nav_subtitle("tags", NULL, NULL);
         mini_preview_update(FALSE, ud);
         return;
     }
@@ -2389,6 +2697,8 @@ ghb_update_summary_info(signal_user_data_t *ud)
     {
         g_string_append_printf(str, " %s", _("VFR"));
     }
+    set_nav_subtitle("video", str->str, NULL);
+    GString *nav_str = g_string_new("");
 
     // Audio Tracks (show at most 3 tracks)
     GhbValue * audioList;
@@ -2417,13 +2727,22 @@ ghb_update_summary_info(signal_user_data_t *ud)
         audio_encoder = ghb_settings_audio_encoder(asettings, "Encoder");
         if (audio_encoder->codec & HB_ACODEC_PASS_FLAG)
         {
-            g_string_append_printf(str, "\n%s, %s", lang, audio_encoder->name);
+            g_string_append_printf(str, "\n%s, %s", lang, ghb_audio_encoder_display_name(audio_encoder));
         }
         else
         {
             audio_mix = ghb_settings_mixdown(asettings, "Mixdown");
             g_string_append_printf(str, "\n%s, %s, %s", lang,
-                                   audio_encoder->name, audio_mix->name);
+                                   ghb_audio_encoder_display_name(audio_encoder), _(audio_mix->name));
+        }
+        if (ii == 0)
+        {
+            if (audio_encoder->codec & HB_ACODEC_PASS_FLAG)
+                g_string_append_printf(nav_str, "%s", ghb_audio_encoder_display_name(audio_encoder));
+            else
+                g_string_append_printf(nav_str, "%s, %s",
+                                       ghb_audio_encoder_display_name(audio_encoder),
+                                       _(ghb_settings_mixdown(asettings, "Mixdown")->name));
         }
     }
     if (show < count)
@@ -2434,6 +2753,13 @@ ghb_update_summary_info(signal_user_data_t *ud)
                                              count - show),
                                count - show);
     }
+
+    if (count == 0)
+        g_string_assign(nav_str, _("No audio"));
+    else if (count > 1)
+        g_string_append_printf(nav_str, " (+%d)", count - 1);
+    set_nav_subtitle("audio", nav_str->str, NULL);
+    g_string_truncate(nav_str, 0);
 
     // Subtitle Tracks (show at most 3 tracks)
     GhbValue * subtitleDict;
@@ -2492,6 +2818,8 @@ ghb_update_summary_info(signal_user_data_t *ud)
         def         = ghb_dict_get_bool(subsettings, "Default");
 
         g_string_append_printf(str, "\n%s", desc);
+        if (nav_str->len == 0)
+            g_string_append(nav_str, desc);
         free(desc);
         if (force)
         {
@@ -2518,6 +2846,31 @@ ghb_update_summary_info(signal_user_data_t *ud)
     if (ghb_dict_get_bool(ud->settings, "ChapterMarkers"))
     {
         g_string_append_printf(str, "\n%s", _("Chapter Markers"));
+    }
+
+    {
+        int nsubs = ghb_array_len(subtitleList) + search;
+        if (nsubs == 0)
+            g_string_assign(nav_str, _("None"));
+        else if (nav_str->len == 0)
+            g_string_assign(nav_str, _("Foreign Audio Scan"));
+        else if (nsubs > 1)
+            g_string_append_printf(nav_str, " (+%d)", nsubs - 1);
+        set_nav_subtitle("subtitles", nav_str->str, NULL);
+
+        int nchapters = ghb_array_len(ghb_get_job_chapter_list(ud->settings));
+        g_string_printf(nav_str, ngettext("%d chapter", "%d chapters", nchapters),
+                        nchapters);
+        if (!ghb_dict_get_bool(ud->settings, "ChapterMarkers"))
+            g_string_append_printf(nav_str, ", %s", _("no markers"));
+        set_nav_subtitle("chapters", nav_str->str, NULL);
+
+        const char *meta_name = NULL;
+        GhbValue *meta = ghb_get_job_metadata_settings(ud->settings);
+        if (meta != NULL)
+            meta_name = ghb_dict_get_string(meta, "Name");
+        set_nav_subtitle("tags", meta_name, NULL);
+        g_string_free(nav_str, TRUE);
     }
 
     text = g_string_free(str, FALSE);
@@ -2645,6 +2998,7 @@ ghb_update_summary_info(signal_user_data_t *ud)
     text = g_string_free(str, FALSE);
     widget = ghb_builder_widget("filters_summary");
     gtk_label_set_text(GTK_LABEL(widget), text);
+    set_nav_subtitle("filters", text[0] ? text : _("None"), text);
     g_free(text);
 
     double display_width;
@@ -2670,6 +3024,11 @@ ghb_update_summary_info(signal_user_data_t *ud)
                            display_aspect, _("Display Aspect Ratio"));
     widget = ghb_builder_widget("dimensions_summary");
     gtk_label_set_text(GTK_LABEL(widget), text);
+    {
+        char *dim = g_strdup_printf("%d × %d, %s", width, height, display_aspect);
+        set_nav_subtitle("dimensions", dim, text);
+        g_free(dim);
+    }
 
     g_free(text);
     g_free(display_aspect);
@@ -3497,6 +3856,147 @@ ptop_update_bg (int side_changed, double new_val, gpointer data)
     if (ghb_settings_combo_int(ud->settings, "PtoPType") == 0)
         set_has_chapter_markers (end_int > start_int, ud);
     update_title_duration(ud);
+}
+
+
+G_MODULE_EXPORT void ptop_update_ui_cb (GtkWidget *widget, gpointer data);
+
+/*
+ * HandBrake-Adw: range helpers used by the trim bar. Times are in seconds.
+ * They follow the same rules as the start/end spin buttons
+ * (ptop_update_bg), whatever the current range type is.
+ */
+static double
+chapter_start_seconds (GhbValue *chapters, int chapter /* 1 based */)
+{
+    double t = 0;
+    for (int ii = 0; ii < chapter - 1 && ii < ghb_array_len(chapters); ii++)
+    {
+        GhbValue *dur = ghb_dict_get(ghb_array_get(chapters, ii), "Duration");
+        t += ghb_dict_get_int(dur, "Ticks") / 90000.0;
+    }
+    return t;
+}
+
+gboolean
+ghb_get_range_seconds (double *start, double *end, double *duration)
+{
+    signal_user_data_t *ud = ghb_ud();
+    int title_id, titleindex;
+    const hb_title_t *title;
+
+    title_id = ghb_dict_get_int(ud->settings, "title");
+    title = ghb_lookup_title(title_id, &titleindex);
+    if (title == NULL)
+        return FALSE;
+
+    *duration = title->duration / 90000.0;
+    double s = ghb_dict_get_double(ud->settings, "start_point");
+    double e = ghb_dict_get_double(ud->settings, "end_point");
+    switch (ghb_settings_combo_int(ud->settings, "PtoPType"))
+    {
+        case 0:
+        {
+            GhbValue *chapters = ghb_get_job_chapter_list(ud->settings);
+            *start = chapter_start_seconds(chapters, (int)s);
+            *end = chapter_start_seconds(chapters, (int)e + 1);
+        } break;
+        case 1:
+            *start = s;
+            *end = e;
+            break;
+        case 2:
+            *start = (s - 1) * title->vrate.den / title->vrate.num;
+            *end = e * title->vrate.den / title->vrate.num;
+            break;
+        default:
+            *start = 0;
+            *end = *duration;
+    }
+    if (*end > *duration || *end <= 0)
+        *end = *duration;
+    if (*start < 0)
+        *start = 0;
+    return TRUE;
+}
+
+void
+ghb_set_range_seconds (double start, double end)
+{
+    signal_user_data_t *ud = ghb_ud();
+    int title_id, titleindex;
+    const hb_title_t *title;
+    double start_val, end_val;
+
+    title_id = ghb_dict_get_int(ud->settings, "title");
+    title = ghb_lookup_title(title_id, &titleindex);
+    if (title == NULL)
+        return;
+
+    int type = ghb_settings_combo_int(ud->settings, "PtoPType");
+    if (type == 0)
+    {
+        // Snap to the chapters whose bounds are closest
+        GhbValue *chapters = ghb_get_job_chapter_list(ud->settings);
+        int n = ghb_array_len(chapters), sc = 1, ec = n;
+        double best_s = G_MAXDOUBLE, best_e = G_MAXDOUBLE;
+        for (int c = 1; c <= n; c++)
+        {
+            double cs = chapter_start_seconds(chapters, c);
+            double ce = chapter_start_seconds(chapters, c + 1);
+            if (fabs(cs - start) < best_s) { best_s = fabs(cs - start); sc = c; }
+            if (fabs(ce - end) < best_e)   { best_e = fabs(ce - end);   ec = c; }
+        }
+        start_val = sc;
+        end_val = MAX(ec, sc);
+    }
+    else if (type == 2)
+    {
+        start_val = nearbyint(start * title->vrate.num / title->vrate.den) + 1;
+        end_val = nearbyint(end * title->vrate.num / title->vrate.den);
+        end_val = MAX(end_val, start_val);
+    }
+    else
+    {
+        start_val = start;
+        end_val = MAX(end, start);
+    }
+
+    GtkAdjustment *start_adj = GTK_ADJUSTMENT(ghb_builder_object("start_point_adj"));
+    GtkAdjustment *end_adj = GTK_ADJUSTMENT(ghb_builder_object("end_point_adj"));
+    start_val = CLAMP(start_val, gtk_adjustment_get_lower(start_adj),
+                      gtk_adjustment_get_upper(start_adj));
+    end_val = CLAMP(end_val, gtk_adjustment_get_lower(end_adj),
+                    gtk_adjustment_get_upper(end_adj));
+
+    // Same bookkeeping as ptop_update_bg()
+    GhbValue *range = ghb_get_job_range_settings(ud->settings);
+    int64_t start_int, end_int;
+    if (type == 1)
+    {
+        start_int = (int64_t) nearbyint(start_val * 90000);
+        end_int = (int64_t) nearbyint(end_val * 90000);
+        if (start_int == end_int)
+            end_int += 1;
+        ghb_dict_set_double(ud->settings, "start_point", start_val);
+        ghb_dict_set_double(ud->settings, "end_point", end_val);
+    }
+    else
+    {
+        start_int = (int64_t) nearbyint(start_val);
+        end_int = (int64_t) nearbyint(end_val);
+        ghb_dict_set_int(ud->settings, "start_point", start_int);
+        ghb_dict_set_int(ud->settings, "end_point", end_int);
+    }
+    ghb_dict_set_int(range, "Start", start_int);
+    ghb_dict_set_int(range, "End", end_int);
+    if (type == 0)
+        set_has_chapter_markers(end_int > start_int, ud);
+
+    // Show the new values in the spin buttons and refresh duration/summary
+    ptop_update_ui_cb(NULL, NULL);
+    update_title_duration(ud);
+    ghb_live_reset(ud);
 }
 
 G_MODULE_EXPORT void
@@ -4624,8 +5124,8 @@ ghb_backend_events(signal_user_data_t *ud)
         GtkWidget *widget;
 
         widget = ghb_builder_widget("sourcetoolbutton");
-        ghb_button_set_icon_name(GHB_BUTTON(widget), "hb-source");
-        ghb_button_set_label(GHB_BUTTON(widget), _("Open Source"));
+        ghb_button_set_icon_name(GHB_BUTTON(widget), "list-add-symbolic");
+        ghb_button_set_label(GHB_BUTTON(widget), _("Add"));
         gtk_widget_set_tooltip_text(widget, _("Choose Video Source"));
         widget = ghb_builder_widget("sourcetoolmenubutton");
         gtk_widget_set_sensitive(widget, true);
@@ -4638,12 +5138,18 @@ ghb_backend_events(signal_user_data_t *ud)
         title = ghb_lookup_title(title_id, &titleindex);
         ghb_update_ui_combo_box(ud, "title", NULL, FALSE);
         load_all_titles(ud, titleindex);
+        ghb_update_clip_list();
 
         ghb_clear_scan_state(GHB_STATE_SCANDONE);
         // Are there really any titles.
         if (title == NULL)
         {
             ghb_ui_update("title", ghb_string_value("none"));
+            if (ghb_queue_edit_settings == NULL)
+            {
+                show_main_page("welcome");
+                show_toast(_("No valid video was found in the selected source"));
+            }
         }
         else
         {
@@ -5138,16 +5644,14 @@ update_queue_labels(signal_user_data_t *ud)
     button = ghb_builder_widget("show_queue");
     pending = queue_pending_count(ud->queue);
 
+    // HandBrake-Adw: "Queue 2" instead of a badge drawn over the icon
+    ghb_button_set_indicator_label(GHB_BUTTON(button), NULL);
     if (pending > 0)
-    {
-        str = g_strdup_printf("%d", pending);
-        ghb_button_set_indicator_label(GHB_BUTTON(button), str);
-        g_free(str);
-    }
+        str = g_strdup_printf("%s %d", _("Queue"), pending);
     else
-    {
-        ghb_button_set_indicator_label(GHB_BUTTON(button), NULL);
-    }
+        str = g_strdup(_("Queue"));
+    ghb_button_set_label(GHB_BUTTON(button), str);
+    g_free(str);
 }
 
 void
@@ -5161,11 +5665,7 @@ ghb_hbfd(signal_user_data_t *ud, gboolean hbfd)
     gtk_widget_set_visible(widget, !hbfd);
     widget = ghb_builder_widget("show_queue");
     gtk_widget_set_visible(widget, !hbfd);
-    widget = ghb_builder_widget("show_activity");
-    gtk_widget_set_visible(widget, !hbfd);
 
-    widget = ghb_builder_widget("SettingsStackSwitcher");
-    gtk_widget_set_visible(widget, !hbfd);
     widget = ghb_builder_widget("SettingsStack");
     gtk_widget_set_visible(widget, !hbfd);
     widget = ghb_builder_widget("hb_window");
@@ -5288,6 +5788,12 @@ use_m4v_changed_cb (GtkWidget *widget, gpointer data)
     const gchar *name = ghb_get_setting_key(widget);
     ghb_pref_set(ud->prefs, name);
     ghb_update_destination_extension(ud);
+    // HandBrake-Adw: the format list shows ".mp4" or ".m4v"
+    const char *format = ghb_dict_get_string(ud->settings, "FileFormat");
+    g_autofree char *keep = g_strdup(format);
+    ghb_update_ui_combo_box(ud, "FileFormat", NULL, FALSE);
+    if (keep != NULL)
+        ghb_ui_update("FileFormat", ghb_string_value(keep));
 }
 
 G_MODULE_EXPORT void

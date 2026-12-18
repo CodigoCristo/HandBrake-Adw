@@ -29,4 +29,9 @@ void ghb_finalize_job (GhbValue *settings);
 gboolean ghb_add_title_to_queue (signal_user_data_t *ud,
                                  GhbValue *settings, gint batch);
 
+gboolean ghb_clip_scope_is_all (void);
+gboolean ghb_clip_is_removed (GhbValue *settings);
+const char * ghb_convert_button_label (void);
+void ghb_clip_scope_refresh (void);
+
 G_END_DECLS

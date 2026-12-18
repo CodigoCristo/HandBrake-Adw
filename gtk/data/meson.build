@@ -6,8 +6,8 @@ data = gnome.compile_resources('data_res', 'data_res.gresource.xml',
   c_name: 'ghb_data')
 
 desktop = i18n.merge_file(
-  input: 'fr.handbrake.ghb.desktop.in',
-  output: 'fr.handbrake.ghb.desktop',
+  input: 'fr.handbrake.HandBrakeAdw.desktop.in',
+  output: 'fr.handbrake.HandBrakeAdw.desktop',
   install: host_machine.system() not in ['windows', 'haiku'],
   install_dir: get_option('datadir') / 'applications',
   po_dir: po_dir,
@@ -18,13 +18,13 @@ metainfo_conf.set('RELEASE_TAG', meson.project_version())
 metainfo_conf.set('RELEASE_DATE', run_command('version.py', 'date', check: true).stdout().strip())
 
 metainfo_in = configure_file(
-  input: 'fr.handbrake.ghb.metainfo.xml.in.in',
-  output: 'fr.handbrake.ghb.metainfo.xml.in',
+  input: 'fr.handbrake.HandBrakeAdw.metainfo.xml.in.in',
+  output: 'fr.handbrake.HandBrakeAdw.metainfo.xml.in',
   configuration: metainfo_conf)
 
 metainfo = i18n.merge_file(
   input: metainfo_in,
-  output: 'fr.handbrake.ghb.metainfo.xml',
+  output: 'fr.handbrake.HandBrakeAdw.metainfo.xml',
   install: host_machine.system() not in ['windows', 'haiku'],
   install_dir: get_option('datadir') / 'metainfo',
   po_dir: po_dir,

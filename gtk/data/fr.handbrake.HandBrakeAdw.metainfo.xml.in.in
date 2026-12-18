@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2018-2026 John Stebbins <your@email.com> -->
 <component type="desktop-application">
-  <id>fr.handbrake.ghb</id>
+  <id>fr.handbrake.HandBrakeAdw</id>
   <translation type="gettext">ghb</translation>
   <developer id="fr.handbrake">
     <name>HandBrake Team</name>
   </developer>
   <developer_name>HandBrake Team</developer_name>
   <update_contact>jstebbins.hb_AT_gmail.com</update_contact>
-  <launchable type="desktop-id">fr.handbrake.ghb.desktop</launchable>
+  <launchable type="desktop-id">fr.handbrake.HandBrakeAdw.desktop</launchable>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0-only</project_license>
-  <name>HandBrake</name>
-  <summary>Video Transcoder</summary>
+  <name>HandBrake-Adw</name>
+  <summary>Video Transcoder with a modern GNOME interface</summary>
 
   <description>
     <p>HandBrake is a tool for converting video from nearly any format to a selection of modern, widely supported codecs.</p>
@@ -58,7 +58,7 @@
   </screenshots>
 
   <provides>
-    <binary>ghb</binary>
+    <binary>ghb-adw</binary>
     <mediatype>application/ogg</mediatype>
     <mediatype>application/x-extension-mp4</mediatype>
     <mediatype>application/x-flac</mediatype>

@@ -22,6 +22,7 @@
 #include "application.h"
 #include "audiohandler.h"
 #include "callbacks.h"
+#include "ghb-button.h"
 #include "ghb-file-button.h"
 #include "handbrake/handbrake.h"
 #include "hb-dvd.h"
@@ -837,4 +838,169 @@ title_add_all_action_cb (GSimpleAction *action, GVariant *param,
         }
     }
     add_multiple_titles(ud);
+}
+
+/*
+ * HandBrake-Adw: "All clips / Only this one".
+ *
+ * Each title (clip) of the source keeps its own settings in
+ * ud->settings_array. In "all clips" mode the settings shown are applied to
+ * every clip (the SyncTitleSettings behaviour of "Add All"), and Convert /
+ * To Queue act on all of them. In "only this one" mode they act on the
+ * selected clip only, as the classic interface did.
+ */
+static gboolean clip_scope_all = TRUE;
+
+G_MODULE_EXPORT void queue_start_action_cb (GSimpleAction *action,
+                                            GVariant *param,
+                                            signal_user_data_t *ud);
+
+gboolean
+ghb_clip_is_removed (GhbValue *settings)
+{
+    return ghb_dict_get_bool(settings, "clip_removed");
+}
+
+/* Clips the user did not remove from the clip list */
+static int
+clip_count (signal_user_data_t *ud)
+{
+    int n = 0;
+    for (int ii = 0; ii < ghb_array_len(ud->settings_array); ii++)
+        if (!ghb_clip_is_removed(ghb_array_get(ud->settings_array, ii)))
+            n++;
+    return n;
+}
+
+gboolean
+ghb_clip_scope_is_all (void)
+{
+    signal_user_data_t *ud = ghb_ud();
+    return clip_scope_all && clip_count(ud) > 1;
+}
+
+/* Label of the main button while the queue is idle */
+const char *
+ghb_convert_button_label (void)
+{
+    static char *label = NULL;
+    signal_user_data_t *ud = ghb_ud();
+
+    g_free(label);
+    if (ghb_clip_scope_is_all())
+        label = g_strdup_printf(ngettext("Convert %d clip", "Convert %d clips",
+                                         clip_count(ud)), clip_count(ud));
+    else
+        label = g_strdup(_("Convert"));
+    return label;
+}
+
+static void
+update_clip_scope_ui (void)
+{
+    signal_user_data_t *ud = ghb_ud();
+    gboolean multi = clip_count(ud) > 1;
+
+    gtk_widget_set_visible(ghb_builder_widget("clip_scope_box"), multi);
+    gtk_toggle_button_set_active(
+        GTK_TOGGLE_BUTTON(ghb_builder_widget("clip_scope_all")), clip_scope_all);
+    gtk_toggle_button_set_active(
+        GTK_TOGGLE_BUTTON(ghb_builder_widget("clip_scope_one")), !clip_scope_all);
+    gtk_label_set_text(GTK_LABEL(ghb_builder_widget("clip_scope_caption")),
+        clip_scope_all ? _("Settings changes apply to every clip.")
+                       : _("Settings changes only affect the selected clip."));
+
+    // Only touch the main button while it says Convert (not Stop)
+    if (!(ghb_get_queue_state() & (GHB_STATE_WORKING | GHB_STATE_SEARCHING |
+                                   GHB_STATE_SCANNING | GHB_STATE_MUXING)))
+    {
+        ghb_button_set_label(GHB_BUTTON(ghb_builder_widget("queue_start")),
+                             ghb_convert_button_label());
+    }
+    gtk_widget_set_tooltip_text(ghb_builder_widget("queue_add"),
+        ghb_clip_scope_is_all() ? _("Add all clips to the queue")
+                                : _("Add to Queue"));
+}
+
+void
+ghb_clip_scope_refresh (void)
+{
+    update_clip_scope_ui();
+}
+
+G_MODULE_EXPORT void
+clip_scope_toggled_cb (GtkToggleButton *button, gpointer data)
+{
+    if (!gtk_toggle_button_get_active(button))
+        return;
+    clip_scope_all = (button == GTK_TOGGLE_BUTTON(ghb_builder_widget("clip_scope_all")));
+    update_clip_scope_ui();
+}
+
+/* Add every clip to the queue using the current settings for all of them.
+ * Returns the number of jobs added. */
+static int
+add_all_clips (signal_user_data_t *ud)
+{
+    // Same as "Add All" with synchronized settings, but skipping the clips
+    // removed from the clip list.
+    int before = ghb_array_len(ud->queue);
+    int count = ghb_array_len(ud->settings_array);
+    GhbValue *preset = ghb_settings_to_preset(ud->settings);
+
+    for (int ii = 0; ii < count; ii++)
+    {
+        GhbValue *settings = ghb_array_get(ud->settings_array, ii);
+        gboolean keep = !ghb_clip_is_removed(settings);
+        if (keep && settings != ud->settings)
+        {
+            ghb_preset_to_settings(settings, preset);
+            ghb_set_title_settings(ud, settings);
+        }
+        ghb_dict_set_bool(settings, "title_selected", keep);
+    }
+    ghb_value_free(&preset);
+
+    for (int ii = 0; ii < count; ii++)
+    {
+        GhbValue *settings = ghb_array_get(ud->settings_array, ii);
+        if (!ghb_clip_is_removed(settings) &&
+            !title_destination_is_unique(ud->settings_array, ii))
+        {
+            ghb_question_dialog_run(GTK_WINDOW(ghb_builder_widget("hb_window")),
+                GHB_ACTION_NORMAL, _("OK"), NULL, _("Cannot Add Titles"),
+                _("The filenames are not unique. Please choose\n"
+                  "a unique destination filename for each title."));
+            return 0;
+        }
+    }
+    add_multiple_titles(ud);
+    return ghb_array_len(ud->queue) - before;
+}
+
+G_MODULE_EXPORT void
+convert_action_cb (GSimpleAction *action, GVariant *param,
+                   signal_user_data_t *ud)
+{
+    gint state = ghb_get_queue_state();
+    gboolean busy = state & (GHB_STATE_WORKING | GHB_STATE_SEARCHING |
+                             GHB_STATE_SCANNING | GHB_STATE_MUXING);
+
+    // While encoding the button is "Stop": keep the original behaviour
+    if (!busy && ghb_clip_scope_is_all())
+    {
+        if (add_all_clips(ud) <= 0)
+            return;
+    }
+    queue_start_action_cb(action, param, ud);
+}
+
+G_MODULE_EXPORT void
+add_clips_action_cb (GSimpleAction *action, GVariant *param,
+                     signal_user_data_t *ud)
+{
+    if (ghb_clip_scope_is_all())
+        add_all_clips(ud);
+    else
+        title_add_action_cb(action, param, ud);
 }

@@ -149,6 +149,9 @@ ghb_button_init (GhbButton *self)
     gtk_widget_init_template(GTK_WIDGET(self));
     g_object_bind_property(self, "orientation", self->layout_box, "orientation",
                            G_BINDING_BIDIRECTIONAL | G_BINDING_SYNC_CREATE);
+    // HandBrake-Adw: keep the icon and the label apart in horizontal buttons
+    gtk_box_set_spacing(GTK_BOX(self->layout_box), 6);
+    gtk_widget_set_halign(GTK_WIDGET(self->layout_box), GTK_ALIGN_CENTER);
 }
 
 static void
@@ -175,6 +178,8 @@ ghb_button_set_icon_name (GhbButton *self, const char *icon_name)
     g_return_if_fail(GHB_IS_BUTTON(self));
 
     gtk_image_set_from_icon_name(self->icon, icon_name);
+    gtk_widget_set_visible(GTK_WIDGET(self->icon),
+                           icon_name != NULL && icon_name[0] != '\0');
 }
 
 void
@@ -183,6 +188,8 @@ ghb_button_set_label (GhbButton *self, const char *label)
     g_return_if_fail(GHB_IS_BUTTON(self));
 
     gtk_label_set_label(self->label, label);
+    gtk_widget_set_visible(GTK_WIDGET(self->label),
+                           label != NULL && label[0] != '\0');
 }
 
 void

@@ -9,7 +9,7 @@ elif host_machine.system() == 'sunos'
   meson.override_find_program('msgfmt', find_program('gmsgfmt'))
 endif
 
-i18n.gettext('ghb',
+i18n.gettext('ghb-adw',
   preset: 'glib',
   args: ['--package-version=' + meson.project_version(),
          '--copyright-holder=HandBrake Team'])

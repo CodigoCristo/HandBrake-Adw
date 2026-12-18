@@ -55,7 +55,7 @@
 
 struct _GhbApplication
 {
-    GtkApplication parent_instance;
+    AdwApplication parent_instance;
     signal_user_data_t *ud;
     GtkBuilder *builder;
     char *app_dir;
@@ -64,7 +64,7 @@ struct _GhbApplication
     int stderr_src_id;
 };
 
-G_DEFINE_TYPE (GhbApplication, ghb_application, GTK_TYPE_APPLICATION)
+G_DEFINE_TYPE (GhbApplication, ghb_application, ADW_TYPE_APPLICATION)
 
 #define BUILDER_NAME "ghb"
 
@@ -93,6 +93,42 @@ create_builder_or_die (const gchar *name)
     return xml;
 }
 
+/*
+ * HandBrake-Adw: labels used as row titles (css class "ghb-row-title")
+ * come from the classic layout, where they were written as "<b>Name:</b>".
+ * Keep the existing translations but show them as plain row titles.
+ */
+static void
+tidy_row_titles (GtkBuilder *builder)
+{
+    GSList *objects = gtk_builder_get_objects(builder);
+    for (GSList *link = objects; link != NULL; link = link->next)
+    {
+        if (!GTK_IS_LABEL(link->data))
+            continue;
+        GtkWidget *label = GTK_WIDGET(link->data);
+        if (!gtk_widget_has_css_class(label, "ghb-row-title"))
+            continue;
+
+        g_autofree char *text = g_strdup(gtk_label_get_text(GTK_LABEL(label)));
+        g_strstrip(text);
+        size_t len = strlen(text);
+        while (len > 0 && (text[len - 1] == ':' || text[len - 1] == ' '))
+            text[--len] = 0;
+        gtk_label_set_use_markup(GTK_LABEL(label), FALSE);
+        gtk_label_set_text(GTK_LABEL(label), text);
+        gtk_label_set_xalign(GTK_LABEL(label), 0.0);
+        // Only the narrow settings sidebar needs wrapping row titles
+        if (gtk_widget_get_ancestor(label, ADW_TYPE_NAVIGATION_VIEW) != NULL)
+        {
+            gtk_label_set_wrap(GTK_LABEL(label), TRUE);
+            gtk_label_set_wrap_mode(GTK_LABEL(label), PANGO_WRAP_WORD);
+            gtk_label_set_width_chars(GTK_LABEL(label), -1);
+        }
+    }
+    g_slist_free(objects);
+}
+
 // Create and bind the tree model to the tree view for the audio track list
 // Also, connect up the signal that lets us know the selection has changed
 static void
@@ -117,6 +153,9 @@ bind_audio_tree_model(signal_user_data_t *ud)
     source_cell = gtk_cell_renderer_text_new();
     arrow_cell = gtk_cell_renderer_text_new();
     output_cell = gtk_cell_renderer_text_new();
+    // HandBrake-Adw: keep the track list inside the narrow sidebar
+    g_object_set(source_cell, "ellipsize", PANGO_ELLIPSIZE_END, NULL);
+    g_object_set(output_cell, "ellipsize", PANGO_ELLIPSIZE_END, NULL);
 
     column = gtk_tree_view_column_new();
     gtk_tree_view_column_set_spacing(column, 12);
@@ -132,6 +171,7 @@ bind_audio_tree_model(signal_user_data_t *ud)
     gtk_tree_view_append_column(treeview, GTK_TREE_VIEW_COLUMN(column));
     gtk_tree_view_column_set_expand(column, TRUE);
     gtk_tree_view_column_set_max_width(column, 400);
+    gtk_tree_view_column_set_sizing(column, GTK_TREE_VIEW_COLUMN_FIXED);
 
     g_signal_connect(selection, "changed", G_CALLBACK(audio_list_selection_changed_cb), ud);
 
@@ -162,6 +202,9 @@ bind_subtitle_tree_model(signal_user_data_t *ud)
     source_cell = gtk_cell_renderer_text_new();
     arrow_cell = gtk_cell_renderer_text_new();
     output_cell = gtk_cell_renderer_text_new();
+    // HandBrake-Adw: keep the track list inside the narrow sidebar
+    g_object_set(source_cell, "ellipsize", PANGO_ELLIPSIZE_END, NULL);
+    g_object_set(output_cell, "ellipsize", PANGO_ELLIPSIZE_END, NULL);
 
     column = gtk_tree_view_column_new();
     gtk_tree_view_column_set_spacing(column, 12);
@@ -177,6 +220,7 @@ bind_subtitle_tree_model(signal_user_data_t *ud)
     gtk_tree_view_append_column(treeview, GTK_TREE_VIEW_COLUMN(column));
     gtk_tree_view_column_set_expand(column, TRUE);
     gtk_tree_view_column_set_max_width(column, 400);
+    gtk_tree_view_column_set_sizing(column, GTK_TREE_VIEW_COLUMN_FIXED);
 
     g_signal_connect(selection, "changed", G_CALLBACK(subtitle_list_selection_changed_cb), ud);
 }
@@ -379,6 +423,8 @@ GHB_DECLARE_ACTION_CB(quit_action_cb);
 GHB_DECLARE_ACTION_CB(title_add_action_cb);
 GHB_DECLARE_ACTION_CB(title_add_multiple_action_cb);
 GHB_DECLARE_ACTION_CB(title_add_all_action_cb);
+GHB_DECLARE_ACTION_CB(convert_action_cb);
+GHB_DECLARE_ACTION_CB(add_clips_action_cb);
 GHB_DECLARE_ACTION_CB(queue_start_action_cb);
 GHB_DECLARE_ACTION_CB(queue_pause_action_cb);
 GHB_DECLARE_ACTION_CB(queue_play_file_action_cb);
@@ -456,6 +502,8 @@ map_actions (GtkApplication *app, signal_user_data_t *ud)
         { "add-current",           title_add_action_cb             },
         { "add-multiple",          title_add_multiple_action_cb    },
         { "add-all",               title_add_all_action_cb         },
+        { "convert",               convert_action_cb               },
+        { "add-clips",             add_clips_action_cb             },
         { "queue-start",           queue_start_action_cb           },
         { "queue-pause",           queue_pause_action_cb           },
         { "queue-play-file",       queue_play_file_action_cb       },
@@ -707,12 +755,22 @@ ghb_application_constructed (GObject *object)
 
     G_OBJECT_CLASS(ghb_application_parent_class)->constructed(object);
 
-    g_application_set_application_id(G_APPLICATION(self), "fr.handbrake.ghb");
-    g_set_prgname("fr.handbrake.ghb");
-    g_set_application_name("HandBrake");
+    g_application_set_application_id(G_APPLICATION(self), "fr.handbrake.HandBrakeAdw");
+    g_set_prgname("fr.handbrake.HandBrakeAdw");
+    g_set_application_name("HandBrake-Adw");
     g_application_set_flags(G_APPLICATION(self), G_APPLICATION_HANDLES_OPEN |
                                                  G_APPLICATION_NON_UNIQUE);
 }
+
+
+
+
+
+
+
+
+
+
 
 static gboolean
 check_custom_temp_dir_idle(gpointer data)
@@ -740,6 +798,9 @@ ghb_application_activate (GApplication *app)
     g_autoptr(GtkCssProvider) provider = gtk_css_provider_new();
 
     gtk_css_provider_load_from_resource(provider, "/fr/handbrake/ghb/ui/custom.css");
+    // HandBrake-Adw: no error bell (beeps while sources load and fields
+    // are filled in); the only sound is the end-of-encode notification.
+    g_object_set(gtk_settings_get_default(), "gtk-error-bell", FALSE, NULL);
     color_scheme_set_async(APP_PREFERS_LIGHT);
 
     GdkDisplay *dd = gdk_display_get_default();
@@ -780,6 +841,7 @@ ghb_application_activate (GApplication *app)
     }
 
     self->builder = create_builder_or_die(BUILDER_NAME);
+    tidy_row_titles(self->builder);
 
     // Initialize D-Bus connections to monitor power settings
     ghb_power_manager_init(ud);
@@ -787,6 +849,7 @@ ghb_application_activate (GApplication *app)
     // Enable drag & drop in queue list
     ghb_queue_drag_n_drop_init(ud);
     video_file_drop_init(ud);
+    ghb_adw_preview_init();
 
     // Enable events that alert us to media change events
     watch_volumes(ud);
@@ -878,6 +941,12 @@ ghb_application_activate (GApplication *app)
     gint window_width, window_height;
     window_width = ghb_dict_get_int(ud->prefs, "window_width");
     window_height = ghb_dict_get_int(ud->prefs, "window_height");
+    // No saved size yet: open at a comfortable size for the split layout
+    if (window_width < 360 || window_height < 480)
+    {
+        window_width = 1200;
+        window_height = 800;
+    }
     gtk_window_set_default_size(hb_window, window_width, window_height);
 
     ghb_set_custom_filter_tooltip(ud, "PictureDetelecineCustom",
@@ -901,8 +970,21 @@ ghb_application_activate (GApplication *app)
     window = GTK_WINDOW(ghb_builder_widget("title_add_multiple_dialog"));
     gtk_application_add_window(GTK_APPLICATION(app), window);
 
-    GMenuModel *menu = G_MENU_MODEL(ghb_builder_object("handbrake-menu-bar"));
-    gtk_application_set_menubar(GTK_APPLICATION(app), menu);
+    // HandBrake-Adw: the classic menu bar lives in the header bar's
+    // primary menu (see ghb.ui). The "Disc" button on the welcome page
+    // shows the list of detected optical drives, kept up to date by
+    // ghb_file_menu_add_dvd().
+    GMenu *disc_menu = g_menu_new();
+    g_menu_append_section(disc_menu, NULL,
+                          G_MENU_MODEL(ghb_builder_object("dvd-list")));
+    GMenu *disc_other = g_menu_new();
+    g_menu_append(disc_other, _("Open Source…"), "app.source");
+    g_menu_append_section(disc_menu, NULL, G_MENU_MODEL(disc_other));
+    gtk_menu_button_set_menu_model(
+        GTK_MENU_BUTTON(ghb_builder_widget("welcome_disc_button")),
+        G_MENU_MODEL(disc_menu));
+    g_object_unref(disc_other);
+    g_object_unref(disc_menu);
 
     gtk_window_present(hb_window);
     g_idle_add(check_custom_temp_dir_idle, ud);
@@ -1185,3 +1267,6 @@ ghb_get_auto_start_queue (void)
 {
     return auto_start_queue;
 }
+
+
+

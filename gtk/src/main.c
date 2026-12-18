@@ -27,7 +27,19 @@ static char *
 get_locale_dir (const char *app_dir)
 {
     g_autofree char *prefix = g_path_get_dirname(app_dir);
-    return g_canonicalize_filename(PACKAGE_LOCALE_DIR, prefix);
+    char *dir = g_canonicalize_filename(PACKAGE_LOCALE_DIR, prefix);
+    if (g_file_test(dir, G_FILE_TEST_IS_DIR))
+        return dir;
+
+    // HandBrake-Adw: when run from the build tree (build/gtk/src/ghb-adw)
+    // the compiled catalogs live in build/gtk/po/<lang>/LC_MESSAGES.
+    g_autofree char *build_po = g_build_filename(prefix, "po", NULL);
+    if (g_file_test(build_po, G_FILE_TEST_IS_DIR))
+    {
+        g_free(dir);
+        return g_steal_pointer(&build_po);
+    }
+    return dir;
 }
 
 static char *

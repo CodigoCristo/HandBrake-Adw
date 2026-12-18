@@ -15,7 +15,7 @@ G_BEGIN_DECLS
 
 typedef struct _GhbApplication GhbApplication;
 
-G_DECLARE_FINAL_TYPE(GhbApplication, ghb_application, GHB, APPLICATION, GtkApplication)
+G_DECLARE_FINAL_TYPE(GhbApplication, ghb_application, GHB, APPLICATION, AdwApplication)
 
 GhbApplication *ghb_application_new(const char *exe_name);
 

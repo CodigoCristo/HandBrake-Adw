@@ -179,3 +179,191 @@ toolbar
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
 }
+
+/* ------------------------------------------------------------------
+ * HandBrake-Adw
+ * ------------------------------------------------------------------ */
+
+.ghb-preview-card
+{
+    background-color: black;
+    border-radius: 12px;
+}
+
+.ghb-preview-card image
+{
+    color: alpha(white, 0.5);
+}
+
+.welcome-secondary
+{
+    padding-left: 18px;
+    padding-right: 18px;
+}
+
+.welcome-illustration
+{
+    -gtk-icon-shadow: 0 6px 18px alpha(black, 0.25);
+}
+
+/* Main action buttons at the bottom of the settings sidebar */
+.ghb-encode-button
+{
+    min-height: 44px;
+    border-radius: 9999px;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.ghb-encode-button.suggested-action label,
+.ghb-encode-button.suggested-action image
+{
+    color: white;
+}
+
+.ghb-nav-row image.chevron
+{
+    opacity: 0.6;
+}
+
+.ghb-row-subtitle
+{
+    font-size: smaller;
+    opacity: 0.64;
+}
+
+.ghb-source-title
+{
+    font-weight: bold;
+}
+
+.ghb-preset-button > button
+{
+    padding: 4px 6px;
+}
+
+/* Rows of the settings pages (boxed lists) */
+.ghb-row
+{
+    min-height: 44px;
+    padding: 4px 12px;
+}
+
+.ghb-row-stacked
+{
+    padding-top: 10px;
+    padding-bottom: 8px;
+}
+
+.ghb-row-title
+{
+    font-weight: normal;
+}
+
+.boxed-list > row
+{
+    min-height: 50px;
+}
+
+.boxed-list combobox > box > button,
+.boxed-list menubutton.flat > button
+{
+    min-height: 32px;
+}
+
+.boxed-list textview
+{
+    border-radius: 8px;
+    padding: 6px;
+}
+
+/* Compact spin buttons inside the narrow settings sidebar */
+.boxed-list spinbutton > button
+{
+    min-width: 22px;
+    padding-left: 2px;
+    padding-right: 2px;
+}
+
+.ghb-dim-card
+{
+    padding: 12px 14px;
+}
+
+.ghb-clip-pane
+{
+    background-color: alpha(currentColor, 0.03);
+}
+
+/* Player */
+.ghb-play-button
+{
+    min-width: 64px;
+    min-height: 64px;
+    -gtk-icon-size: 28px;
+}
+
+ghb-trim-bar
+{
+    margin-top: 2px;
+}
+
+.ghb-scope-toggle > togglebutton
+{
+    min-height: 30px;
+}
+
+/* "To Queue" + its menu as one pill-shaped split button */
+.ghb-encode-split > button,
+.ghb-encode-split > menubutton > button
+{
+    min-height: 44px;
+}
+
+.ghb-encode-split > button.ghb-encode-split-main
+{
+    border-radius: 9999px 0 0 9999px;
+    padding-left: 18px;
+    padding-right: 14px;
+}
+
+.ghb-encode-split > menubutton.ghb-encode-split-menu > button
+{
+    border-radius: 0 9999px 9999px 0;
+    padding-left: 8px;
+    padding-right: 14px;
+}
+
+/* Bottom bar: keep its controls clear of the window's rounded corners */
+.ghb-status-bar > revealer > box
+{
+    padding: 6px 12px;
+}
+
+.ghb-status-bar > revealer > box > *,
+.ghb-status-bar > revealer > box > box > *
+{
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.ghb-status-bar combobox > box > button,
+.ghb-status-bar button
+{
+    min-height: 34px;
+}
+
+/* Scan progress in the header: may shrink on narrow windows */
+progressbar.ghb-scan-progress > trough,
+progressbar.ghb-scan-progress > trough > progress
+{
+    min-width: 24px;
+}
+
+/* "Modified" preset actions under the preset selector */
+button.ghb-preset-action
+{
+    min-height: 28px;
+    padding: 2px 10px;
+    font-size: smaller;
+}

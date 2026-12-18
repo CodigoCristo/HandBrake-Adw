@@ -25,6 +25,7 @@
 #include "util.h"
 #include "ghb-button.h"
 #include "handbrake/handbrake.h"
+#include "hb-backend.h"
 #include "hb-dvd.h"
 #include "jobdict.h"
 #include "notifications.h"
@@ -536,14 +537,14 @@ static void queue_update_summary (GhbValue * queueDict, signal_user_data_t *ud)
         if (audio_encoder->codec & HB_ACODEC_PASS_FLAG)
         {
             g_string_append_printf(str, "%s, %s", lang,
-                                   audio_encoder->name);
+                                   ghb_audio_encoder_display_name(audio_encoder));
         }
         else
         {
             audio_mix = ghb_settings_mixdown(asettings, "Mixdown");
             g_string_append_printf(str, "%s, %d %s %s, %s", lang,
                                    bitrate, _("kbps"),
-                                   audio_encoder->name, audio_mix->name);
+                                   ghb_audio_encoder_display_name(audio_encoder), _(audio_mix->name));
         }
         if (gain)
         {
@@ -1799,6 +1800,11 @@ ghb_queue_buttons_grey (signal_user_data_t *ud)
     g_simple_action_set_enabled(action, allow_add);
     action = GHB_APPLICATION_ACTION("queue-start");
     g_simple_action_set_enabled(action, allow_start || show_stop);
+    // HandBrake-Adw actions behind the Convert and To Queue buttons
+    action = GHB_APPLICATION_ACTION("convert");
+    g_simple_action_set_enabled(action, allow_start || show_stop);
+    action = GHB_APPLICATION_ACTION("add-clips");
+    g_simple_action_set_enabled(action, allow_add);
     action = GHB_APPLICATION_ACTION("queue-pause");
     g_simple_action_set_enabled(action, show_stop);
 
@@ -1838,16 +1844,22 @@ ghb_queue_buttons_grey (signal_user_data_t *ud)
     widget = ghb_builder_widget("queue_start");
     if (show_stop)
     {
-        ghb_button_set_icon_name(GHB_BUTTON(widget), "hb-stop-small-symbolic");
+        ghb_button_set_icon_name(GHB_BUTTON(widget), "media-playback-stop-symbolic");
         ghb_button_set_label(GHB_BUTTON(widget), _("Stop"));
         gtk_widget_set_tooltip_text(widget, _("Stop Encoding"));
+        gtk_widget_remove_css_class(widget, "suggested-action");
+        gtk_widget_add_css_class(widget, "destructive-action");
     }
     else
     {
-        ghb_button_set_icon_name(GHB_BUTTON(widget), "hb-start-small-symbolic");
-        ghb_button_set_label(GHB_BUTTON(widget), _("Start"));
+        ghb_button_set_icon_name(GHB_BUTTON(widget), "");
+        ghb_button_set_label(GHB_BUTTON(widget), ghb_convert_button_label());
         gtk_widget_set_tooltip_text(widget, _("Start Encoding"));
+        gtk_widget_remove_css_class(widget, "destructive-action");
+        gtk_widget_add_css_class(widget, "suggested-action");
     }
+    // HandBrake-Adw: Pause/Resume is only useful while encoding
+    gtk_widget_set_visible(ghb_builder_widget("queue_pause"), show_stop || paused);
     widget = ghb_builder_widget("queue_list_start");
     if (show_stop)
     {
@@ -1882,14 +1894,14 @@ ghb_queue_buttons_grey (signal_user_data_t *ud)
     widget = ghb_builder_widget("queue_pause");
     if (paused)
     {
-        ghb_button_set_icon_name(GHB_BUTTON(widget), "hb-start-small-symbolic");
-        ghb_button_set_label(GHB_BUTTON(widget), _("Resume"));
+        ghb_button_set_icon_name(GHB_BUTTON(widget), "media-playback-start-symbolic");
+        ghb_button_set_label(GHB_BUTTON(widget), "");
         gtk_widget_set_tooltip_text(widget, _("Resume Encoding"));
     }
     else
     {
-        ghb_button_set_icon_name(GHB_BUTTON(widget), "hb-pause-small-symbolic");
-        ghb_button_set_label(GHB_BUTTON(widget), _("Pause"));
+        ghb_button_set_icon_name(GHB_BUTTON(widget), "media-playback-pause-symbolic");
+        ghb_button_set_label(GHB_BUTTON(widget), "");
         gtk_widget_set_tooltip_text(widget, _("Pause Encoding"));
     }
     widget = ghb_builder_widget("queue_list_pause");
