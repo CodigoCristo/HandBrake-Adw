@@ -91,6 +91,10 @@ endif
 
 if host_machine.system() == 'windows'
   add_project_link_arguments('-mwindows', language: ['c', 'cpp'])
+  # libhb and its contribs link the C++ runtime statically; do the same for
+  # the final link so only one copy ends up in ghb-adw.exe.
+  add_project_link_arguments(cc.get_supported_link_arguments(
+    ['-static-libstdc++', '-static-libgcc']), language: ['c', 'cpp'])
   win_dlls = ['bcrypt', 'ntdll', 'ole32', 'userenv', 'uuid', 'ws2_32']
   foreach dll: win_dlls
     ghb_deps += cc.find_library(dll)
