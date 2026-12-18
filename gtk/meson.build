@@ -91,10 +91,18 @@ endif
 
 if host_machine.system() == 'windows'
   add_project_link_arguments('-mwindows', language: ['c', 'cpp'])
-  win_dlls = ['bcrypt', 'ntdll', 'ole32', 'regex', 'userenv', 'uuid', 'ws2_32']
+  win_dlls = ['bcrypt', 'ntdll', 'ole32', 'userenv', 'uuid', 'ws2_32']
   foreach dll: win_dlls
     ghb_deps += cc.find_library(dll)
   endforeach
+  # POSIX regex (used by libhb): libgnurx from contrib, or the toolchain's own
+  # libregex (llvm-mingw), which meson may not find in its search paths.
+  regex = cc.find_library('regex', required: false)
+  if regex.found()
+    ghb_deps += regex
+  elif cc.links('int main(void) { return 0; }', args: '-lregex', name: '-lregex')
+    add_project_link_arguments('-lregex', language: ['c', 'cpp'])
+  endif
 elif host_machine.system() == 'darwin'
   ghb_deps += dependency('appleframeworks', modules: ['IOKit', 'CoreServices',
     'CoreText', 'CoreGraphics', 'AudioToolbox', 'VideoToolbox', 'CoreMedia',
