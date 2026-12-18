@@ -1,0 +1,151 @@
+name: Build and Release
+
+# Builds every HandBrake-Adw package. Pushing a tag like v1.0.0 also publishes
+# a GitHub Release with all of them attached.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  appimage:
+    name: Linux AppImage
+    runs-on: ubuntu-24.04
+    # Debian 13: GTK 4.18, libadwaita 1.7, glibc 2.41 (runs on most current distros)
+    container: debian:trixie
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            autoconf automake build-essential cmake git libtool libtool-bin m4 make meson \
+            nasm ninja-build patch pkg-config python3 tar curl ca-certificates xz-utils bzip2 \
+            zlib1g-dev libbz2-dev liblzma-dev libnuma-dev libjansson-dev libxml2-dev libass-dev \
+            libfontconfig-dev libfreetype-dev libfribidi-dev libharfbuzz-dev libmp3lame-dev \
+            libogg-dev libopus-dev libspeex-dev libtheora-dev libvorbis-dev libvpx-dev \
+            libx264-dev libturbojpeg0-dev libsamplerate0-dev libva-dev libdrm-dev clang llvm \
+            gettext appstream desktop-file-utils libglib2.0-dev libglib2.0-dev-bin \
+            libgtk-4-dev libgtk-4-bin libadwaita-1-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base \
+            gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav \
+            gstreamer1.0-pulseaudio gstreamer1.0-alsa adwaita-icon-theme hicolor-icon-theme \
+            librsvg2-common patchelf squashfs-tools rsync file binutils
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build HandBrake-Adw
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          ./configure --enable-gtk --launch-jobs=0 --launch
+
+      - name: Build AppImage
+        run: gtk/appimage/build-appimage.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appimage
+          path: dist/HandBrake-Adw-x86_64.AppImage
+
+  flatpak:
+    name: Linux Flatpak
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf automake build-essential cmake git libnuma-dev \
+            libtool libtool-bin m4 make meson nasm ninja-build patch pkg-config tar \
+            flatpak flatpak-builder
+          sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          sudo flatpak install -y --noninteractive flathub org.gnome.Platform//51 org.gnome.Sdk//51 \
+            org.freedesktop.Sdk.Extension.llvm22//26.08 org.freedesktop.Sdk.Extension.rust-stable//26.08
+
+      - name: Build Flatpak
+        run: |
+          ./configure --launch-jobs=1 --flatpak
+          cd build
+          nice make pkg.create.gui.flatpak
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flatpak
+          path: build/pkg/flatpak/fr.handbrake.HandBrakeAdw-*.flatpak
+
+  arch:
+    name: Arch Linux package
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    steps:
+      - name: Install dependencies
+        run: |
+          pacman -Syu --noconfirm --needed base-devel git sudo
+          useradd -m builder
+          echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build package
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          VERSION=$(git describe --tags --match 'v*' --abbrev=0 2>/dev/null | sed 's/^v//')
+          VERSION=${VERSION:-1.0.0}
+          mkdir -p /tmp/pkg/src
+          cp pkg/arch/PKGBUILD /tmp/pkg/
+          sed -i "s/^pkgver=.*/pkgver=$VERSION/" /tmp/pkg/PKGBUILD
+          cp -a "$GITHUB_WORKSPACE" /tmp/pkg/src/handbrake-adw
+          chown -R builder:builder /tmp/pkg
+          cd /tmp/pkg
+          # Build from this checkout instead of cloning the tag.
+          sudo -u builder makepkg --syncdeps --noconfirm --noextract
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          cp /tmp/pkg/*.pkg.tar.zst "$GITHUB_WORKSPACE/dist/"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arch
+          path: dist/*.pkg.tar.zst
+
+  release:
+    name: Publish release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [appimage, flatpak, arch]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Checksums
+        run: |
+          cd artifacts
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: HandBrake-Adw ${{ github.ref_name }}
+          body_path: docs/release-notes.md
+          files: artifacts/*

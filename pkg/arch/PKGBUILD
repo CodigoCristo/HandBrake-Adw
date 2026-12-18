@@ -1,0 +1,36 @@
+# Maintainer: CodigoCristo <https://github.com/CodigoCristo>
+# HandBrake-Adw: HandBrake with a GTK4 + libadwaita interface.
+# Installs side by side with the official `handbrake` package.
+
+pkgname=handbrake-adw
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="HandBrake video transcoder with a modern GTK4/libadwaita interface (unofficial fork)"
+arch=('x86_64')
+url="https://github.com/CodigoCristo/HandBrake-Adw"
+license=('GPL-2.0-only')
+depends=('gtk4' 'libadwaita' 'glib2' 'pango' 'gdk-pixbuf2'
+         'gstreamer' 'gst-plugins-base' 'gst-plugins-good' 'gst-libav'
+         'libass' 'libvorbis' 'opus' 'speex' 'libtheora' 'lame' 'x264' 'jansson'
+         'libvpx' 'libva' 'libdrm' 'numactl' 'bzip2' 'zlib' 'xz' 'libjpeg-turbo'
+         'libxml2' 'libgcc' 'libstdc++' 'hicolor-icon-theme' 'desktop-file-utils')
+makedepends=('git' 'cmake' 'meson' 'ninja' 'nasm' 'python' 'autoconf' 'automake'
+             'libtool' 'm4' 'patch' 'clang' 'llvm' 'gettext' 'appstream')
+optdepends=('libva-mesa-driver: AMD hardware encoding (VAAPI, included in mesa on recent Arch)'
+            'intel-media-driver: Intel hardware encoding (VAAPI)'
+            'gst-plugins-bad: H.264/H.265 parsers for the built-in player')
+options=('!lto' '!debug')
+source=("$pkgname::git+https://github.com/CodigoCristo/HandBrake-Adw.git#tag=v$pkgver")
+sha256sums=('SKIP')
+
+build() {
+    cd "$pkgname"
+    ./configure --prefix=/usr --enable-gtk
+    make -C build
+}
+
+package() {
+    cd "$pkgname/build"
+    DESTDIR="$pkgdir" meson install -C gtk --no-rebuild
+    install -Dm644 ../LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

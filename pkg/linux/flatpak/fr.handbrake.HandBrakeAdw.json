@@ -1,9 +1,9 @@
 {
-    "app-id": "fr.handbrake.ghb",
+    "app-id": "fr.handbrake.HandBrakeAdw",
     "runtime": "org.gnome.Platform",
     "runtime-version": "51",
     "sdk": "org.gnome.Sdk",
-    "command": "ghb",
+    "command": "ghb-adw",
     "finish-args": [
         "--device=all",
         "--share=ipc",
@@ -23,7 +23,7 @@
         "--env=GIO_EXTRA_MODULES=/app/lib/gio/modules"
     ],
     "add-extensions": {
-        "fr.handbrake.ghb.Plugin": {
+        "fr.handbrake.HandBrakeAdw.Plugin": {
             "version": "1",
             "directory": "extensions",
             "add-ld-path": "lib",

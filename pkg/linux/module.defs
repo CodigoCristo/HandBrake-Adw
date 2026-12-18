@@ -101,7 +101,7 @@ STAGE.out.flatpak/ = $(STAGE.out.abs/)flatpak/
 
 PKG.repo.flatpak = $(PKG.out.flatpak/)$(HB.name)-Flatpak.repo
 
-PKG.gui.name.flatpak = fr.handbrake.ghb
+PKG.gui.name.flatpak = fr.handbrake.HandBrakeAdw
 PKG.gui.name.debug.flatpak = $(PKG.gui.name.flatpak).Debug
 PKG.gui.manifest.flathub = $(PKG.out.flatpak/)$(PKG.gui.name.flatpak).json
 PKG.gui.template.flatpak = $(PKG.flatpak/)$(PKG.gui.name.flatpak).json
