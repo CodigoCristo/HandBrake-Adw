@@ -15,9 +15,9 @@
 ### Downloads
 | File | Platform |
 |---|---|
-| `HandBrake-Adw-<ver>-x86_64-Win_GUI.exe` / `-arm64-Win_GUI.exe` | Windows installer (Start menu and desktop shortcuts) |
-| `HandBrake-Adw-<ver>-x86_64-Win_GUI.zip` / `-arm64-Win_GUI.zip` | Windows portable: unzip and run `bin\ghb-adw.exe` |
-| `HandBrakeCLI-Adw-<ver>-win-*.zip`, `LibHB-Adw-<ver>-win-*.zip` | Windows command line and library |
+| `HandBrake-Adw-<ver>-x86_64-Win_GUI.exe` | Windows installer (Start menu and desktop shortcuts) |
+| `HandBrake-Adw-<ver>-x86_64-Win_GUI.zip` | Windows portable: unzip and run `bin\ghb-adw.exe` |
+| `HandBrakeCLI-Adw-<ver>-win-x86_64.zip`, `LibHB-Adw-<ver>-win-x86_64.zip` | Windows command line and library |
 | `HandBrake-Adw-<ver>-arm64.dmg` | macOS on Apple Silicon. Not notarized: right click > Open the first time |
 | `HandBrake-Adw-<ver>-arm64-mac-portable.zip`, `HandBrakeCLI-Adw-<ver>-arm64.dmg` | macOS portable app and command line |
 | `HandBrake-Adw-<ver>-x86_64.AppImage` | Any recent Linux distro (glibc ≥ 2.41): `chmod +x` and run |

@@ -150,14 +150,6 @@ jobs:
             toolchain: mingw-w64-toolchain-12.0.0-ucrt-linux-x86_64.tar.gz
             sha1: 43abbe33e79d273da2cd102fe45e196b56b5bc92
             bindir: mingw-w64-toolchain-12.0.0-ucrt-linux-x86_64/mingw-w64-x86_64/bin
-          - arch: arm64
-            triplet: aarch64-w64-mingw32
-            msys2: clangarm64
-            rust: aarch64-pc-windows-gnullvm
-            features: --enable-nvdec
-            toolchain: llvm-mingw-20260324-ucrt-ubuntu-22.04-x86_64.tar.xz
-            sha1: efd3a915c7e7a1ee1a66b0ecddebc0a1b0251309
-            bindir: llvm-mingw-20260324-ucrt-ubuntu-22.04-x86_64/bin
     env:
       MSYS2_ENV: ${{ matrix.msys2 }}
     steps:
@@ -222,6 +214,12 @@ jobs:
           # Link the C++ runtime from the toolchain only (libhb is built with it);
           # MSYS2's import libraries would pull a second copy.
           rm -f "$RUNNER_TEMP"/msys2/$MSYS2_ENV/lib/lib{c++,unwind,stdc++,gcc_s}*.a
+          # GTK, GLib & co. must come from their DLLs (headers use dllimport):
+          # drop MSYS2's static archives that have an import library next to them.
+          for a in "$RUNNER_TEMP"/msys2/$MSYS2_ENV/lib/*.a; do
+            case "$a" in *.dll.a) continue ;; esac
+            [ -f "${a%.a}.dll.a" ] && rm -f "$a"
+          done
           export PKG_CONFIG_LIBDIR="$PWD/build/contrib/lib/pkgconfig:$RUNNER_TEMP/msys2/$MSYS2_ENV/lib/pkgconfig"
           export PKG_CONFIG_PATH=
           .github/scripts/logged.sh "Windows GTK" make -C build gtk.build
