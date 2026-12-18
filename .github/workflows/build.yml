@@ -10,10 +10,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
 
@@ -216,6 +212,13 @@ jobs:
       - name: Build ghb-adw.exe
         run: |
           export PATH="$TOOLBIN:$PATH"
+          # libhb is already linked: let GTK use MSYS2's own versions of the text,
+          # compression and XML libraries instead of HandBrake's contrib copies.
+          for n in harfbuzz harfbuzz-subset harfbuzz-icu harfbuzz-cairo harfbuzz-gobject \
+                   freetype2 fribidi zlib bzip2 liblzma libpng libpng16 libxml-2.0 \
+                   fontconfig expat libiconv; do
+            rm -f "build/contrib/lib/pkgconfig/$n.pc"
+          done
           export PKG_CONFIG_LIBDIR="$PWD/build/contrib/lib/pkgconfig:$RUNNER_TEMP/msys2/$MSYS2_ENV/lib/pkgconfig"
           export PKG_CONFIG_PATH=
           .github/scripts/logged.sh "Windows GTK" make -C build gtk.build
