@@ -210,7 +210,8 @@ jobs:
         run: |
           export PATH="$TOOLBIN:$PATH"
           ./configure --cross=${{ matrix.triplet }} --enable-gtk ${{ matrix.features }} --launch-jobs=0
-          .github/scripts/logged.sh "Windows libhb" make -C build -j"$(nproc)" pkg.create.zip
+          .github/scripts/logged.sh "Windows libhb" make -C build -j"$(nproc)" libhb.build test.build
+          .github/scripts/logged.sh "Windows CLI zip" make -C build pkg.create.zip
 
       - name: Build ghb-adw.exe
         run: |
