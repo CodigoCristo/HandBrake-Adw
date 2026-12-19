@@ -192,7 +192,7 @@ jobs:
       - name: Fetch GTK4, libadwaita and GStreamer (MSYS2)
         run: |
           .github/scripts/logged.sh "MSYS2 sysroot" python3 pkg/mingw/msys2-sysroot.py "$RUNNER_TEMP/msys2" \
-            gtk4 libadwaita gstreamer gst-plugins-base gst-plugins-good gst-libav libxml2 \
+            gtk4 libadwaita gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-libav libxml2 \
             adwaita-icon-theme librsvg
 
       - name: Build libhb, HandBrakeCLI and LibHB
@@ -238,7 +238,8 @@ jobs:
         with:
           name: windows-${{ matrix.arch }}
           path: |
-            dist/*.zip
+            dist/HandBrakeCLI-*.zip
+            dist/LibHB-*.zip
             dist/*.exe
 
   # ------------------------------------------------------------------ macOS

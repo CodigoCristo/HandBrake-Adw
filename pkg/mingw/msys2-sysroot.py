@@ -92,6 +92,10 @@ def main():
     names = resolve(pkgs, provides, wanted)
     print(f"msys2-sysroot: {len(names)} packages")
     os.makedirs(sysroot, exist_ok=True)
+    # Packages ship read-only files: make a previous extraction writable so
+    # it can be refreshed in place.
+    import subprocess
+    subprocess.run(["chmod", "-R", "u+w", sysroot], check=False)
     for name in sorted(names):
         fn = pkgs[name]["filename"]
         print("  ", fn)

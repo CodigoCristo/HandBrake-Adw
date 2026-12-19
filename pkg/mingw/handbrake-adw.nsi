@@ -18,7 +18,7 @@ InstallDirRegKey HKLM "Software\${APPNAME}" "InstallDir"
 !define MUI_ICON "${ICON}"
 !define MUI_UNICON "${ICON}"
 !define MUI_ABORTWARNING
-!define MUI_FINISHPAGE_RUN "$INSTDIR\bin\ghb-adw.exe"
+!define MUI_FINISHPAGE_RUN "$INSTDIR\HandBrake-Adw.exe"
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "${SRCDIR}\LICENSE.txt"
@@ -43,16 +43,19 @@ VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "GPL-2.0. Unofficial fork
 
 Section "Install"
   SetShellVarContext all
+  ; Remove a previous installation (older versions used a bin\ folder)
   RMDir /r "$INSTDIR\bin"
   RMDir /r "$INSTDIR\lib"
+  RMDir /r "$INSTDIR\libexec"
   RMDir /r "$INSTDIR\share"
+  Delete "$INSTDIR\*.dll"
   SetOutPath "$INSTDIR"
   File /r "${SRCDIR}\*.*"
   File "/oname=$INSTDIR\${APPNAME}.ico" "${ICON}"
 
   CreateDirectory "$SMPROGRAMS\${APPNAME}"
-  CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME}.lnk" "$INSTDIR\bin\ghb-adw.exe" "" "$INSTDIR\${APPNAME}.ico"
-  CreateShortCut "$DESKTOP\${APPNAME}.lnk" "$INSTDIR\bin\ghb-adw.exe" "" "$INSTDIR\${APPNAME}.ico"
+  CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME}.lnk" "$INSTDIR\HandBrake-Adw.exe" "" "$INSTDIR\${APPNAME}.ico"
+  CreateShortCut "$DESKTOP\${APPNAME}.lnk" "$INSTDIR\HandBrake-Adw.exe" "" "$INSTDIR\${APPNAME}.ico"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   WriteRegStr HKLM "Software\${APPNAME}" "InstallDir" "$INSTDIR"
