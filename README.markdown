@@ -45,9 +45,12 @@ Get the latest build from [Releases](https://github.com/CodigoCristo/HandBrake-A
 
 | Platform | Package |
 |---|---|
-| Linux (any distro) | `HandBrake-Adw-x86_64.AppImage`: make it executable and run it |
-| Linux (Flatpak) | `fr.handbrake.HandBrakeAdw-*.flatpak`: `flatpak install --user <file>` |
-| Arch Linux | `handbrake-adw-*.pkg.tar.zst`: `sudo pacman -U <file>` |
+| Windows | `HandBrake-Adw-<ver>-x86_64-Win_Portable.exe`: double click and it runs, nothing installed |
+| Windows | `HandBrake-Adw-<ver>-x86_64-Win_Setup.exe`: installer |
+| macOS (Apple Silicon) | `HandBrake-Adw-<ver>-arm64.dmg` |
+| Linux (any distro) | `HandBrake-Adw-<ver>-x86_64.AppImage`: make it executable and run it |
+| Linux (Flatpak) | `HandBrake-Adw-<ver>-x86_64.flatpak`: `flatpak install --user <file>` |
+| Arch Linux | `handbrake-adw-<ver>-1-x86_64.pkg.tar.zst`: `sudo pacman -U <file>` |
 
 HandBrake-Adw installs side by side with the official HandBrake: it uses its own binary
 (`ghb-adw`), app id (`fr.handbrake.HandBrakeAdw`) and translation domain, and shares
@@ -55,15 +58,19 @@ presets and preferences with HandBrake's GTK app (`~/.config/ghb`).
 
 ## Building from source
 
-Requires GTK ≥ 4.14, libadwaita ≥ 1.7, GStreamer and the usual
-[HandBrake build dependencies](https://handbrake.fr/docs/en/latest/developer/build-linux.html).
+See **[docs/BUILDING.md](docs/BUILDING.md)** for step-by-step instructions:
+
+- **Linux**: dependencies for Arch and Debian/Ubuntu, native build, AppImage, Arch
+  package and Flatpak.
+- **Windows**: portable `.exe` and installer, cross-compiled from Linux with one script.
+- **macOS**: native build with Homebrew.
+
+Quick start on Linux (GTK ≥ 4.14, libadwaita ≥ 1.7 and GStreamer):
 
 ```bash
 ./configure --enable-gtk --launch-jobs=0 --launch
 ./build/gtk/src/ghb-adw
 ```
-
-AppImage: `gtk/appimage/build-appimage.sh`. Arch package: `pkg/arch/PKGBUILD`.
 
 ## License
 
