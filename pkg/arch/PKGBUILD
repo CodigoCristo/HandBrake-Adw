@@ -3,7 +3,7 @@
 # Installs side by side with the official `handbrake` package.
 
 pkgname=handbrake-adw
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="HandBrake video transcoder with a modern GTK4/libadwaita interface (unofficial fork)"
 arch=('x86_64')

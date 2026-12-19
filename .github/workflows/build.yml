@@ -15,8 +15,8 @@ permissions:
   contents: read
 
 env:
-  # The tag (v1.2.3) for releases, v1.0.0 for untagged builds.
-  VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.0' }}
+  # The tag (v1.2.3) for releases, v1.0.1 for untagged builds.
+  VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.1' }}
 
 jobs:
   # ------------------------------------------------------------------ Linux

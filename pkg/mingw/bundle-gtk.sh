@@ -19,7 +19,7 @@ case "$MSYS2_ENV" in
 esac
 SYSROOT="$(cd "$1" && pwd)/$MSYS2_ENV"
 TOOLBIN="$2"
-VERSION="${3:-1.0.0}"
+VERSION="${3:-1.0.1}"
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 BUILD="${BUILD:-$REPO/build}"
 DIST="$REPO/dist"

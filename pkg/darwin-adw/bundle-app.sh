@@ -10,7 +10,7 @@
 
 set -euo pipefail
 
-VERSION="${1:-1.0.0}"
+VERSION="${1:-1.0.1}"
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 BUILD="$REPO/build"
 DIST="$REPO/dist"

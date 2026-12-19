@@ -10,7 +10,7 @@
 
 set -euo pipefail
 
-VERSION="${1:-1.0.0}"
+VERSION="${1:-1.0.1}"
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 CACHE="$HOME/.cache/handbrake-adw-win"
 TC=mingw-w64-toolchain-12.0.0-ucrt-linux-x86_64
