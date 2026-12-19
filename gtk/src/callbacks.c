@@ -1298,7 +1298,8 @@ set_widget_ranges (signal_user_data_t *ud, GhbValue *settings)
         val = ghb_dict_get_int(ud->settings, "PictureRightCrop");
         spin_configure(ud, "PictureRightCrop", val, 0, hbound);
 
-        gint duration = title->duration / 90000;
+        // Round up: a 21.78 s video must offer the full 22 s, not 21
+    gint duration = (title->duration + 89999) / 90000;
 
         if (ghb_settings_combo_int(ud->settings, "PtoPType") == 0)
         {
@@ -1320,8 +1321,8 @@ set_widget_ranges (signal_user_data_t *ud, GhbValue *settings)
         else if (ghb_settings_combo_int(ud->settings, "PtoPType") == 2)
         {
             gdouble max_frames;
-            max_frames = (gdouble)duration *
-                         title->vrate.num / title->vrate.den;
+            max_frames = ceil((gdouble)title->duration / 90000. *
+                              title->vrate.num / title->vrate.den);
 
             val = ghb_dict_get_int(ud->settings, "start_point");
             spin_configure(ud, "start_point", val, 1, max_frames * 2);
@@ -2367,8 +2368,6 @@ update_default_destination(signal_user_data_t *ud)
 G_MODULE_EXPORT void
 dest_dir_set_cb (GhbFileButton *dest_chooser, GParamSpec *pspec, gpointer data)
 {
-    const gchar *dest_file, *dest_dir;
-    gchar *dest;
     signal_user_data_t *ud = ghb_ud();
 
     ghb_log_func();
@@ -2380,8 +2379,6 @@ dest_dir_set_cb (GhbFileButton *dest_chooser, GParamSpec *pspec, gpointer data)
 G_MODULE_EXPORT void
 dest_file_changed_cb (GtkEntry *entry, gpointer data)
 {
-    const gchar *dest_file, *dest_dir;
-    gchar *dest;
     signal_user_data_t *ud = ghb_ud();
 
     ghb_log_func();
@@ -3081,9 +3078,15 @@ ghb_set_title_settings(signal_user_data_t *ud, GhbValue *settings)
         gint num_chapters = ghb_array_len(chapter_list);
 
         ghb_dict_set_int(settings, "angle", 1);
-        ghb_dict_set_string(settings, "PtoPType", "chapter");
-        ghb_dict_set_int(settings, "start_point", 1);
-        ghb_dict_set_int(settings, "end_point", num_chapters);
+        // HandBrake-Adw: the range starts in seconds, covering the whole video
+        (void)num_chapters;
+        ghb_dict_set_string(settings, "PtoPType", "time");
+        ghb_dict_set_int(settings, "start_point", 0);
+        ghb_dict_set_int(settings, "end_point", (title->duration + 89999) / 90000);
+        GhbValue *range = ghb_get_job_range_settings(settings);
+        ghb_dict_set_string(range, "Type", "time");
+        ghb_dict_set_int(range, "Start", 0);
+        ghb_dict_set_int(range, "End", title->duration);
         ghb_dict_set_int(settings, "source_width", title->geometry.width);
         ghb_dict_set_int(settings, "source_height", title->geometry.height);
         ghb_dict_set_string(settings, "source", title->path);
@@ -3189,8 +3192,6 @@ ghb_set_title_settings(signal_user_data_t *ud, GhbValue *settings)
 
     set_destination_settings(ud, settings);
 
-    const char *dest_file, *dest_dir;
-    char *dest;
     set_destination(ud, settings);
 
     ghb_dict_set_int(settings, "preview_frame", 2);
@@ -3326,7 +3327,8 @@ ptop_widget_changed_cb (GtkWidget *widget, gpointer data)
     spin = GTK_SPIN_BUTTON(ghb_builder_widget("end_point"));
     gtk_spin_button_set_numeric(spin, numeric);
 
-    gint duration = title->duration / 90000;
+    // Round up: a 21.78 s video must offer the full 22 s, not 21
+    gint duration = (title->duration + 89999) / 90000;
     if (ghb_settings_combo_int(ud->settings, "PtoPType") == 0)
     {
         GhbValue *chapter_list = ghb_get_job_chapter_list(ud->settings);
@@ -3341,8 +3343,8 @@ ptop_widget_changed_cb (GtkWidget *widget, gpointer data)
     }
     else if (ghb_settings_combo_int(ud->settings, "PtoPType") == 2)
     {
-        gdouble max_frames = (gdouble)duration *
-                             title->vrate.num / title->vrate.den;
+        gdouble max_frames = ceil((gdouble)title->duration / 90000. *
+                                  title->vrate.num / title->vrate.den);
         spin_configure(ud, "start_point", 1, 1, max_frames * 2);
         spin_configure(ud, "end_point", max_frames, 1, max_frames * 2);
     }

@@ -98,11 +98,31 @@ stream_prepared_cb (GtkMediaStream *stream, GParamSpec *pspec, gpointer data)
 {
     if (stream != preview.stream || !gtk_media_stream_is_prepared(stream))
         return;
+    g_message("Player: ready (video: %s, audio: %s)",
+              gtk_media_stream_has_video(stream) ? "yes" : "no",
+              gtk_media_stream_has_audio(stream) ? "yes" : "no");
     if (gtk_media_stream_has_video(stream))
     {
         gtk_stack_set_visible_child_name(preview.stack, "player");
         seek_to(preview.range_start);
     }
+}
+
+// The media backend may never answer (no error, never prepared): log it so
+// the activity log says why only the stills are shown.
+static gboolean
+stream_watchdog_cb (gpointer data)
+{
+    GtkMediaStream *stream = data;
+    if (stream == preview.stream && !gtk_media_stream_is_prepared(stream) &&
+        gtk_media_stream_get_error(stream) == NULL)
+    {
+        g_message("Player: %s not ready after 8 s (media backend: %s)",
+                  preview.source_path ? preview.source_path : "(none)",
+                  G_OBJECT_TYPE_NAME(stream));
+    }
+    g_object_unref(stream);
+    return G_SOURCE_REMOVE;
 }
 
 static void
@@ -173,6 +193,8 @@ set_source (const char *path)
     g_signal_connect(preview.stream, "notify::playing",
                      G_CALLBACK(stream_playing_cb), &preview);
     gtk_picture_set_paintable(preview.picture, GDK_PAINTABLE(preview.stream));
+    g_message("Player: opening with %s", G_OBJECT_TYPE_NAME(preview.stream));
+    g_timeout_add_seconds(8, stream_watchdog_cb, g_object_ref(preview.stream));
     update_play_button();
 }
 

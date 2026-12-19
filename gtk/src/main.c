@@ -84,9 +84,12 @@ main (int argc, char *argv[])
 {
     setlocale(LC_ALL, "");
 
-    // HandBrake-Adw: use GTK's OpenGL renderer on every platform. The Vulkan
+#if !defined(_WIN32)
+    // HandBrake-Adw: use GTK's OpenGL renderer on Linux and macOS. The Vulkan
     // renderer has crashed with NVIDIA drivers; GSK_RENDERER still overrides.
+    // On Windows GTK's GL renderer needs DirectComposition, so GTK chooses.
     g_setenv("GSK_RENDERER", "gl", FALSE);
+#endif
 
     g_autofree char *app_dir = get_app_dir(argv ? argv[0] : NULL);
 #if defined(_WIN32)

@@ -796,6 +796,15 @@ ghb_application_activate (GApplication *app)
     // HandBrake-Adw: no error bell (beeps while sources load and fields
     // are filled in); the only sound is the end-of-encode notification.
     g_object_set(gtk_settings_get_default(), "gtk-error-bell", FALSE, NULL);
+#if defined(_WIN32)
+    // GTK takes "reduced motion" from Windows' animation-effects option, which
+    // is often off; libadwaita then replaces its slide transitions with
+    // cross-fades. Keep the same animated transitions as on Linux.
+    // (0 = GTK_REDUCED_MOTION_NO_PREFERENCE)
+    if (g_object_class_find_property(G_OBJECT_GET_CLASS(gtk_settings_get_default()),
+                                     "gtk-interface-reduced-motion"))
+        g_object_set(gtk_settings_get_default(), "gtk-interface-reduced-motion", 0, NULL);
+#endif
     color_scheme_set_async(APP_PREFERS_LIGHT);
 
     GdkDisplay *dd = gdk_display_get_default();
