@@ -23,10 +23,26 @@
 
 #include <locale.h>
 
+/*
+ * Install prefix: the parent of bin/ (Linux, macOS, installed Windows layout).
+ * On Windows GLib also handles the portable layout, where the executable sits
+ * at the top of the folder next to share/ and lib/.
+ */
+static char *
+get_prefix (const char *app_dir)
+{
+#if defined(_WIN32)
+    char *prefix = g_win32_get_package_installation_directory_of_module(NULL);
+    if (prefix != NULL)
+        return prefix;
+#endif
+    return g_path_get_dirname(app_dir);
+}
+
 static char *
 get_locale_dir (const char *app_dir)
 {
-    g_autofree char *prefix = g_path_get_dirname(app_dir);
+    g_autofree char *prefix = get_prefix(app_dir);
     char *dir = g_canonicalize_filename(PACKAGE_LOCALE_DIR, prefix);
     if (g_file_test(dir, G_FILE_TEST_IS_DIR))
         return dir;
@@ -68,12 +84,16 @@ main (int argc, char *argv[])
 {
     setlocale(LC_ALL, "");
 
+    // HandBrake-Adw: use GTK's OpenGL renderer on every platform. The Vulkan
+    // renderer has crashed with NVIDIA drivers; GSK_RENDERER still overrides.
+    g_setenv("GSK_RENDERER", "gl", FALSE);
+
     g_autofree char *app_dir = get_app_dir(argv ? argv[0] : NULL);
 #if defined(_WIN32)
     // Tell gdk-pixbuf where its loader cache is: next to the executable
     // (upstream layout) or in <prefix>/lib (HandBrake-Adw bundle layout).
     {
-        g_autofree char *prefix = g_path_get_dirname(app_dir);
+        g_autofree char *prefix = get_prefix(app_dir);
         g_autofree char *local = g_build_filename(app_dir, "ghb.exe.local",
                                                   "loaders.cache", NULL);
         g_autofree char *bundled = g_build_filename(prefix, "lib", "gdk-pixbuf-2.0",
@@ -82,6 +102,26 @@ main (int argc, char *argv[])
             g_setenv("GDK_PIXBUF_MODULE_FILE", local, TRUE);
         else if (g_file_test(bundled, G_FILE_TEST_EXISTS))
             g_setenv("GDK_PIXBUF_MODULE_FILE", bundled, TRUE);
+
+        // GStreamer (built-in player) looks for its plugins relative to a
+        // bin\ folder; in the portable layout the DLLs sit next to the
+        // program, so tell it where the bundled plugins and scanner are.
+        g_autofree char *gst_plugins = g_build_filename(prefix, "lib",
+                                                        "gstreamer-1.0", NULL);
+        // The scanner sits next to the DLLs it needs (Windows looks for a
+        // program's DLLs in the program's own folder).
+        g_autofree char *gst_scanner = g_build_filename(prefix,
+                                                "gst-plugin-scanner.exe", NULL);
+        if (g_file_test(gst_plugins, G_FILE_TEST_IS_DIR))
+        {
+            g_setenv("GST_PLUGIN_SYSTEM_PATH_1_0", gst_plugins, FALSE);
+            g_setenv("GST_PLUGIN_PATH_1_0", "", FALSE);
+            g_autofree char *registry = g_build_filename(g_get_user_cache_dir(),
+                            "HandBrake-Adw", "gstreamer-registry.bin", NULL);
+            g_setenv("GST_REGISTRY_1_0", registry, FALSE);
+        }
+        if (g_file_test(gst_scanner, G_FILE_TEST_EXISTS))
+            g_setenv("GST_PLUGIN_SCANNER_1_0", gst_scanner, FALSE);
     }
 #endif
     const char *textdomaindir = getenv("TEXTDOMAINDIR");

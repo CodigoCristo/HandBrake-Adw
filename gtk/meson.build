@@ -4,7 +4,7 @@
 project('handbrake-adw', 'c', 'cpp',
   version: run_command('data/version.py', check: true).stdout().strip(),
   license: 'GPL-2.0-only',
-  meson_version: '>= 0.51.0',
+  meson_version: '>= 0.56.0',
   default_options: ['warning_level=2', 'buildtype=release'])
 
 # Minimum versions for dependencies

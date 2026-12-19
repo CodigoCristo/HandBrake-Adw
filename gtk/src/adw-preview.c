@@ -111,7 +111,7 @@ stream_error_cb (GtkMediaStream *stream, GParamSpec *pspec, gpointer data)
     if (stream != preview.stream || gtk_media_stream_get_error(stream) == NULL)
         return;
     // Discs, folders or formats GStreamer can't open: keep libhb's stills
-    g_debug("Player: %s", gtk_media_stream_get_error(stream)->message);
+    g_message("Player: %s", gtk_media_stream_get_error(stream)->message);
     gtk_stack_set_visible_child_name(preview.stack, "still");
 }
 

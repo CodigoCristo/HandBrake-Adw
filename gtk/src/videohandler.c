@@ -289,8 +289,11 @@ video_option_changed_cb (GtkWidget *widget, gpointer data)
 }
 
 G_MODULE_EXPORT char *
-format_video_preset_cb (double val)
+format_video_preset_cb (GObject *self, double val)
 {
+    // GtkBuilder closures receive the object first. Without it the double
+    // still arrived in the right register on Linux, but not on Windows.
+    (void)self;
     const char * const *video_presets;
     const char *preset;
     signal_user_data_t *ud = ghb_ud();
@@ -316,8 +319,11 @@ format_video_preset_cb (double val)
 }
 
 G_MODULE_EXPORT char *
-format_vquality_cb (double val)
+format_vquality_cb (GObject *self, double val)
 {
+    // GtkBuilder closures receive the object first. Without it the double
+    // still arrived in the right register on Linux, but not on Windows.
+    (void)self;
     gint vcodec;
     const char *vqname;
     char * result;

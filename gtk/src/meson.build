@@ -64,5 +64,7 @@ executable('ghb-adw',
   dependencies: ghb_deps,
   include_directories: hb_incdirs,
   link_language: 'cpp',
+  # Windows: a GUI program, so no console window opens with it
+  win_subsystem: 'windows',
   link_args: get_option('c_link_args'),
   install: true)

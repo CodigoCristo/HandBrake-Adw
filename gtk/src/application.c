@@ -25,6 +25,11 @@
 #include "handbrake/handbrake.h"
 #include "hb-backend.h"
 #include "hb-dvd.h"
+#include "ghb-button.h"
+#include "ghb-chapter-row.h"
+#include "ghb-file-button.h"
+#include "ghb-queue-row.h"
+#include "ghb-string-list.h"
 #include "icon_res.h"
 #include "power-manager.h"
 #include "presets.h"
@@ -81,6 +86,14 @@ create_builder_or_die (const gchar *name)
     g_autoptr(GError) error = NULL;
 
     ghb_log_func();
+    // Register our widget types before loading the UI. GtkBuilder otherwise
+    // looks up ghb_*_get_type() in the executable's symbol table, which only
+    // works where the executable exports them (Linux), not on Windows.
+    g_type_ensure(GHB_TYPE_BUTTON);
+    g_type_ensure(GHB_TYPE_FILE_BUTTON);
+    g_type_ensure(GHB_TYPE_STRING_LIST);
+    g_type_ensure(GHB_TYPE_QUEUE_ROW);
+    g_type_ensure(GHB_TYPE_CHAPTER_ROW);
     xml = gtk_builder_new();
     gtk_builder_add_from_resource(xml, "/fr/handbrake/ghb/ui/menu.ui", &error);
     if (!error)

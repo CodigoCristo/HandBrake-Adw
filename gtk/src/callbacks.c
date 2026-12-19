@@ -2229,10 +2229,41 @@ dvd_source_activate_cb(GSimpleAction *action, GVariant *param,
     ghb_do_scan(ud, filename, 0, TRUE);
 }
 
+/*
+ * HandBrake-Adw: full output path. The extension follows the "Format" choice,
+ * so a name typed without one (e.g. "test") still produces "test.mp4".
+ */
+static char *
+build_destination (signal_user_data_t *ud, GhbValue *settings)
+{
+    const char *dest_file = ghb_dict_get_string(settings, "dest_file");
+    const char *dest_dir  = ghb_dict_get_string(settings, "dest_dir");
+    const char *ext       = get_extension(ud, settings);
+
+    if (dest_file == NULL)
+        dest_file = "";
+    if (dest_dir == NULL)
+        dest_dir = "";
+    g_autofree char *suffix = g_strconcat(".", ext, NULL);
+    g_autofree char *lower  = g_ascii_strdown(dest_file, -1);
+    if (*dest_file && ext && *ext && !g_str_has_suffix(lower, suffix))
+        return g_strdup_printf("%s" G_DIR_SEPARATOR_S "%s%s", dest_dir, dest_file, suffix);
+    return g_strdup_printf("%s" G_DIR_SEPARATOR_S "%s", dest_dir, dest_file);
+}
+
+static void
+set_destination (signal_user_data_t *ud, GhbValue *settings)
+{
+    g_autofree char *dest = build_destination(ud, settings);
+    ghb_dict_set_string(settings, "destination", dest);
+    GhbValue *dest_dict = ghb_get_job_dest_settings(settings);
+    ghb_dict_set_string(dest_dict, "File", dest);
+}
+
 void
 ghb_update_destination_extension(signal_user_data_t *ud)
 {
-    static const char *containers[] = {".mkv", ".mp4", ".m4v", ".webm", ".error", NULL};
+    static const char *containers[] = {".mkv", ".mp4", ".m4v", ".mov", ".webm", ".error", NULL};
     gchar *filename;
     const gchar *extension;
     gint ii;
@@ -2275,6 +2306,8 @@ ghb_update_destination_extension(signal_user_data_t *ud)
         }
     }
     g_free(filename);
+    // The format may have changed while the name has no extension
+    set_destination(ud, ud->settings);
     busy = FALSE;
 }
 
@@ -2340,13 +2373,7 @@ dest_dir_set_cb (GhbFileButton *dest_chooser, GParamSpec *pspec, gpointer data)
 
     ghb_log_func();
     ghb_widget_to_setting(ud->settings, (GtkWidget*)dest_chooser);
-    dest_file = ghb_dict_get_string(ud->settings, "dest_file");
-    dest_dir = ghb_dict_get_string(ud->settings, "dest_dir");
-    dest = g_strdup_printf("%s" G_DIR_SEPARATOR_S "%s", dest_dir, dest_file);
-    ghb_dict_set_string(ud->settings, "destination", dest);
-    GhbValue *dest_dict = ghb_get_job_dest_settings(ud->settings);
-    ghb_dict_set_string(dest_dict, "File", dest);
-    g_free(dest);
+    set_destination(ud, ud->settings);
     update_default_destination(ud);
 }
 
@@ -2362,13 +2389,7 @@ dest_file_changed_cb (GtkEntry *entry, gpointer data)
     ghb_widget_to_setting(ud->settings, (GtkWidget*)entry);
     // This signal goes off with ever keystroke, so I'm putting this
     // update on the timer.
-    dest_file = ghb_dict_get_string(ud->settings, "dest_file");
-    dest_dir = ghb_dict_get_string(ud->settings, "dest_dir");
-    dest = g_strdup_printf("%s" G_DIR_SEPARATOR_S "%s", dest_dir, dest_file);
-    ghb_dict_set_string(ud->settings, "destination", dest);
-    GhbValue *dest_dict = ghb_get_job_dest_settings(ud->settings);
-    ghb_dict_set_string(dest_dict, "File", dest);
-    g_free(dest);
+    set_destination(ud, ud->settings);
 }
 
 static void
@@ -3170,13 +3191,7 @@ ghb_set_title_settings(signal_user_data_t *ud, GhbValue *settings)
 
     const char *dest_file, *dest_dir;
     char *dest;
-    dest_file = ghb_dict_get_string(settings, "dest_file");
-    dest_dir = ghb_dict_get_string(settings, "dest_dir");
-    dest = g_strdup_printf("%s" G_DIR_SEPARATOR_S "%s", dest_dir, dest_file);
-    ghb_dict_set_string(settings, "destination", dest);
-    GhbValue *dest_dict = ghb_get_job_dest_settings(settings);
-    ghb_dict_set_string(dest_dict, "File", dest);
-    g_free(dest);
+    set_destination(ud, settings);
 
     ghb_dict_set_int(settings, "preview_frame", 2);
 }
