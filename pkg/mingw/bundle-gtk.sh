@@ -67,11 +67,14 @@ copy_deps() {
 log "GStreamer"
 GST_DST="$APP/lib/gstreamer-1.0"
 mkdir -p "$GST_DST"
-for p in coreelements typefindfunctions playback app audioconvert audioresample \
+# gio: GTK's player reads the file through giostreamsrc (gtkgstbin.c);
+# audiofx: scaletempo. Without "gio" the player has no source at all.
+for p in coreelements typefindfunctions playback app gio audiofx audioconvert audioresample \
          audiorate videoconvertscale videorate volume pbtypes autodetect isomp4 \
          matroska audioparsers id3demux icydemux apetag wavparse deinterlace \
          videofilter flac vpx opus vorbis ogg theora libav directsound wasapi \
-         wasapi2 d3d11 d3d12 mediafoundation videoparsersbad dav1d opengl; do
+         wasapi2 d3d11 d3d12 mediafoundation videoparsersbad dav1d opengl \
+         equalizer alpha mpg123 png jpeg; do
     f="$SYSROOT/lib/gstreamer-1.0/libgst$p.dll"
     [[ -f "$f" ]] && cp "$f" "$GST_DST/" || echo "   (sin plugin $p)"
 done
@@ -143,6 +146,7 @@ EOF
 log "Portable (.exe)"
 BUILDID="$(git -C "$REPO" rev-parse --short HEAD 2>/dev/null || echo local)-$(date +%Y%m%d%H%M)"
 makensis -V2 -DVERSION="$VERSION" -DBUILDID="$BUILDID" -DSRCDIR="$APP" \
+    -DSPLASH="$REPO/pkg/mingw/splash.bmp" -DSPLASH_W=422 -DSPLASH_H=282 \
     -DICON="$REPO/gtk/icons/fr.handbrake.HandBrakeAdw.ico" \
     -DOUTFILE="$DIST/HandBrake-Adw-$VERSION-$ARCHNAME-Win_Portable.exe" \
     "$REPO/pkg/mingw/handbrake-adw-portable.nsi"

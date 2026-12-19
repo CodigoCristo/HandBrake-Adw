@@ -1,16 +1,16 @@
 ; HandBrake-Adw portable: a single .exe that runs without installing.
 ; On first run it unpacks the program into %LOCALAPPDATA%\HandBrake-Adw\<version>
-; showing a progress bar (no admin rights, no registry, no shortcuts);
-; later runs start it directly without any window of their own.
+; without any window (no admin rights, no registry, no shortcuts);
+; later runs start it directly.
 ; makensis -DVERSION=x.y.z -DSRCDIR=<bundle> -DICON=<ico> -DOUTFILE=<exe> handbrake-adw-portable.nsi
 
 Unicode true
 SetCompressor /SOLID lzma
 RequestExecutionLevel user
+; No window at all: the first run unpacks quietly, then the program opens.
+SilentInstall silent
 ShowInstDetails nevershow
 AutoCloseWindow true
-
-!include "MUI2.nsh"
 
 !define APPNAME "HandBrake-Adw"
 
@@ -21,19 +21,14 @@ OutFile "${OUTFILE}"
 InstallDir "$LOCALAPPDATA\${APPNAME}\${VERSION}-${BUILDID}"
 BrandingText "${APPNAME} portable"
 
-!define MUI_ICON "${ICON}"
-!define MUI_INSTFILESPAGE_FINISHHEADER_TEXT "${APPNAME}"
-!define MUI_PAGE_HEADER_TEXT "${APPNAME} ${VERSION}"
-!define MUI_PAGE_HEADER_SUBTEXT "Preparing the program for the first run..."
-!insertmacro MUI_PAGE_INSTFILES
-!insertmacro MUI_LANGUAGE "English"
+Icon "${ICON}"
 
 VIProductVersion "${VERSION}.0"
-VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductName" "${APPNAME} (portable)"
-VIAddVersionKey /LANG=${LANG_ENGLISH} "FileDescription" "${APPNAME} ${VERSION} portable"
-VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "${VERSION}"
-VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductVersion" "${VERSION}"
-VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "GPL-2.0. Unofficial fork of HandBrake."
+VIAddVersionKey "ProductName" "${APPNAME} (portable)"
+VIAddVersionKey "FileDescription" "${APPNAME} ${VERSION} portable"
+VIAddVersionKey "FileVersion" "${VERSION}"
+VIAddVersionKey "ProductVersion" "${VERSION}"
+VIAddVersionKey "LegalCopyright" "GPL-2.0. Unofficial fork of HandBrake."
 
 Var ARGS
 
@@ -93,10 +88,27 @@ Section
     Goto clean
   cleaned:
   FindClose $0
+  ; Loading screen (logo, name, "Cargando...") while unpacking, first run
+  ; only: a borderless always-on-top window showing splash.bmp, centered.
+  InitPluginsDir
+  File "/oname=$PLUGINSDIR\splash.bmp" "${SPLASH}"
+  System::Call 'user32::LoadImageW(p 0, w "$PLUGINSDIR\splash.bmp", i 0, i 0, i 0, i 0x10) p .r5'
+  System::Call 'user32::GetSystemMetrics(i 0) i .r6'
+  System::Call 'user32::GetSystemMetrics(i 1) i .r7'
+  IntOp $6 $6 - ${SPLASH_W}
+  IntOp $6 $6 / 2
+  IntOp $7 $7 - ${SPLASH_H}
+  IntOp $7 $7 / 2
+  ; WS_EX_TOPMOST|WS_EX_TOOLWINDOW, "STATIC", WS_POPUP|WS_VISIBLE|SS_BITMAP
+  System::Call 'user32::CreateWindowExW(i 0x88, w "STATIC", w "${APPNAME}", i 0x9000000E, i r6, i r7, i ${SPLASH_W}, i ${SPLASH_H}, p 0, p 0, p 0, p 0) p .r8'
+  System::Call 'user32::SendMessageW(p r8, i 0x172, i 0, p r5)'
+  System::Call 'user32::UpdateWindow(p r8)'
   RMDir /r "$INSTDIR"
   SetOutPath "$INSTDIR"
   File /r "${SRCDIR}\*.*"
   FileOpen $0 "$INSTDIR\.unpacked" w
   FileClose $0
+  System::Call 'user32::DestroyWindow(p r8)'
+  System::Call 'gdi32::DeleteObject(p r5)'
   Call Launch
 SectionEnd
